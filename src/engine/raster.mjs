@@ -1464,10 +1464,10 @@ export function renderWorld(g, mesh, c, env, shadow, actor) {
         const cover=c01(edge*(.86+.14*n2));
         alR=mix(alR,.79,cover);alG=mix(alG,.88,cover);alB=mix(alB,.94,cover);
         if(cover>.58)mat=-5;
-      } else if(g.winterRoad && py<.15 && ((alR>.48 && alR>alG*1.14 && alG>alB*1.45) || (alR>.72 && alG>.72 && alB>.72 && mat!==-5))){
+      } else if(g.winterRoad && py<.34 && ((alR>.48 && alR>alG*1.14 && alG>alB*1.45) || (alR>.72 && alG>.72 && alB>.72 && mat!==-5))){
         // Painted markings (yellow centre line, zebra) buried under snowfall:
         // only a faint ghost of the paint survives, feet no longer sliced by it.
-        alR=mix(alR,.80,.82);alG=mix(alG,.88,.82);alB=mix(alB,.94,.82);mat=-5;
+        alR=mix(alR,.81,.93);alG=mix(alG,.89,.93);alB=mix(alB,.95,.93);mat=-5;
       }
       const vx = -rayX * invLen, vy = -rayY * invLen, vz = -rayZ * invLen; // toward camera
       let ndv = nx * vx + ny * vy + nz * vz; ndv = ndv < 0.015 ? 0.015 : ndv > 1 ? 1 : ndv;

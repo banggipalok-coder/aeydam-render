@@ -13,10 +13,10 @@ export const shots=[
  S('roomcold',[1.8,1.72,2.43],[1.35,1.64,2.25],[-.7,1.40,-1.7],[-.85,1.42,-1.8],[47,44],[-.8,1.6,-1.6],[A([-.75,0,-1.85],'neutral','back',1.68)],0),
  S('street',[8.1,6.5,14.5],[3.4,4.3,11.0],[0,1.5,-12],[0,1.5,-15],[51,48],[0,1,-8],[A([3.8,.24,.6],'happy','walk',1.55,'Nara'),A([-3.9,.24,-2.6],'happy','walk',1.66,'Dimas')],1.15),
  S('monas',[16,9,37],[10,7,31],[0,12,-2],[0,12.4,-2],[47,47],[0,11,-2],[],.85),
- S('beach',[5.8,3.8,12],[2.8,3.0,9],[0,2.2,-8],[0,2.3,-9],[49,49],[0,2,-8],[A([-1.15,0,.7],'happy','walk',1.58,'Nara')],.9),
+ S('beach',[5.8,3.8,12],[2.8,3.0,9],[0,2.2,-8],[0,2.3,-9],[49,49],[0,2,-8],[A([-.55,0,.7],'happy','walk',1.58,'Nara')],.9),
  S('beach',[-1.5,3.2,5.4],[-2.4,3.7,3.8],[-4.35,4.1,1.3],[-4.45,4.7,1.3],[47,44],[-4.3,4.7,1.3],[],.8),
- S('park',[.7,1.9,6.1],[-.3,1.75,5.6],[-.1,1.05,.5],[-.05,1.05,.5],[49,47],[0,1,.6],[A([-.72,0,.8],'excited','throw'),A([.72,0,-.35],'happy','catch',1.58,'Nara')],1.0),
- S('park',[3.7,3.3,8.5],[2.2,2.7,7.0],[-.4,1.2,-2],[-.35,1.2,-1.7],[49,48],[-.5,1,-1],[A([-.4,0,1.2],'laugh','wave'),A([1.5,0,-.6],'happy','walk',1.58,'Nara'),A([-3.0,0,-3],'happy','wave',1.69,'Dimas')],1.1),
+ S('park',[.2,1.9,6.6],[-.7,1.75,6.1],[-.45,1.05,.5],[-.4,1.05,.5],[49,47],[0,1,.6],[A([-.72,0,.8],'excited','throw'),A([.72,0,-.35],'happy','catch',1.58,'Nara')],1.0),
+ S('park',[3.7,3.3,8.5],[2.2,2.7,7.0],[-.4,1.2,-2],[-.35,1.2,-1.7],[49,48],[-.5,1,-1],[A([-.4,0,1.2],'laugh','wave'),A([.95,0,.1],'happy','walk',1.58,'Nara'),A([-2.1,0,-1.6],'happy','wave',1.69,'Dimas')],1.1),
  S('street',[.1,1.6,6.9],[-.05,1.52,6.22],[-.18,1.08,3.8],[-.18,1.15,3.8],[45,40],[-.32,1.15,3.8],[A([-.32,0,3.8],'serious','concern',1.72)],1.5,'crisis'),
  S('street',[1.1,2.15,8.6],[-.5,1.85,7.7],[-.15,1.02,1.2],[-.2,1.02,1.2],[51,48],[-.45,1.0,4.4],[A([-.45,0,4.4],'worried','cold',1.72)],2.5,'crisis'),
  S('beach',[6.6,2.4,10.5],[4.7,2.15,9],[0,2.2,-7],[0,2.2,-7],[49,48],[0,2.3,-7],[],1.3,'cold'),
@@ -61,7 +61,7 @@ function overlay(ctx,Path,st,T){let {c,s,i,u,t,p,frame}=st;ctx.save();ctx.scale(
  if(i===0){text(ctx,Path,s.title,540,y,108,'#f8f6ec',960);text(ctx,Path,s.subtitle,540,y+88,82,'#f4d398',960);}else if(i===8){text(ctx,Path,'TAPI...',540,300,135,'#f4d398');}else{text(ctx,Path,s.title,540,y,i===23?64:73,'#f9f8f3',950);if(s.subtitle)text(ctx,Path,s.subtitle,540,y+64,48,'#efd09a',940);}ctx.globalAlpha=1;
  // Clear illustrative graphics, not numerical claims.
  if([9,11,12,13,14,15,16,17,18].includes(i)){rrect(ctx,384,383,312,38,19,'rgba(9,29,45,.70)');text(ctx,Path,'SIMULASI HIPOTETIS',540,409,23,'#cfe6f4',283);}
- if(i===10){const x=798,y=610; rrect(ctx,x-44,y,88,402,44,'rgba(13,39,58,.85)');rrect(ctx,x-12,y+27,24,305,12,'#d8e8ef');let l=110+145*ease(u);rrect(ctx,x-12,y+305-l,24,l,12,'#63b6da');ctx.beginPath();ctx.arc(x,y+345,32,0,Math.PI*2);ctx.fillStyle='#63b6da';ctx.fill();text(ctx,Path,'TROPIS',x,566,37,'#f4d398');text(ctx,Path,'DI BAWAH 0°C',x,1065,36,'#e4f4ff',300);}
+ if(i===10){const x=735,y=610; rrect(ctx,x-44,y,88,402,44,'rgba(13,39,58,.85)');rrect(ctx,x-12,y+27,24,305,12,'#d8e8ef');let l=110+145*ease(u);rrect(ctx,x-12,y+305-l,24,l,12,'#63b6da');ctx.beginPath();ctx.arc(x,y+345,32,0,Math.PI*2);ctx.fillStyle='#63b6da';ctx.fill();text(ctx,Path,'TROPIS',x,566,37,'#f4d398');text(ctx,Path,'DI BAWAH 0°C',x,1065,36,'#e4f4ff',300);}
  if(i===15){const x=750,y=1050;for(let j=0;j<5;j++){let h=(70+j*53)*ease(clamp(u*1.5-j*.10));rrect(ctx,x-90+j*46,y-h,29,h,8,j>2?'#e8b36c':'#9dc8de');}text(ctx,Path,'ENERGI',x+5,y+70,42,'#e5edf6');}
  if(i===16){const day=Math.floor(u*20);rrect(ctx,325,630,430,370,30,'rgba(15,38,58,.86)');text(ctx,Path,u<.33?'HARI 01':u<.66?'MINGGU 01':'MINGGU 03',540,735,65,'#f2d49c');for(let k=0;k<21;k++){let x=366+k%7*53,y=785+Math.floor(k/7)*53;rrect(ctx,x,y,37,37,7,k<=day?'#d7b675':'#41637a');}}
  if(i===18){const x=160,y=1275;ctx.save();ctx.shadowBlur=16;ctx.shadowColor='#c6a35b';ctx.strokeStyle='#f2c986';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x,y);for(let k=1;k<6;k++){let xx=x+k*140,yy=y-(60+k*k*17)*ease(u);ctx.lineTo(xx,yy);}ctx.stroke();const xx=x+700,yy=y-485*ease(u);ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-55,yy+10);ctx.lineTo(xx-14,yy+56);ctx.closePath();ctx.fillStyle='#f2c986';ctx.fill();ctx.restore();text(ctx,Path,'ILUSTRASI',540,1370,30,'#f4d398');}
