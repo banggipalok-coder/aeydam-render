@@ -1,0 +1,17 @@
+node_modules/
+out/
+previews/
+_backup-v2/
+dist/
+logs/
+kaggle-full/
+kaggle-tpu/
+kaggle-qc/
+identity-check.jpg
+test-results.json
+public/audio/ambience.wav
+public/audio/music.wav
+public/audio/sfx.wav
+public/audio/voice-mixed.wav
+public/audio/voice-original.wav
+*.mp4

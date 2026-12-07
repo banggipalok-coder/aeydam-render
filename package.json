@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  },
+  "name": "aeydam-whatif-ep02-cinematic-v2",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.tsx",
+    "still": "remotion still src/index.tsx AEY-WI-EP02 out/still.png --frame=35 --timeout=180000",
+    "render": "remotion render src/index.tsx AEY-WI-EP02 out/AEYDAM-WHATIF-EP02.mp4 --codec=h264 --crf=18 --concurrency=2 --timeout=180000"
+  },
+  "version": "3.0.0"
+}

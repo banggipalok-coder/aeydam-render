@@ -1,0 +1,462 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voiceSeconds": 70.75,
+  "durationInFrames": 2123,
+  "shots": [
+    {
+      "start": 0,
+      "end": 86,
+      "kind": "hook",
+      "title": "INDONESIA",
+      "subtitle": "TIBA-TIBA BERSALJU?"
+    },
+    {
+      "start": 86,
+      "end": 130,
+      "kind": "window",
+      "title": "BESOK PAGI",
+      "subtitle": ""
+    },
+    {
+      "start": 130,
+      "end": 248,
+      "kind": "street",
+      "title": "SELURUH INDONESIA",
+      "subtitle": "BERUBAH PUTIH"
+    },
+    {
+      "start": 248,
+      "end": 320,
+      "kind": "monas",
+      "title": "JAKARTA",
+      "subtitle": "MONAS"
+    },
+    {
+      "start": 320,
+      "end": 377,
+      "kind": "bali",
+      "title": "BALI",
+      "subtitle": "PANTAI TROPIS"
+    },
+    {
+      "start": 377,
+      "end": 465,
+      "kind": "palm",
+      "title": "POHON KELAPA",
+      "subtitle": "DISELIMUTI SALJU"
+    },
+    {
+      "start": 465,
+      "end": 552,
+      "kind": "play",
+      "title": "BOLA SALJU",
+      "subtitle": ""
+    },
+    {
+      "start": 552,
+      "end": 658,
+      "kind": "playwide",
+      "title": "SUASANA BARU",
+      "subtitle": ""
+    },
+    {
+      "start": 658,
+      "end": 706,
+      "kind": "twist",
+      "title": "TAPI...",
+      "subtitle": ""
+    },
+    {
+      "start": 706,
+      "end": 822,
+      "kind": "storm",
+      "title": "JIKA DINGIN BERTAHAN",
+      "subtitle": ""
+    },
+    {
+      "start": 822,
+      "end": 886,
+      "kind": "tropic",
+      "title": "NEGARA TROPIS",
+      "subtitle": ""
+    },
+    {
+      "start": 886,
+      "end": 1030,
+      "kind": "house",
+      "title": "RUMAH TROPIS",
+      "subtitle": "BUKAN MUSIM DINGIN"
+    },
+    {
+      "start": 1030,
+      "end": 1066,
+      "kind": "rice",
+      "title": "PADI",
+      "subtitle": ""
+    },
+    {
+      "start": 1066,
+      "end": 1104,
+      "kind": "banana",
+      "title": "PISANG",
+      "subtitle": ""
+    },
+    {
+      "start": 1104,
+      "end": 1200,
+      "kind": "road",
+      "title": "JALAN LICIN",
+      "subtitle": ""
+    },
+    {
+      "start": 1200,
+      "end": 1287,
+      "kind": "power",
+      "title": "KEBUTUHAN LISTRIK",
+      "subtitle": "MENINGKAT"
+    },
+    {
+      "start": 1287,
+      "end": 1370,
+      "kind": "weeks",
+      "title": "BERMINGGU-MINGGU",
+      "subtitle": ""
+    },
+    {
+      "start": 1370,
+      "end": 1419,
+      "kind": "harvest",
+      "title": "PRODUKSI PANGAN",
+      "subtitle": "TERGANGGU"
+    },
+    {
+      "start": 1419,
+      "end": 1516,
+      "kind": "prices",
+      "title": "HARGA PANGAN",
+      "subtitle": "BERPOTENSI NAIK"
+    },
+    {
+      "start": 1516,
+      "end": 1590,
+      "kind": "beauty",
+      "title": "INDAH...",
+      "subtitle": ""
+    },
+    {
+      "start": 1590,
+      "end": 1737,
+      "kind": "reality",
+      "title": "BELUM TENTU",
+      "subtitle": "KABAR BAIK"
+    },
+    {
+      "start": 1737,
+      "end": 1860,
+      "kind": "choice",
+      "title": "KALAU BESOK BERSALJU...",
+      "subtitle": ""
+    },
+    {
+      "start": 1860,
+      "end": 1992,
+      "kind": "choice2",
+      "title": "MAIN SALJU",
+      "subtitle": "ATAU SELIMUT?"
+    },
+    {
+      "start": 1992,
+      "end": 2123,
+      "kind": "outro",
+      "title": "TULIS DI KOMENTAR",
+      "subtitle": "FOLLOW UNTUK WHAT IF BERIKUTNYA"
+    }
+  ],
+  "cues": [
+    {
+      "start": 0,
+      "end": 51,
+      "text": "Bayangin, besok pagi",
+      "lines": [
+        "Bayangin, besok pagi"
+      ]
+    },
+    {
+      "start": 51,
+      "end": 90,
+      "text": "kamu bangun tidur,",
+      "lines": [
+        "kamu bangun tidur,"
+      ]
+    },
+    {
+      "start": 90,
+      "end": 132,
+      "text": "membuka jendela...",
+      "lines": [
+        "membuka jendela..."
+      ]
+    },
+    {
+      "start": 132,
+      "end": 188,
+      "text": "dan seluruh Indonesia",
+      "lines": [
+        "dan seluruh Indonesia"
+      ]
+    },
+    {
+      "start": 188,
+      "end": 248,
+      "text": "tiba-tiba diselimuti salju!",
+      "lines": [
+        "tiba-tiba diselimuti salju!"
+      ]
+    },
+    {
+      "start": 248,
+      "end": 320,
+      "text": "Monas berubah jadi serba putih,",
+      "lines": [
+        "Monas berubah jadi serba putih,"
+      ]
+    },
+    {
+      "start": 320,
+      "end": 377,
+      "text": "pantai di Bali tertutup salju,",
+      "lines": [
+        "pantai di Bali tertutup salju,"
+      ]
+    },
+    {
+      "start": 377,
+      "end": 465,
+      "text": "bahkan pohon kelapa terlihat seperti pohon Natal!",
+      "lines": [
+        "bahkan pohon kelapa terlihat seperti",
+        "pohon Natal!"
+      ]
+    },
+    {
+      "start": 465,
+      "end": 517,
+      "text": "Orang-orang keluar rumah,",
+      "lines": [
+        "Orang-orang keluar rumah,"
+      ]
+    },
+    {
+      "start": 517,
+      "end": 552,
+      "text": "bermain bola salju,",
+      "lines": [
+        "bermain bola salju,"
+      ]
+    },
+    {
+      "start": 552,
+      "end": 600,
+      "text": "dan menikmati suasana",
+      "lines": [
+        "dan menikmati suasana"
+      ]
+    },
+    {
+      "start": 600,
+      "end": 658,
+      "text": "yang selama ini cuma bisa kita lihat di film.",
+      "lines": [
+        "yang selama ini cuma bisa kita lihat di",
+        "film."
+      ]
+    },
+    {
+      "start": 658,
+      "end": 706,
+      "text": "Tapi...",
+      "lines": [
+        "Tapi..."
+      ]
+    },
+    {
+      "start": 706,
+      "end": 774,
+      "text": "kalau suhu dingin ini terus bertahan,",
+      "lines": [
+        "kalau suhu dingin ini terus bertahan,"
+      ]
+    },
+    {
+      "start": 774,
+      "end": 822,
+      "text": "apa yang akan terjadi?",
+      "lines": [
+        "apa yang akan terjadi?"
+      ]
+    },
+    {
+      "start": 822,
+      "end": 886,
+      "text": "Indonesia adalah negara tropis.",
+      "lines": [
+        "Indonesia adalah negara tropis."
+      ]
+    },
+    {
+      "start": 886,
+      "end": 951,
+      "text": "Sebagian besar rumah kita dirancang",
+      "lines": [
+        "Sebagian besar rumah kita dirancang"
+      ]
+    },
+    {
+      "start": 951,
+      "end": 1030,
+      "text": "untuk menghadapi panas, bukan suhu di bawah nol derajat.",
+      "lines": [
+        "untuk menghadapi panas, bukan suhu di",
+        "bawah nol derajat."
+      ]
+    },
+    {
+      "start": 1030,
+      "end": 1104,
+      "text": "Tanaman seperti padi dan pisang bisa rusak.",
+      "lines": [
+        "Tanaman seperti padi dan pisang bisa",
+        "rusak."
+      ]
+    },
+    {
+      "start": 1104,
+      "end": 1151,
+      "text": "Jalanan menjadi licin,",
+      "lines": [
+        "Jalanan menjadi licin,"
+      ]
+    },
+    {
+      "start": 1151,
+      "end": 1200,
+      "text": "transportasi terganggu,",
+      "lines": [
+        "transportasi terganggu,"
+      ]
+    },
+    {
+      "start": 1200,
+      "end": 1287,
+      "text": "dan kebutuhan listrik untuk menghangatkan ruangan meningkat.",
+      "lines": [
+        "dan kebutuhan listrik untuk",
+        "menghangatkan ruangan meningkat."
+      ]
+    },
+    {
+      "start": 1287,
+      "end": 1370,
+      "text": "Kalau kondisi ini berlangsung berminggu-minggu,",
+      "lines": [
+        "Kalau kondisi ini berlangsung",
+        "berminggu-minggu,"
+      ]
+    },
+    {
+      "start": 1370,
+      "end": 1419,
+      "text": "produksi pangan bisa terganggu",
+      "lines": [
+        "produksi pangan bisa terganggu"
+      ]
+    },
+    {
+      "start": 1419,
+      "end": 1516,
+      "text": "dan harga kebutuhan sehari-hari berpotensi melonjak.",
+      "lines": [
+        "dan harga kebutuhan sehari-hari",
+        "berpotensi melonjak."
+      ]
+    },
+    {
+      "start": 1516,
+      "end": 1590,
+      "text": "Ternyata, salju yang terlihat indah",
+      "lines": [
+        "Ternyata, salju yang terlihat indah"
+      ]
+    },
+    {
+      "start": 1590,
+      "end": 1662,
+      "text": "belum tentu menjadi kabar baik",
+      "lines": [
+        "belum tentu menjadi kabar baik"
+      ]
+    },
+    {
+      "start": 1662,
+      "end": 1737,
+      "text": "bagi negara yang terbiasa dengan iklim tropis.",
+      "lines": [
+        "bagi negara yang terbiasa dengan iklim",
+        "tropis."
+      ]
+    },
+    {
+      "start": 1737,
+      "end": 1803,
+      "text": "Tapi kalau Indonesia benar-benar turun salju",
+      "lines": [
+        "Tapi kalau Indonesia benar-benar turun",
+        "salju"
+      ]
+    },
+    {
+      "start": 1803,
+      "end": 1860,
+      "text": "besok pagi...",
+      "lines": [
+        "besok pagi..."
+      ]
+    },
+    {
+      "start": 1860,
+      "end": 1928,
+      "text": "kamu bakal langsung bermain salju,",
+      "lines": [
+        "kamu bakal langsung bermain salju,"
+      ]
+    },
+    {
+      "start": 1928,
+      "end": 1992,
+      "text": "atau memilih bersembunyi di balik selimut?",
+      "lines": [
+        "atau memilih bersembunyi di balik",
+        "selimut?"
+      ]
+    },
+    {
+      "start": 1992,
+      "end": 2043,
+      "text": "Tulis di kolom komentar,",
+      "lines": [
+        "Tulis di kolom komentar,"
+      ]
+    },
+    {
+      "start": 2043,
+      "end": 2123,
+      "text": "dan jangan lupa follow untuk konten menarik berikutnya!",
+      "lines": [
+        "dan jangan lupa follow untuk konten",
+        "menarik berikutnya!"
+      ]
+    }
+  ]
+}
