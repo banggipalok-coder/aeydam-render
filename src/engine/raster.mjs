@@ -887,8 +887,8 @@ if (mat === -1) {
       // at slightly different angles, deep blue-grey in shade.
       const paneVar = hash2(Math.floor((px + pz) * 0.9) + Math.round(alR * 40),
                             Math.floor(py * 1.4) * 13 + Math.round(alB * 40));
-      envAmt = 0.30 + 0.52 * fresnel + paneVar * 0.20;
-      R *= 0.72; G *= 0.78; B *= 0.88;
+      envAmt = 0.16 + 0.34 * fresnel + paneVar * 0.12;
+      R *= 0.52; G *= 0.60; B *= 0.72;
       // A small minority of panes glow from inside — the city is
       // empty, so lit windows must stay sparse (QC: jangan ramai).
       const pane = hash2(Math.round(alR * 255) * 3 + Math.round(alG * 255),
