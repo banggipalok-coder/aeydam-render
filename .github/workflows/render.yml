@@ -54,6 +54,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "chunk-*", merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Concat + mux master audio + QC probe
         run: |
           ls -lh chunk-*.mp4
