@@ -46,7 +46,9 @@ meshes.street=filtered;
 return {meshes,shadows,motions};}
 export const meshNames=names;export const hasShadow=n=>shadowNames.has(n);
 // Wind bends coherent world-space leaf groups and water ripples. CPU-only; shadow maps are static approximations.
-const scratchBufs=new Map();const scratch=n=>{let b=scratchBufs.get(n);if(!b){b=new Float32Array(n);scratchBufs.set(n,b);}return b;};function windMesh(mesh,ranges,t,storm,st){if(!ranges?.length)return mesh;
+// Buffer baru tiap panggilan: draw() berjalan konkuren (decode SVG async),
+// buffer bersama membuat segitiga tertarik/ngeglitch antar-frame.
+const scratch=n=>new Float32Array(n);function windMesh(mesh,ranges,t,storm,st){if(!ranges?.length)return mesh;
 const out=scratch(mesh.length);out.set(mesh);for(const {group,start,count} of ranges){for(let i=start*16;i<(start+count)*16;i+=16){for(let j=0;j<9;j+=3){let x=mesh[i+j],y=mesh[i+j+1],z=mesh[i+j+2];if(group==='sash'){out[i+j]=x-(st.i===1?.88*ease(st.u):.65);continue;}if(group==='foam'){out[i+j+2]=z+.18*Math.sin(t*1.65+x*.12);continue;}let a=(group==='rice'||group==='grain'?.13:.06)*Math.min(1.7,storm)*clamp(y*.8,0,1);out[i+j]=x+a*Math.sin(t*2.7+z*.45+x*.15);out[i+j+2]=z+a*.5*Math.sin(t*2.1+x*.5);}}}return out;}
 function moving(mesh,base,list){const items=Array.isArray(list[0])?list:[list];const out=scratch(base.length+mesh.length*items.length);out.set(base);items.forEach(([x,z,angle],k)=>{const off=base.length+k*mesh.length;out.set(mesh,off);const co=Math.cos(angle),si=Math.sin(angle);for(let i=off;i<off+mesh.length;i+=16){for(let j=0;j<9;j+=3){let a=out[i+j],b=out[i+j+2];out[i+j]=co*a+si*b+x;out[i+j+2]=-si*a+co*b+z;}let a=out[i+12],b=out[i+14];out[i+12]=co*a+si*b;out[i+14]=-si*a+co*b;}});return out;}
 const parkedCars=[[-3.7,-8,Math.PI/2],[3.7,-18,-Math.PI/2],[-3.7,-30,Math.PI/2]];
