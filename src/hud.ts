@@ -57,9 +57,9 @@ export function drawHud(ctx: CanvasRenderingContext2D, shot: Shot, frame: number
   // frame start+38 selama 26 frame, + shadow halus. Shot pertama tanpa settle.
   const first = shot.start === 0;
   const a = ease(clamp((frame - shot.start + 1) / 7));
-  const y = (first ? 290 : 235) + (1 - a) * 22;
-  const settle = first ? 1 : 1 - 0.15 * ease(clamp((frame - shot.start - 38) / 26));
-  ctx.globalAlpha = (first ? 0.90 + 0.10 * a : 0.60 + 0.40 * a) * settle;
+  const y = first ? 290 + (1 - a) * 22 : 235; // judul persisten: tanpa masuk ulang tiap cut
+  const settle = first ? 1 : 0.85;
+  ctx.globalAlpha = (first ? 0.90 + 0.10 * a : 1) * settle;
   if (first) { // hook: layout EP03 tidak diubah, shadow saja yang membantu
     fitText(ctx, shot.title, 540, y, 108, '#f8f6ec', 960, 800, true);
     fitText(ctx, shot.sub, 540, y + 88, 82, '#f4d398', 960, 800, true);
@@ -76,6 +76,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, shot: Shot, frame: number
   // ASR nyata; word highlight kuning mengikuti frame mulai tiap kata
   // (cue.words), di dalam panel/layout EP03 yang sama persis.
   if (cue) {
+    ctx.globalAlpha = Math.min(1, (frame - cue.start + 1) / 4, (cue.end - frame) / 4);
     const timed = (cue as Cue & {words?: {w: string; start: number; end: number}[]}).words;
     const words = timed?.length ? timed.map((w) => w.w) : cue.text.split(' ');
     ctx.font = `700 51px ${FONT}`;
@@ -141,6 +142,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, shot: Shot, frame: number
         x += ctx.measureText(words[wi]).width + sp;
       });
     });
+    ctx.globalAlpha = 1;
   }
   ctx.restore();
 }

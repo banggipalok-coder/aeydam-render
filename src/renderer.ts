@@ -71,7 +71,7 @@ function drawGrade(ctx: CanvasRenderingContext2D, sceneKey: string, frame: numbe
     const y = mod(s2 * 1980 - t * (5 + s3 * 9) + Math.sin(t * 0.6 + i * 1.93) * 14, 1980) - 30;
     const r = fgP ? 11 + s3 * 17 : 0.9 + s3 * s3 * 2.6;
     const tw = 0.62 + 0.38 * Math.sin(t * (0.9 + s1 * 1.6) + i * 2.39);
-    const zone = y < 400 || y > 1440 ? 0.32 : 1; // redam di zona judul/subtitle
+    const zone = 0.32 + 0.68 * Math.min(1, Math.max(0, (Math.min(y - 340, 1500 - y)) / 160)); // redam halus zona judul/subtitle
     const a = (fgP ? 0.028 : 0.05 + s1 * 0.13) * tw * zone;
     if (fgP) {
       const pg = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -103,7 +103,7 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
   const scene = SCENES[shot.scene];
   const ck = CAMERAS[shot.id];
   const u = clamp((frame - shot.start) / Math.max(1, shot.end - shot.start));
-  const ue = ease(u);
+  const ue = 0.45 * u + 0.55 * ease(u); // kecepatan kamera tak nol di ujung shot
   const t = frame / FPS;
   // Handheld mikro halus (seeded, bukan acak dinding).
   const shake: [number, number, number] = [
@@ -111,9 +111,9 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
     Math.sin(t * 1.1 + 2) * 0.006,
     0,
   ];
-  const eye = lerp3(ck.eye0, ck.eye1, ue); eye[0] += shake[0]; eye[1] += shake[1];
+  const eye = lerp3(ck.eye0, ck.eye1, ue * 0.62); // travel kamera diperkecil: orbit besar v2 terbaca menyentak eye[0] += shake[0]; eye[1] += shake[1];
   const look = lerp3(ck.look0, ck.look1, ue);
-  const cam = makeCam(eye, look, mix(ck.fov0, ck.fov1, ue), (ck.roll ?? 0) * Math.sin(Math.PI * u));
+  const cam = makeCam(eye, look, mix(ck.fov0, ck.fov1, ue), (ck.roll ?? 0) * Math.sin(Math.PI * u) ** 2);
   skyGradient(ctx, cam.w, cam.h, scene.sky);
   const mesh = scene.build(t, u, shot.id); // buffer segar per frame
   renderMesh(ctx, cam, mesh.polys, scene.light);
@@ -122,14 +122,17 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
     .map((a) => ({a, d: project(cam, a.point)[2]}))
     .sort((p, q) => q.d - p.d);
   const drawn: {character: string; heightPct: number; depth: number}[] = [];
-  for (let i = 0; i < actors.length; i++) {
-    const info: DrawnActor = await drawActor(ctx, cam, actors[i].a, t, u, frame, i);
-    drawn.push({character: actors[i].a.character, heightPct: info.heightPct, depth: info.depth});
-  }
+  const actorDepths = actors.map((x) => x.d);
+  const drawActors = async () => {
+    for (let i = 0; i < actors.length; i++) {
+      const info: DrawnActor = await drawActor(ctx, cam, actors[i].a, t, u, frame, i);
+      drawn.push({character: actors[i].a.character, heightPct: info.heightPct, depth: info.depth});
+    }
+  };
   // Kawanan nyamuk: variasi ukuran/fase/warna individu, bayangan dinamis di tanah.
   const swarm = scene.swarm?.(t, u, shot.id);
   if (swarm) {
-    const items = [];
+    const items: {seed: number; pos: [number,number,number]; pos2: [number,number,number]; x: number; y: number; d: number}[] = [];
     for (let i = 0; i < swarm.count; i++) {
       const seed = (swarm.seedBase ?? 0) + i * 1.618;
       const pos = swarmPos(seed, t, swarm.center, swarm.radius, swarm.attract ?? 0.5);
@@ -139,7 +142,8 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
       items.push({seed, pos, pos2, x, y, d});
     }
     items.sort((p, q) => q.d - p.d);
-    for (const it of items) {
+    const nearestActor = actorDepths.length ? Math.min(...actorDepths) : -1;
+    const drawSwarm = (list: typeof items) => { for (const it of list) {
       const lenPx = (cam.focal * swarm.lenM * (0.75 + rnd(it.seed * 9) * 0.6)) / it.d;
       if (it.pos[1] > 0.25 && lenPx > 26) { // bayangan dinamis mengikuti posisi
         const [sx, sy, sd] = project(cam, [it.pos[0] + 0.22, 0.02, it.pos[2]]);
@@ -150,7 +154,13 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
       }
       drawMosquito(ctx, it.x, it.y, lenPx, headingOf(it.pos, it.pos2) + (rnd(it.seed) - 0.5) * 0.4, t, it.seed,
         {belly: clamp(swarm.belly * (0.5 + rnd(it.seed * 4))), proboscis: 0.25 + 0.5 * rnd(it.seed * 6), legSpread: 0.35});
-    }
+    } };
+    // Nyamuk di belakang aktor digambar sebelum aktor (anti tembus wajah).
+    drawSwarm(items.filter((it) => it.d > nearestActor));
+    await drawActors();
+    drawSwarm(items.filter((it) => it.d <= nearestActor));
+  } else {
+    await drawActors();
   }
   for (const h of scene.heroes?.(t, u, shot.id) ?? []) {
     const [x, y, d] = project(cam, h.pos);
@@ -170,13 +180,7 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
   drawGrade(ctx, shot.scene, frame, t);
   // Whip-pan di 5 frame terakhir shot tertentu (transisi beralasan, bukan fade kosong).
   // Transisi akhir shot: fade halus 6 frame (streak acak v1 terbaca glitch).
-  const remain = shot.end - frame;
-  if (remain <= 6 && shot.id !== 'closing-cta') {
-    const a = ease((6 - remain) / 6);
-    ctx.save(); ctx.globalAlpha = a * 0.28;
-    ctx.fillStyle = 'rgba(10,18,32,1)'; ctx.fillRect(0, 0, 1080, 1920);
-    ctx.restore();
-  }
+  // Fade akhir shot v2 dihapus: dip-and-pop tiap cut terbaca glitch.
   drawHud(ctx, shot, frame, cueAt(frame));
   return {shotId: shot.id, actors: drawn};
 }

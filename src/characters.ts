@@ -7,6 +7,8 @@ export interface Actor {
   point: V3;            // anchor tanah (kaki)
   heightM: number;      // tinggi dunia terkunci per karakter
   expression: string;
+  expression2?: string;      // ekspresi tujuan crossfade
+  expressionBlend?: number;  // 0..1
   action: string;
   phase?: number;
   widthScale?: number;  // bulking: badan lebih lebar, anatomi tetap terhubung
@@ -34,7 +36,7 @@ const seq = (u: number, keys: [number, number][]): number => {
   for (let i = 1; i < keys.length; i++) {
     if (u <= keys[i][0]) {
       const [u0, v0] = keys[i - 1], [u1, v1] = keys[i];
-      return v0 + (v1 - v0) * ease(clamp((u - u0) / Math.max(1e-6, u1 - u0)));
+      const x = clamp((u - u0) / Math.max(1e-6, u1 - u0)); return v0 + (v1 - v0) * (0.32 * x + 0.68 * ease(x));
     }
   }
   return keys[keys.length - 1][1];
@@ -73,8 +75,8 @@ function poseFor(a: Actor, t: number, u: number, frame: number): Pose {
   };
   const body = (ub: number, head: number, lx: number, ly: number, sx: number, sy: number, kB = act, kH = lag) => {
     angles['upper-body'] = lp(1.1 * breath, ub, kB) + 0.7 * breath * kB;
-    angles.head = lp(angles.head, head, kH);
-    look[0] = lp(look[0], lx, eye); look[1] = lp(look[1], ly, eye);
+    angles.head = lp(angles.head, head, kH) + (1.5 * Math.sin(tt * 1.15 + 0.6) + 0.6 * Math.sin(tt * 2.3)) * 0.35 * kH;
+    look[0] = lp(look[0], lx, eye) + Math.sin(tt * 0.55) * 0.5 * eye; look[1] = lp(look[1], ly, eye) + 0.35 * Math.sin(tt * 0.8) * 0.5 * eye;
     shift = [lp(shift[0], sx, kB), lp(shift[1], sy, kB) + 4.5 * ant];
   };
   switch (a.action) {
@@ -192,7 +194,8 @@ function svgImage(svg: string): Promise<HTMLImageElement> {
       const img = new Image();
       img.onload = () => res(img);
       img.onerror = rej;
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      const big = svg.replace(/width="410"/, 'width="820"').replace(/height="810"/, 'height="1620"');
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(big);
     });
     if (imgCache.size > 240) imgCache.clear(); // buffer segar, anti bocor antar-frame
     imgCache.set(key, p);
@@ -207,6 +210,15 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
   if (a.view && a.view !== 'front') { pose.view = a.view; delete pose.expression; delete pose.hands; delete pose.plantFeet; delete pose.foreground; }
   const {svg, attachments} = renderRig(pose) as unknown as {svg: string; attachments: Record<string, [number, number]>};
   const img = await svgImage(svg);
+  // Crossfade ekspresi (anti snap wajah 1 frame, mis. Dimas excited->worried).
+  let img2: HTMLImageElement | null = null;
+  const eBlend = a.expression2 ? clamp(a.expressionBlend ?? 0) : 0;
+  if (a.expression2 && eBlend > 0.001 && eBlend < 0.999 && (!a.view || a.view === 'front')) {
+    const pose2 = {...pose, expression: a.expression2};
+    img2 = await svgImage((renderRig(pose2) as unknown as {svg: string}).svg);
+  } else if (a.expression2 && eBlend >= 0.999 && (!a.view || a.view === 'front')) {
+    img2 = await svgImage((renderRig({...pose, expression: a.expression2}) as unknown as {svg: string}).svg);
+  }
   const [fx, fy, depth] = project(cam, a.point);
   const heightPx = (cam.focal * a.heightM) / depth; // skala dari kamera, bukan speaker-scale
   const wPx = heightPx * (410 / 810) * (a.widthScale ?? 1);
@@ -220,11 +232,14 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
   g.addColorStop(0, 'rgba(8,12,20,0.36)'); g.addColorStop(1, 'rgba(8,12,20,0)');
   ctx.save(); ctx.translate(fx, fy); ctx.scale(1, 0.26); ctx.translate(-fx, -fy);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-  ctx.drawImage(img, x0, y0, wPx, heightPx);
+  if (img2 && eBlend >= 0.999) ctx.drawImage(img2, x0, y0, wPx, heightPx);
+  else { ctx.drawImage(img, x0, y0, wPx, heightPx);
+    if (img2) { ctx.save(); ctx.globalAlpha = eBlend; ctx.drawImage(img2, x0, y0, wPx, heightPx); ctx.restore(); } }
   const sx = wPx / 410, sy = heightPx / 810;
   // Perut menonjol terhubung badan (di atas jas, mengikuti anchor torso).
   if (a.belly) {
-    const bx = fx, by = y0 + heightPx * 0.545, br = wPx * 0.30 * a.belly;
+    const pShift = (pose.shift ?? [0, 0]) as [number, number];
+    const bx = fx + pShift[0] * sx, by = y0 + heightPx * 0.545 + pShift[1] * sy, br = wPx * 0.30 * a.belly;
     const bg = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.35, br * 0.1, bx, by, br);
     bg.addColorStop(0, '#f7e8d2'); bg.addColorStop(0.75, '#eccfa8'); bg.addColorStop(1, '#cfa87e');
     ctx.beginPath(); ctx.ellipse(bx, by, br, br * 0.88, 0, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
@@ -312,7 +327,8 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
     ctx.restore();
   }
   if (a.cap) { // topi petugas: mengikuti posisi kepala master
-    const cx = fx, cy = y0 + heightPx * 0.062;
+    const cShift = (pose.shift ?? [0, 0]) as [number, number];
+    const cx = fx + cShift[0] * sx, cy = y0 + heightPx * 0.062 + cShift[1] * sy;
     ctx.beginPath(); ctx.ellipse(cx, cy, wPx * 0.21, heightPx * 0.035, 0, Math.PI, Math.PI * 2);
     ctx.fillStyle = '#1f6f6b'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(cx, cy, wPx * 0.27, heightPx * 0.014, 0, 0, Math.PI * 2);

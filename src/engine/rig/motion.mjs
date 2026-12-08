@@ -15,7 +15,7 @@ export const clips=[
 export const DURATION=clips.reduce((s,c)=>s+c.frames,0);
 export const mod=(x,n)=>((x%n)+n)%n;
 const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
-const blinkAt=(f,points)=>Math.max(0,...points.map(t=>Math.max(0,1-Math.abs(f-t)/3)))*.92;
+const blinkAt=(f,points)=>Math.max(0,...points.map(t=>{const x=Math.max(0,1-Math.abs(f-t)/4);return x*x*(3-2*x)}))*.92;
 const p=manifest.side.pivots;
 // Continuous root travel. Each planted shoe is a stationary world-space target;
 // lift and horizontal recovery are separate curves. Both legs use real side art.

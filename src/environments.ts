@@ -137,23 +137,9 @@ const priceTag = (ctx: CanvasRenderingContext2D, cam: Cam, p: V3, title: string,
   const w = Math.max(ctx.measureText(title).width, ctx.measureText(price).width) + 38;
   const baseX = clamp(x, w / 2 + 22, 1080 - w / 2 - 22);
   const baseY = clamp(y, TEXT_TOP + 60, 1400);
-  let cx = baseX, cy = baseY, best = Infinity;
-  for (const dy of [0, -120, 120, -240, 240, -360, 360, -480])
-    for (const dx of [0, -55, 55, -110, 110, -165, 165, -220, 220, -275, 275, -330, 330]) {
-      const px = clamp(baseX + dx, w / 2 + 22, 1080 - w / 2 - 22);
-      const py = clamp(baseY + dy, TEXT_TOP + 60, 1400);
-      let overlap = 0;
-      for (const [rx, ry, rw, rh] of avoid) {
-        const ox = Math.min(px + w / 2, rx + rw + 6) - Math.max(px - w / 2, rx - 6);
-        const oy = Math.min(py + 50, ry + rh + 6) - Math.max(py - 52, ry - 6);
-        if (ox > 0 && oy > 0) overlap += ox * oy;
-      }
-      // Penalti ekstra geser ke bawah: lebih baik naik di atas kepala aktor
-      // daripada turun mendekati panel subtitle.
-      const score = overlap * 6 + Math.hypot(px - baseX, py - baseY) * 1.5
-        + Math.max(0, py - baseY) * 2;
-      if (score < best) { best = score; cx = px; cy = py; }
-    }
+  // Posisi terkunci: offset tetap dari jangkar dunia pod. Grid kandidat
+  // v2 membuat pil teleport 55-120px saat skor bersilangan (glitch klinik).
+  const cx = baseX, cy = clamp(baseY + 95, TEXT_TOP + 60, 1400);
   ctx.strokeStyle = 'rgba(20,40,50,0.5)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
   ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - 52, w, 100, 18);
@@ -211,7 +197,7 @@ const floorBlob = (m: Mesh, x: number, z: number, rx: number, rz: number, col: R
 const contact = (m: Mesh, x: number, z: number, rx: number, rz: number, a = 0.2) => {
   floorBlob(m, x + rx * 0.16, z + rz * 0.12, rx * 1.12, rz * 1.12, H('#0a1018'), a * 0.4);
   floorBlob(m, x + rx * 0.14, z + rz * 0.1, rx, rz, H('#0a1018'), a * 0.6);
-  floorBlob(m, x, z, rx * 0.7, rz * 0.7, H('#060a12'), a * 1.15);
+  floorBlob(m, x, z, rx * 0.7, rz * 0.7, H('#060a12'), a * 0.62);
   // Rim pantulan lantai di sisi cahaya (kiri-atas): memisahkan objek dari lantai.
   floorBlob(m, x - rx * 0.55, z - rz * 0.4, rx * 0.5, rz * 0.42, H('#ffe9c4'), a * 0.32, 0.024);
 };
@@ -1027,16 +1013,17 @@ const mirror: SceneDef = {
     // bayangan virtual Adam terhadap bidang cermin, skala dari kamera
     // pada kedalaman virtual (bukan speaker-scale), alpha cermin 0,85,
     // ter-clip permukaan cermin dan tidak menimpa aktor asli.
-    const [mx0, my1] = project(cam, [MIRROR.x0, MIRROR.y1, MIRROR.z]);
-    const [mx1, my0] = project(cam, [MIRROR.x1, MIRROR.y0, MIRROR.z]);
-    const rx0 = Math.min(mx0, mx1), rx1 = Math.max(mx0, mx1);
-    const ry0 = Math.min(my0, my1), ry1 = Math.max(my0, my1);
+    const mCorners = [[MIRROR.x0, MIRROR.y0], [MIRROR.x1, MIRROR.y0], [MIRROR.x1, MIRROR.y1], [MIRROR.x0, MIRROR.y1]]
+      .map(([mx, my]) => project(cam, [mx, my, MIRROR.z]));
+    const rx0 = Math.min(...mCorners.map((c) => c[0])), rx1 = Math.max(...mCorners.map((c) => c[0]));
+    const ry0 = Math.min(...mCorners.map((c) => c[1])), ry1 = Math.max(...mCorners.map((c) => c[1]));
     const reflX = 2 * MIRROR.cx - (-0.4), reflZ = MIRROR.z - 1.45; // bayangan virtual, skala kamera
     const [ax, ay, ad] = project(cam, [-0.4, 0, -1.15]); // kotak layar Adam asli
     const ah = (cam.focal * 1.7) / ad, aw = ah * (410 / 810);
     ctx.save();
     const clip = new Path2D();
-    clip.rect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+    mCorners.forEach(([cx2, cy2], i) => (i ? clip.lineTo(cx2, cy2) : clip.moveTo(cx2, cy2)));
+    clip.closePath();
     clip.rect(ax - aw * 0.62, ay - ah * 1.02, aw * 1.24, ah * 1.04); // lubang aktor
     ctx.clip(clip, 'evenodd');
     ctx.globalAlpha = 0.85;
@@ -1120,7 +1107,7 @@ const gym: SceneDef = {
     m.box(1.78, 0.1, -3.35, 0.95, 0.2, 2.35, H('#222b3a'));
     m.box(1.78, 0.3, -3.3, 0.72, 0.045, 1.78, H('#151c28'));
     for (let i = 0; i < 6; i++)
-      m.plane(1.78, 0.35, -4.15 + i * 0.36 + ((t * 0.9) % 0.36), 0.66, 0.07, H('#3a465e'));
+      m.plane(1.45 + i * 0.18 + ((t * 0.27) % 0.18), 0.35, -3.25, 0.07, 0.66, H('#3a465e'));
     m.box(1.78, 0.3, -4.42, 0.88, 1.12, 0.18, H('#2c3a50'));
     m.box(1.78, 1.06, -4.3, 0.72, 0.46, 0.06, H('#7fd4e8'), 0, 0.65);
     for (let i = 0; i < 3; i++) gem(m, 1.58 + i * 0.2, 1.0, -4.28, 0.035, H(dbCols[i]), 0.7);
@@ -1193,12 +1180,13 @@ const gym: SceneDef = {
     return m;
   },
   actors: (_t, u, id) => id === 'gym-diet'
-    ? [{character: 'Nara', point: [mix(-1.85, 0.75, u * 0.78 + ease(u) * 0.22), 0, -0.95], heightM: 1.58, expression: 'excited', action: 'chase', racket: true, phase: 0.4},
+    ? [{character: 'Nara', point: [mix(-1.85, -0.44, u), 0, -0.95] /* sinkron kecepatan root gait run */, heightM: 1.58, expression: 'excited', action: 'chase', racket: true, phase: 0.4},
        {character: 'Adam', point: [1.02, 0, -2.05], heightM: 1.7, expression: 'happy', action: 'explain', phase: 2.1},
        {character: 'Dimas', point: [-1.32, 0, -2.8], heightM: 1.78, expression: 'happy', action: 'flex', widthScale: 1.24, phase: 0.9},
        {character: 'Raka', point: [1.78, 0.35, -3.25], heightM: 1.72, expression: 'neutral', action: 'walk', view: 'side', phase: 0.2}]
-    : [{character: 'Dimas', point: [0.45, 0, -1.0], heightM: 1.78, expression: u < 0.35 ? 'excited' : 'worried',
-        action: u < 0.35 ? 'flex' : 'protect', widthScale: 1.24, belly: 0.34, phase: 1.1},
+    : [{character: 'Dimas', point: [0.45, 0, -1.0], heightM: 1.78, expression: 'excited',
+        expression2: 'worried', expressionBlend: ease(clamp((u - 0.30) / 0.20)),
+        action: 'flexProtect', widthScale: 1.24, belly: 0.34, phase: 1.1},
        {character: 'Nara', point: [-0.98, 0, -1.35], heightM: 1.58, expression: 'laugh', action: 'point', racket: true, phase: 0.4},
        {character: 'Raka', point: [1.78, 0.35, -3.25], heightM: 1.72, expression: 'neutral', action: 'walk', view: 'side', phase: 0.2}],
   // Kawanan menjauhi wajah: diet di depan-atas jalur Nara, bulking di perut Dimas.
@@ -1512,12 +1500,12 @@ const park: SceneDef = {
     }
     return m;
   },
-  actors: (_t, _u, id) => id === 'closing-cta'
+  actors: (_t, u, id) => id === 'closing-cta'
     ? [{character: 'Adam', point: [0, 0, -0.6], heightM: 1.7, expression: 'excited', action: 'cta'},
        {character: 'Nara', point: [-1.42, 0, -1.7], heightM: 1.58, expression: 'happy', action: 'wave', phase: 1.4},
        {character: 'Dimas', point: [1.5, 0, -1.8], heightM: 1.78, expression: 'happy', action: 'flex', widthScale: 1.24, phase: 0.7}]
     : [{character: 'Adam', point: [0, 0, -1.4], heightM: 1.7, expression: 'surprised', action: 'point'},
-       {character: 'Nara', point: [-2.35, 0, -3.1], heightM: 1.58, expression: 'worried', action: 'chase', racket: true, phase: 0.4},
+       {character: 'Nara', point: [mix(-3.4, 0.9, u), 0, -3.1], heightM: 1.58, expression: 'worried', action: 'chase', racket: true, phase: 0.4},
        {character: 'Dimas', point: [2.45, 0, -3.3], heightM: 1.78, expression: 'worried', action: 'protect', widthScale: 1.24, belly: 0.5, phase: 1.1}],
   // Kawanan tinggi di atas kepala (tepi bawah >2,1 m), tidak menutupi wajah.
   // Kawanan jauh & renggang di atas skyline (bukan gumpalan di langit):

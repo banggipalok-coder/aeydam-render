@@ -56,18 +56,41 @@ export class Mesh {
 
 export interface Light {dir: V3; amb: number; fog: RGB; fogNear: number; fogFar: number}
 export function renderMesh(ctx: CanvasRenderingContext2D, cam: Cam, polys: Poly[], light: Light) {
+  // Clip Sutherland-Hodgman terhadap near-plane kamera (z>=0.22) SEBELUM
+  // proyeksi: poly yang sebagian di belakang kamera tidak lagi menjadi
+  // segitiga raksasa ke (-9999,-9999) yang menimpa scene (snap klinik/mirror
+  // v2, d_mid sampai 23) dan tidak hilang utuh (pop bidang lantai).
+  const NEAR = 0.22;
+  const toCam = (pt: V3): V3 => { const d = sub(pt, cam.eye); return [dot(d, cam.right), dot(d, cam.up), dot(d, cam.fwd)]; };
+  const clipNear = (pts: V3[]): V3[] => {
+    let out = pts.map(toCam);
+    const inp = out; out = [];
+    for (let i = 0; i < inp.length; i++) {
+      const cur = inp[i], prv = inp[(i + inp.length - 1) % inp.length];
+      const curIn = cur[2] >= NEAR, prvIn = prv[2] >= NEAR;
+      if (curIn !== prvIn) {
+        const k = (NEAR - prv[2]) / (cur[2] - prv[2]);
+        out.push([prv[0] + (cur[0] - prv[0]) * k, prv[1] + (cur[1] - prv[1]) * k, NEAR]);
+      }
+      if (curIn) out.push(cur);
+    }
+    return out;
+  };
   const items = polys.map((p) => {
-    const scr = p.pts.map((pt) => project(cam, pt));
-    const depth = scr.reduce((s, q) => s + q[2], 0) / scr.length;
-    // Kunci sort = vertex TERJAUH: bidang lantai/dinding raksasa digambar
-    // lebih dulu, tidak menimpa pod/properti di depannya (defect v4).
-    const sortDepth = Math.max(...scr.map((q) => q[2]));
-    return {p, scr, depth, sortDepth};
-  }).filter((it) => it.depth > 0.18 && it.scr.every((q) => q[2] > 0.05));
-  items.sort((a, b) => b.sortDepth - a.sortDepth); // semua poly jauh->dekat; alpha terakhir v1 menimpa scene (segitiga cahaya)
-  for (const {p, scr, depth} of items) {
+    const clipped = clipNear(p.pts);
+    if (clipped.length < 3) return null;
+    const scr = clipped.map((c) => [cam.w / 2 + (c[0] * cam.focal) / c[2], cam.h / 2 - (c[1] * cam.focal) / c[2], c[2]] as [number, number, number]);
+    const depth = scr.reduce((s2, q) => s2 + q[2], 0) / scr.length;
+    return {p, scr, depth};
+  }).filter((it): it is NonNullable<typeof it> => it !== null);
+  // Pass opaque dulu (centroid depth jauh->dekat), lalu alpha terakhir
+  // terurut centroid: kubah kaca/light-pool tidak lagi bertukar urutan
+  // dengan poly opaque dan menimpa foreground (occlusion flicker v2).
+  const opaque = items.filter((it) => (it.p.a ?? 1) >= 0.999).sort((a, b) => b.depth - a.depth);
+  const alpha = items.filter((it) => (it.p.a ?? 1) < 0.999).sort((a, b) => b.depth - a.depth);
+  for (const {p, scr, depth} of [...opaque, ...alpha]) {
     const n = unit(cross(sub(p.pts[1], p.pts[0]), sub(p.pts[2], p.pts[0])));
-    const lam = light.amb + (1 - light.amb) * Math.abs(dot(n, unit(light.dir))); // dua sisi: shading tidak flip saat kamera bergerak
+    const lam = light.amb + (1 - light.amb) * Math.abs(dot(n, unit(light.dir)));
     let col = shade(p.c, mix(lam, 1.15, p.e ?? 0));
     const fogT = clamp((depth - light.fogNear) / Math.max(1, light.fogFar - light.fogNear)) * 0.75;
     col = [mix(col[0], light.fog[0], fogT), mix(col[1], light.fog[1], fogT), mix(col[2], light.fog[2], fogT)];
@@ -76,9 +99,10 @@ export function renderMesh(ctx: CanvasRenderingContext2D, cam: Cam, polys: Poly[
     ctx.closePath();
     ctx.fillStyle = css(col, p.a ?? 1);
     ctx.fill();
+    // Stroke warna sama menutup celah hairline antar-facet (crawl v2).
+    ctx.strokeStyle = css(col, p.a ?? 1); ctx.lineWidth = 1; ctx.stroke();
   }
 }
-
 export function skyGradient(ctx: CanvasRenderingContext2D, w: number, h: number, stops: [number, string][]) {
   const g = ctx.createLinearGradient(0, 0, 0, h);
   stops.forEach(([o, c]) => g.addColorStop(o, c));

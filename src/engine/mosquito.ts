@@ -39,7 +39,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   const bodyDark: RGB = [46 + tint * 18, 38 + tint * 14, 32 + tint * 10];
   const bodyMid: RGB = [72 + tint * 22, 60 + tint * 18, 48 + tint * 14];
   const dark = lerpRgb(bodyDark, bodyDark, 0);
-  const flap = Math.sin(t * Math.PI * 2 * 9 + seed * 7.3); // 9Hz: di bawah Nyquist 30fps, anti aliasing
+  const flap = Math.sin(t * Math.PI * 2 * 5.5 + seed * 7.3) * 0.7; // 5,5Hz + ghost blur: anti strobo 9Hz v2
 
   // ---- Sayap jauh (pasangan yang sama, terlihat samar di belakang tubuh).
   const wing = (far: boolean, ghost: number) => {
@@ -67,7 +67,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
         ctx.beginPath(); ctx.moveTo(-4 * u, 0);
         ctx.quadraticCurveTo(-L * 0.5, -W * (0.8 - k * 0.6), -L * k, -W * 0.1); ctx.stroke();
       }
-      if (len > 130) {
+      if (len > 70) {
         ctx.lineWidth = lw(0.7, 0.5); ctx.strokeStyle = 'rgba(150,180,196,0.5)';
         for (let i = 1; i <= 5; i++) { // urat silang antar-urat utama
           const q = i / 6;
@@ -117,7 +117,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     ctx.lineTo(kneeX, kneeY); ctx.stroke();
     ctx.lineWidth = lw(1.45, 0.9);
     ctx.beginPath(); ctx.moveTo(kneeX, kneeY); ctx.lineTo(footX, footY); ctx.stroke(); // tibia
-    if (len > 110) { // pita ruas tibia + tarsus 3 ruas menipis + cakar kecil
+    if (len > 70) { // pita ruas tibia + tarsus 3 ruas menipis + cakar kecil
       ctx.strokeStyle = 'rgba(214,202,182,0.65)'; ctx.lineWidth = lw(1.1, 0.7);
       for (const q of [0.34, 0.62, 0.86]) {
         const px = mix(kneeX, footX, q), py = mix(kneeY, footY, q);
@@ -203,7 +203,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     ctx.moveTo(px + r * 0.24 - 2.2 * u, py - r);
     ctx.quadraticCurveTo(px - r * 0.32 - 2.2 * u, py, px + r * 0.24 - 2.2 * u, py + r);
     ctx.stroke();
-    if (len > 130) { // bulu halus di tepi tiap segmen (hero macro)
+    if (len > 70) { // bulu halus di tepi tiap segmen (hero macro)
       ctx.strokeStyle = 'rgba(40,30,22,0.55)'; ctx.lineWidth = lw(0.7, 0.5);
       for (let hb = 0; hb < 4; hb++) {
         const hy = py - r * 0.7 + hb * r * 0.45;
@@ -239,7 +239,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.fillStyle = lerpRgb(bodyMid, bodyDark, 0.35); ctx.fill();
   ctx.beginPath(); ctx.ellipse(5 * u, -9.5 * u, 8.5 * u, 4.6 * u, -0.42, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(232,220,198,0.3)'; ctx.fill(); // sisik pucat di punggung toraks
-  if (len > 110) { // garis scutum + haltere (tongkat berknop, ciri Diptera)
+  if (len > 70) { // garis scutum + haltere (tongkat berknop, ciri Diptera)
     ctx.strokeStyle = 'rgba(232,220,198,0.5)'; ctx.lineWidth = lw(1.4, 0.7);
     ctx.beginPath(); ctx.moveTo(0, -11 * u);
     ctx.quadraticCurveTo(9 * u, -14 * u, 17 * u, -8 * u); ctx.stroke();
@@ -263,7 +263,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     eg.addColorStop(0, '#9c4a34'); eg.addColorStop(0.55, '#5d2b20'); eg.addColorStop(1, '#33160f');
     ctx.beginPath(); ctx.ellipse(ex, ey, erx, ery, 0.35, 0, Math.PI * 2);
     ctx.fillStyle = eg; ctx.fill();
-    if (len > 120) { // faset mata majemuk: titik-titik heksagonal kasar ter-clip
+    if (len > 70) { // faset mata majemuk: titik-titik heksagonal kasar ter-clip
       ctx.save();
       ctx.beginPath(); ctx.ellipse(ex, ey, erx, ery, 0.35, 0, Math.PI * 2); ctx.clip();
       for (let fx = -3; fx <= 3; fx++) for (let fy = -3; fy <= 3; fy++) {
@@ -313,7 +313,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.fillStyle = '#211812'; ctx.fill();
   ctx.beginPath(); ctx.moveTo(0, -pHalf * 0.45); ctx.lineTo(pLen * 0.94, 0);
   ctx.strokeStyle = 'rgba(196,172,140,0.55)'; ctx.lineWidth = lw(0.8, 0.55); ctx.stroke();
-  if (len > 120) { // stylet ganda + ruas selubung labium
+  if (len > 70) { // stylet ganda + ruas selubung labium
     ctx.strokeStyle = 'rgba(220,196,160,0.7)'; ctx.lineWidth = lw(0.75, 0.5);
     ctx.beginPath(); ctx.moveTo(2 * u, pHalf * 0.4); ctx.lineTo(pLen * 0.9, pHalf * 0.12); ctx.stroke();
     ctx.strokeStyle = 'rgba(120,96,70,0.6)';
@@ -326,8 +326,9 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   }
   if (prob > 0.6) { // tetes lemak krem pucat naik di proboscis
     const q = mod(t * 1.4 + seed, 1);
-    ctx.beginPath(); ctx.arc(mix(50, 5, q) * u, 0, Math.max(1.1, 3 * u), 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(240,226,192,0.95)'; ctx.fill();
+    const fade = Math.sin(Math.PI * q);
+    ctx.beginPath(); ctx.arc(mix(50, 5, q) * u, 0, Math.max(0.4, 3 * u * fade), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(240,226,192,${0.95 * fade})`; ctx.fill();
   }
   ctx.restore();
 
@@ -355,5 +356,5 @@ export function swarmPos(seed: number, t: number, center: V3, radius: number, at
     center[2] + Math.sin(a) * r * 0.72 + Math.cos(t * 1.4 + seed * 0.9) * wob,
   ];
 }
-export const headingOf = (p0: V3, p1: V3) => Math.atan2(-(p1[1] - p0[1]), p1[0] - p0[0] || 0.0001);
+export const headingOf = (p0: V3, p1: V3) => Math.max(-0.55, Math.min(0.55, Math.atan2(-(p1[1] - p0[1]), Math.abs(p1[0] - p0[0]) + 0.02))); // pitch ter-clamp, anti tumbling
 export const clamp01 = clamp;

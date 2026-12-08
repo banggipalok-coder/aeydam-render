@@ -3,7 +3,9 @@ export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const ease = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
 export const easeOut = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
-export const pulse = (u: number, a: number, b: number) => ease((u - a) / (b - a));
+// Pulse berkecepatan tak-nol di ujung (blend linear+smoothstep): pose tidak
+// berhenti total di tiap key (rasa patah-patah v2).
+export const pulse = (u: number, a: number, b: number) => { const x = clamp((u - a) / (b - a)); return 0.32 * x + 0.68 * ease(x); };
 export const mod = (a: number, b: number) => ((a % b) + b) % b;
 // RNG deterministik per indeks (tanpa state) — frame sama = output sama.
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
