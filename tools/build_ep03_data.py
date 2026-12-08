@@ -66,7 +66,7 @@ D['shots'][-1]['end'] = D['cues'][-1]['end'] = D['durationInFrames']
 extra = ['AEYDAM','WHAT IF','EP 03','PRAKIRAAN SIAGA','ILUSTRASI','15 PROVINSI',
  '8-10 DESEMBER 2026','SULAWESI UTARA','HARI KE-2','HARI KE-3','TAS SIAGA',
  'DOKUMEN','OBAT','MAKANAN','POWER BANK','INFO BMKG','HARGA PANGAN',
- 'BANJIR','LONGSOR','GENANGAN','FOLLOW AEYDAM','TULIS PROVINSIMU']
+ 'BANJIR','LONGSOR','TERMASUK','GENANGAN','FOLLOW AEYDAM','TULIS PROVINSIMU']
 fontpath = os.environ.get('AEYDAM_OUTLINE_FONT',
   str(pathlib.Path.home()/'workspace/aeydam-universe-ch01/master-sdk/AEYDAM_Universe_Master_Production_SDK_v1/public/fonts/Lato-Black.ttf'))
 f = TTFont(fontpath); gs = f.getGlyphSet(); cmap = f.getBestCmap()
