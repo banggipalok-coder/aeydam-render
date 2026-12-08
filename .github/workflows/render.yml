@@ -1,0 +1,67 @@
+name: AEYDAM Remotion Render
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Jumlah potongan paralel"
+        default: "20"
+      total_frames:
+        description: "Total frame komposisi"
+        default: "2067"
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          chunks=int("${{ inputs.chunks }}"); total=int("${{ inputs.total_frames }}")
+          size=math.ceil(total/chunks); items=[]
+          for i in range(chunks):
+              s=i*size; e=min(total-1,s+size-1)
+              if s<=e: items.append({"i":i,"start":s,"end":e})
+          print("matrix="+json.dumps({"include":items}))
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: ${{ runner.os }}-remotion-${{ hashFiles('package-lock.json') }}
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - name: Render chunk ${{ matrix.i }} frames ${{ matrix.start }}-${{ matrix.end }}
+        run: npx remotion render src/index.tsx AEY-WI-EP03 chunk-${{ matrix.i }}.mp4 --codec=h264 --crf=18 --concurrency=4 --timeout=180000 --frames=${{ matrix.start }}-${{ matrix.end }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.i }}", path: "chunk-${{ matrix.i }}.mp4", retention-days: 3 }
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concat + mux master audio + QC probe
+        run: |
+          ls -lh chunk-*.mp4
+          for f in $(ls chunk-*.mp4 | sort -t- -k2 -n); do echo "file '$f'" >> list.txt; done
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -i public/audio/master.wav -map 0:v -map 1:a -vf fps=30 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest AEYDAM-WHATIF-EP03.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 AEYDAM-WHATIF-EP03.mp4 | tee ffprobe.txt
+          ffmpeg -y -i AEYDAM-WHATIF-EP03.mp4 -vf "select='eq(n\,40)+eq(n\,508)+eq(n\,764)+eq(n\,1500)+eq(n\,1926)',tile=5x1" -vsync vfr qc_stills.png || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "AEYDAM-WHATIF-EP03-final", path: "AEYDAM-WHATIF-EP03.mp4\nffprobe.txt\nqc_stills.png", retention-days: 7 }

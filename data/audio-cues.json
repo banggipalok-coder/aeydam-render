@@ -1,0 +1,146 @@
+{
+  "sections": [
+    {
+      "start": 0,
+      "end": 8.25,
+      "bpm": 102,
+      "mood": "Wonder"
+    },
+    {
+      "start": 8.25,
+      "end": 21.95,
+      "bpm": 118,
+      "mood": "Joy"
+    },
+    {
+      "start": 21.95,
+      "end": 27.4,
+      "bpm": 76,
+      "mood": "Twist"
+    },
+    {
+      "start": 27.4,
+      "end": 42.9,
+      "bpm": 100,
+      "mood": "Cold pressure"
+    },
+    {
+      "start": 42.9,
+      "end": 50.55,
+      "bpm": 108,
+      "mood": "Food pressure"
+    },
+    {
+      "start": 50.55,
+      "end": 57.9,
+      "bpm": 80,
+      "mood": "Reflection"
+    },
+    {
+      "start": 57.9,
+      "end": 70.77,
+      "bpm": 116,
+      "mood": "Outro"
+    }
+  ],
+  "sfx": [
+    {
+      "time": 0.0,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 2.8666666666666667,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 4.333333333333333,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 8.266666666666667,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 10.666666666666666,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 12.566666666666666,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 15.5,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 18.4,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 21.933333333333334,
+      "kind": "twist drop"
+    },
+    {
+      "time": 23.533333333333335,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 27.4,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 29.533333333333335,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 34.333333333333336,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 35.53333333333333,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 36.8,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 40.0,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 42.9,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 45.666666666666664,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 47.3,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 50.53333333333333,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 53.0,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 57.9,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 62.0,
+      "kind": "cut sweep"
+    },
+    {
+      "time": 66.4,
+      "kind": "cut sweep"
+    }
+  ],
+  "sampleRate": 48000,
+  "samples": 3396800
+}

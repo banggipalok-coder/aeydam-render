@@ -1,0 +1,47 @@
+[
+  {
+    "name": "street",
+    "triangles": 140817,
+    "shadow": true
+  },
+  {
+    "name": "monas",
+    "triangles": 65520,
+    "shadow": true
+  },
+  {
+    "name": "beach",
+    "triangles": 17112,
+    "shadow": true
+  },
+  {
+    "name": "park",
+    "triangles": 37424,
+    "shadow": true
+  },
+  {
+    "name": "rice",
+    "triangles": 74432,
+    "shadow": true
+  },
+  {
+    "name": "banana",
+    "triangles": 27200,
+    "shadow": true
+  },
+  {
+    "name": "power",
+    "triangles": 11554,
+    "shadow": true
+  },
+  {
+    "name": "roomcold",
+    "triangles": 9191,
+    "shadow": false
+  },
+  {
+    "name": "movingcar",
+    "triangles": 2947,
+    "shadow": false
+  }
+]

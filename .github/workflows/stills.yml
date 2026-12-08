@@ -1,0 +1,29 @@
+name: AEYDAM QC Stills
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        default: "43,189,348,508,764,1152,1467,1663,1926"
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/remotion
+          key: ${{ runner.os }}-remotion-${{ hashFiles('package-lock.json') }}
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npx remotion browser ensure
+      - run: |
+          mkdir -p stills
+          for f in $(echo "${{ inputs.frames }}" | tr ',' ' '); do
+            npx remotion still src/index.tsx AEY-WI-EP03 stills/frame-$f.png --frame=$f --timeout=180000
+          done
+          ls -lh stills
+      - uses: actions/upload-artifact@v4
+        with: { name: qc-stills, path: stills, retention-days: 3 }

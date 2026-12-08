@@ -1,0 +1,397 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voiceSeconds": 68.9,
+  "durationInFrames": 2067,
+  "shots": [
+    {
+      "start": 0,
+      "end": 132,
+      "kind": "hook",
+      "title": "HUJAN LEBAT",
+      "subtitle": "3 HARI TANPA BERHENTI?"
+    },
+    {
+      "start": 132,
+      "end": 195,
+      "kind": "window",
+      "title": "BUKAN RAMALAN",
+      "subtitle": "PASTI BANJIR"
+    },
+    {
+      "start": 195,
+      "end": 300,
+      "kind": "bmkg",
+      "title": "SIAGA BMKG",
+      "subtitle": "8-10 DESEMBER 2026"
+    },
+    {
+      "start": 300,
+      "end": 405,
+      "kind": "provinsi",
+      "title": "15 PROVINSI",
+      "subtitle": "TERMASUK SULAWESI UTARA"
+    },
+    {
+      "start": 405,
+      "end": 531,
+      "kind": "potensi",
+      "title": "POTENSI BANJIR",
+      "subtitle": "BANJIR BANDANG + LONGSOR"
+    },
+    {
+      "start": 531,
+      "end": 694,
+      "kind": "genangan",
+      "title": "JAM-JAM PERTAMA",
+      "subtitle": "JALAN TERGENANG"
+    },
+    {
+      "start": 694,
+      "end": 861,
+      "kind": "jangan",
+      "title": "JANGAN MENEROBOS",
+      "subtitle": "GENANGAN"
+    },
+    {
+      "start": 861,
+      "end": 922,
+      "kind": "hari2",
+      "title": "HARI KE-2",
+      "subtitle": "TANAH SUDAH JENUH"
+    },
+    {
+      "start": 922,
+      "end": 1005,
+      "kind": "sungai",
+      "title": "SUNGAI NAIK",
+      "subtitle": "LEBIH CEPAT"
+    },
+    {
+      "start": 1005,
+      "end": 1080,
+      "kind": "banjir",
+      "title": "BANJIR MELUAS",
+      "subtitle": "KE PERMUKIMAN"
+    },
+    {
+      "start": 1080,
+      "end": 1136,
+      "kind": "listrik",
+      "title": "LISTRIK BERISIKO",
+      "subtitle": "PADAM"
+    },
+    {
+      "start": 1136,
+      "end": 1239,
+      "kind": "hari3",
+      "title": "HARI KE-3",
+      "subtitle": "LERENG RAWAN LONGSOR"
+    },
+    {
+      "start": 1239,
+      "end": 1320,
+      "kind": "logistik",
+      "title": "LOGISTIK",
+      "subtitle": "BISA TERPUTUS"
+    },
+    {
+      "start": 1320,
+      "end": 1406,
+      "kind": "harga",
+      "title": "HARGA PANGAN",
+      "subtitle": "BERPOTENSI NAIK"
+    },
+    {
+      "start": 1406,
+      "end": 1478,
+      "kind": "jangan2",
+      "title": "JANGAN TUNGGU",
+      "subtitle": "AIR MASUK RUMAH"
+    },
+    {
+      "start": 1478,
+      "end": 1545,
+      "kind": "pantau",
+      "title": "PANTAU",
+      "subtitle": "INFO BMKG"
+    },
+    {
+      "start": 1545,
+      "end": 1605,
+      "kind": "bantaran",
+      "title": "JAUHI BANTARAN",
+      "subtitle": "SUNGAI"
+    },
+    {
+      "start": 1605,
+      "end": 1650,
+      "kind": "lereng",
+      "title": "JAUHI LERENG",
+      "subtitle": "CURAM"
+    },
+    {
+      "start": 1650,
+      "end": 1736,
+      "kind": "tassiaga",
+      "title": "TAS SIAGA",
+      "subtitle": "DOKUMEN OBAT POWER BANK"
+    },
+    {
+      "start": 1736,
+      "end": 1800,
+      "kind": "kotamu",
+      "title": "KALAU KOTAMU",
+      "subtitle": "HUJAN 3 HARI"
+    },
+    {
+      "start": 1800,
+      "end": 1864,
+      "kind": "khawatir",
+      "title": "APA YANG PALING",
+      "subtitle": "KAMU KHAWATIRKAN?"
+    },
+    {
+      "start": 1864,
+      "end": 1935,
+      "kind": "komentar",
+      "title": "TULIS PROVINSIMU",
+      "subtitle": "DI KOMENTAR"
+    },
+    {
+      "start": 1935,
+      "end": 2013,
+      "kind": "follow",
+      "title": "FOLLOW AEYDAM",
+      "subtitle": ""
+    },
+    {
+      "start": 2013,
+      "end": 2067,
+      "kind": "outro",
+      "title": "WHAT IF",
+      "subtitle": "BERIKUTNYA"
+    }
+  ],
+  "cues": [
+    {
+      "start": 0,
+      "end": 66,
+      "text": "Bagaimana jika hujan lebat turun",
+      "lines": [
+        "Bagaimana jika hujan lebat turun"
+      ]
+    },
+    {
+      "start": 66,
+      "end": 132,
+      "text": "3 hari tanpa berhenti di kotamu?",
+      "lines": [
+        "3 hari tanpa berhenti di kotamu?"
+      ]
+    },
+    {
+      "start": 132,
+      "end": 195,
+      "text": "Ini bukan ramalan pasti banjir.",
+      "lines": [
+        "Ini bukan ramalan pasti banjir."
+      ]
+    },
+    {
+      "start": 195,
+      "end": 285,
+      "text": "BMKG memberi siaga hujan lebat",
+      "lines": [
+        "BMKG memberi siaga hujan lebat"
+      ]
+    },
+    {
+      "start": 285,
+      "end": 375,
+      "text": "pada 8 sampai 10 Desember 2026",
+      "lines": [
+        "pada 8 sampai 10 Desember 2026"
+      ]
+    },
+    {
+      "start": 375,
+      "end": 450,
+      "text": "untuk lima belas provinsi,",
+      "lines": [
+        "untuk lima belas provinsi,"
+      ]
+    },
+    {
+      "start": 450,
+      "end": 531,
+      "text": "termasuk Sulawesi Utara, dengan potensi banjir, banjir bandang, dan longsor.",
+      "lines": [
+        "termasuk Sulawesi Utara, dengan",
+        "potensi banjir, banjir bandang, dan",
+        "longsor."
+      ]
+    },
+    {
+      "start": 531,
+      "end": 615,
+      "text": "Jam-jam pertama, jalan mulai tergenang,",
+      "lines": [
+        "Jam-jam pertama, jalan mulai",
+        "tergenang,"
+      ]
+    },
+    {
+      "start": 615,
+      "end": 694,
+      "text": "selokan meluap, dan perjalanan melambat.",
+      "lines": [
+        "selokan meluap, dan perjalanan",
+        "melambat."
+      ]
+    },
+    {
+      "start": 694,
+      "end": 780,
+      "text": "Jangan menerobos genangan,",
+      "lines": [
+        "Jangan menerobos genangan,"
+      ]
+    },
+    {
+      "start": 780,
+      "end": 861,
+      "text": "karena arusnya bisa jauh lebih kuat dari yang terlihat.",
+      "lines": [
+        "karena arusnya bisa jauh lebih kuat dari",
+        "yang terlihat."
+      ]
+    },
+    {
+      "start": 861,
+      "end": 922,
+      "text": "Hari kedua, tanah sudah jenuh.",
+      "lines": [
+        "Hari kedua, tanah sudah jenuh."
+      ]
+    },
+    {
+      "start": 922,
+      "end": 1005,
+      "text": "Sungai bisa naik lebih cepat,",
+      "lines": [
+        "Sungai bisa naik lebih cepat,"
+      ]
+    },
+    {
+      "start": 1005,
+      "end": 1080,
+      "text": "banjir meluas ke permukiman,",
+      "lines": [
+        "banjir meluas ke permukiman,"
+      ]
+    },
+    {
+      "start": 1080,
+      "end": 1136,
+      "text": "dan listrik berisiko padam di titik terdampak.",
+      "lines": [
+        "dan listrik berisiko padam di titik",
+        "terdampak."
+      ]
+    },
+    {
+      "start": 1136,
+      "end": 1239,
+      "text": "Hari ketiga, lereng yang basah lebih rawan longsor.",
+      "lines": [
+        "Hari ketiga, lereng yang basah lebih",
+        "rawan longsor."
+      ]
+    },
+    {
+      "start": 1239,
+      "end": 1320,
+      "text": "Jalur logistik bisa terputus, pasokan terlambat,",
+      "lines": [
+        "Jalur logistik bisa terputus, pasokan",
+        "terlambat,"
+      ]
+    },
+    {
+      "start": 1320,
+      "end": 1406,
+      "text": "dan harga pangan berpotensi naik.",
+      "lines": [
+        "dan harga pangan berpotensi naik."
+      ]
+    },
+    {
+      "start": 1406,
+      "end": 1478,
+      "text": "Jadi jangan tunggu air masuk rumah.",
+      "lines": [
+        "Jadi jangan tunggu air masuk rumah."
+      ]
+    },
+    {
+      "start": 1478,
+      "end": 1545,
+      "text": "Pantau Info BMKG,",
+      "lines": [
+        "Pantau Info BMKG,"
+      ]
+    },
+    {
+      "start": 1545,
+      "end": 1605,
+      "text": "jauhi bantaran sungai dan lereng curam,",
+      "lines": [
+        "jauhi bantaran sungai dan lereng curam,"
+      ]
+    },
+    {
+      "start": 1605,
+      "end": 1736,
+      "text": "lalu siapkan tas siaga berisi dokumen, obat, makanan, dan power bank.",
+      "lines": [
+        "lalu siapkan tas siaga berisi dokumen,",
+        "obat, makanan, dan power bank."
+      ]
+    },
+    {
+      "start": 1736,
+      "end": 1800,
+      "text": "Kalau kotamu hujan tiga hari,",
+      "lines": [
+        "Kalau kotamu hujan tiga hari,"
+      ]
+    },
+    {
+      "start": 1800,
+      "end": 1864,
+      "text": "apa yang paling kamu khawatirkan?",
+      "lines": [
+        "apa yang paling kamu khawatirkan?"
+      ]
+    },
+    {
+      "start": 1864,
+      "end": 1935,
+      "text": "Tulis provinsimu di komentar,",
+      "lines": [
+        "Tulis provinsimu di komentar,"
+      ]
+    },
+    {
+      "start": 1935,
+      "end": 2067,
+      "text": "dan follow AEYDAM untuk What If berikutnya!",
+      "lines": [
+        "dan follow AEYDAM untuk What If",
+        "berikutnya!"
+      ]
+    }
+  ]
+}

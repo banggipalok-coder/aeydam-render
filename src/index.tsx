@@ -1,0 +1,7 @@
+import React,{useLayoutEffect,useRef} from 'react';
+import {AbsoluteFill,Audio,Composition,registerRoot,staticFile,useCurrentFrame,delayRender,continueRender,cancelRender} from 'remotion';
+import {createRenderer,loadAssets} from './cinematic.mjs';
+import timeline from '../data/timeline.json';
+let shared:ReturnType<typeof loadAssets>|null=null;
+const Episode:React.FC=()=>{const f=useCurrentFrame(),ref=useRef<HTMLCanvasElement>(null),renderer=useRef<ReturnType<typeof createRenderer>|null>(null);useLayoutEffect(()=>{const h=delayRender(`Rain cinematic ${f}`,{timeoutInMilliseconds:180000});let live=true,done=false;const release=()=>{if(!done){done=true;continueRender(h)}};(async()=>{const assets=await(shared??(shared=loadAssets(staticFile)));if(!live)return;if(!ref.current)throw Error('Missing canvas');renderer.current??=createRenderer(ref.current,assets,timeline);await renderer.current.draw(f);if(live)release()})().catch(e=>{if(live)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{live=false;release()}},[f]);return <AbsoluteFill style={{background:'#122638'}}><canvas ref={ref} width={timeline.width} height={timeline.height}/><Audio src={staticFile('audio/master.wav')}/></AbsoluteFill>};
+const Root:React.FC=()=> <Composition id="AEY-WI-EP03" component={Episode} durationInFrames={timeline.durationInFrames} fps={timeline.fps} width={timeline.width} height={timeline.height}/>;registerRoot(Root);
