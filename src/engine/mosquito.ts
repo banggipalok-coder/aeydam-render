@@ -39,7 +39,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   const bodyDark: RGB = [46 + tint * 18, 38 + tint * 14, 32 + tint * 10];
   const bodyMid: RGB = [72 + tint * 22, 60 + tint * 18, 48 + tint * 14];
   const dark = lerpRgb(bodyDark, bodyDark, 0);
-  const flap = Math.sin(t * Math.PI * 2 * 13 + seed * 7.3);
+  const flap = Math.sin(t * Math.PI * 2 * 9 + seed * 7.3); // 9Hz: di bawah Nyquist 30fps, anti aliasing
 
   // ---- Sayap jauh (pasangan yang sama, terlihat samar di belakang tubuh).
   const wing = (far: boolean, ghost: number) => {
@@ -94,7 +94,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   // Pasangan belakang paling panjang dan trailing ke belakang.
   const leg = (pair: number, side: number) => {
     const hipX = (13 - pair * 8) * u, hipY = 5 * u;
-    const sway = Math.sin(t * 7.5 + seed * 3 + pair * 1.9 + side * 1.3) * 5 * u * (1 - spread * 0.55);
+    const sway = (Math.sin(t * 2.6 + seed * 3 + pair * 1.9 + side * 1.3) + 0.4 * Math.sin(t * 4.1 + seed)) * 3.4 * u * (1 - spread * 0.55);
     // Lutut terangkat keluar (side = jauh/dekat dlm proyeksi samping).
     const kneeX = hipX + ((pair === 0 ? 20 : pair === 1 ? 2 : -24) + side * 9) * u;
     const kneeY = hipY + (-13 + spread * 16 + pair * 2) * u;
@@ -350,9 +350,9 @@ export function swarmPos(seed: number, t: number, center: V3, radius: number, at
   // Lapisan ketinggian per individu (3 strata) agar tidak sebidang rapat.
   const strata = (Math.floor(rnd(seed * 7 + 3) * 3) - 1) * 0.22 * radius;
   return [
-    center[0] + Math.cos(a) * r + Math.sin(t * 2.17 + seed * 1.3) * wob + Math.sin(t * 5.31 + seed * 4.1) * wob * 0.3,
-    center[1] + strata + Math.sin(a * 1.31 + seed) * r * 0.3 + Math.sin(t * 3.73 + seed * 2.7) * wob * 0.7,
-    center[2] + Math.sin(a) * r * 0.72 + Math.cos(t * 1.93 + seed * 0.9) * wob,
+    center[0] + Math.cos(a) * r + Math.sin(t * 1.6 + seed * 1.3) * wob + Math.sin(t * 2.9 + seed * 4.1) * wob * 0.25,
+    center[1] + strata + Math.sin(a * 1.31 + seed) * r * 0.3 + Math.sin(t * 2.2 + seed * 2.7) * wob * 0.6,
+    center[2] + Math.sin(a) * r * 0.72 + Math.cos(t * 1.4 + seed * 0.9) * wob,
   ];
 }
 export const headingOf = (p0: V3, p1: V3) => Math.atan2(-(p1[1] - p0[1]), p1[0] - p0[0] || 0.0001);

@@ -84,12 +84,11 @@ function drawGrade(ctx: CanvasRenderingContext2D, sceneKey: string, frame: numbe
   const vg = ctx.createRadialGradient(540, 900, 620, 540, 960, 1420);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(${g.vig},0.30)`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, 1080, 1920);
-  // Grain film sangat halus: titik 1,4px seeded per frame (berubah tiap
-  // frame seperti grain asli, tetap deterministik untuk frame yang sama).
-  for (let i = 0; i < 420; i++) {
-    const x = rnd(frame * 131.7 + i * 17.31) * 1080;
-    const y = rnd(frame * 197.3 + i * 29.17) * 1920;
-    const a = 0.028 + rnd(frame * 71.9 + i * 41.53) * 0.04;
+  // Grain statis seed tetap: grain per-frame v1 = flicker/glitch di mata.
+  for (let i = 0; i < 260; i++) {
+    const x = rnd(i * 17.31 + 4.7) * 1080;
+    const y = rnd(i * 29.17 + 9.3) * 1920;
+    const a = 0.016 + rnd(i * 41.53) * 0.022;
     ctx.fillStyle = i % 2 ? `rgba(255,250,238,${a})` : `rgba(10,14,24,${a})`;
     ctx.fillRect(x, y, 1.4, 1.4);
   }
@@ -108,8 +107,8 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
   const t = frame / FPS;
   // Handheld mikro halus (seeded, bukan acak dinding).
   const shake: [number, number, number] = [
-    Math.sin(t * 1.31) * 0.012 + Math.sin(t * 3.17) * 0.005,
-    Math.sin(t * 1.73 + 2) * 0.01,
+    Math.sin(t * 0.9) * 0.008 + Math.sin(t * 1.7 + 1) * 0.003,
+    Math.sin(t * 1.1 + 2) * 0.006,
     0,
   ];
   const eye = lerp3(ck.eye0, ck.eye1, ue); eye[0] += shake[0]; eye[1] += shake[1];
@@ -170,15 +169,12 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
   // Grade per scene + haze + debu + grain (sebelum whip-pan & HUD).
   drawGrade(ctx, shot.scene, frame, t);
   // Whip-pan di 5 frame terakhir shot tertentu (transisi beralasan, bukan fade kosong).
+  // Transisi akhir shot: fade halus 6 frame (streak acak v1 terbaca glitch).
   const remain = shot.end - frame;
-  if (remain <= 5 && shot.id !== 'closing-cta') {
-    const a = (5 - remain) / 5;
-    ctx.save(); ctx.globalAlpha = a * 0.55;
-    for (let i = 0; i < 26; i++) {
-      const y = rnd(i * 17 + shot.start) * 1920;
-      ctx.fillStyle = i % 2 ? 'rgba(255,244,220,0.5)' : 'rgba(20,34,56,0.55)';
-      ctx.fillRect(-80 + rnd(i * 29) * 300 * a, y, 500 + rnd(i * 7) * 700, 7 + rnd(i * 3) * 22);
-    }
+  if (remain <= 6 && shot.id !== 'closing-cta') {
+    const a = ease((6 - remain) / 6);
+    ctx.save(); ctx.globalAlpha = a * 0.28;
+    ctx.fillStyle = 'rgba(10,18,32,1)'; ctx.fillRect(0, 0, 1080, 1920);
     ctx.restore();
   }
   drawHud(ctx, shot, frame, cueAt(frame));
