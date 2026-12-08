@@ -51,7 +51,7 @@ for(const n of names){let mesh=meshes[n];const keep2=[];
   if(mesh[i+15]===-5){
    const ax=mesh[i+3]-mesh[i],ay=mesh[i+4]-mesh[i+1],az=mesh[i+5]-mesh[i+2],bx=mesh[i+6]-mesh[i],by=mesh[i+7]-mesh[i+1],bz=mesh[i+8]-mesh[i+2];
    const area=.5*Math.hypot(ay*bz-az*by,az*bx-ax*bz,ax*by-ay*bx);
-   if(cy<0.35){mesh[i+9]=.20;mesh[i+10]=.30;mesh[i+11]=.40;mesh[i+15]=-3; // flooded ground/puddles, reflective
+   if(cy<0.35){mesh[i+9]=.24;mesh[i+10]=.34;mesh[i+11]=.44;mesh[i+15]=-3; // flooded ground/puddles, reflective
     for(const j of [1,4,7])mesh[i+j]=.02+(mesh[i+j]-.02)*.08;} // flatten snow mounds into puddles
    else if(cy>2.6&&area<0.6){mesh[i+9]=.13;mesh[i+10]=.29;mesh[i+11]=.18;mesh[i+15]=0;} // wet tree canopy
    else if(cy>2.6){mesh[i+9]=.20;mesh[i+10]=.24;mesh[i+11]=.28;mesh[i+15]=0;} // wet roofs
@@ -102,7 +102,7 @@ function overlay(ctx,Path,st,T){let {c,s,i,u,t,p,frame}=st;ctx.save();ctx.scale(
  const lx=gx+5*bw+bw/2,ly=gy+gh-gh*.84*ease(clamp(u*2.4-.35))-26;ctx.beginPath();ctx.moveTo(lx+34,ly-30);ctx.lineTo(lx-16,ly-24);ctx.lineTo(lx+8,ly+18);ctx.closePath();ctx.fillStyle='#f2c986';ctx.fill();ctx.restore();
  ctx.strokeStyle='rgba(230,242,250,.75)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+gh);ctx.lineTo(gx+gw,gy+gh);ctx.stroke();
  text(ctx,Path,'ILUSTRASI',540,py+ph-42,30,'#cfe6f4');}
- if(i===18){const px=190,py=700,pw=700,ph=470;rrect(ctx,px,py,pw,ph,28,'rgba(10,30,48,.90)');ctx.beginPath();ctx.roundRect(px,py,pw,ph,28);ctx.strokeStyle='rgba(190,220,240,.35)';ctx.lineWidth=2;ctx.stroke();text(ctx,Path,'TAS SIAGA',540,py+72,46,'#f4d398',700);['DOKUMEN','OBAT','MAKANAN','POWER BANK'].forEach((q,k)=>{const yy=py+150+k*78;const on=ease(clamp(u*2.6-k*.22));rrect(ctx,px+70,yy-34,44,44,10,on>.5?'#7fb6d9':'rgba(120,150,175,.35)');text(ctx,Path,q,px+150,yy,40,'#fff',520,'left');});}
+ if(i===18){const px=190,py=700,pw=700,ph=470;rrect(ctx,px,py,pw,ph,28,'rgba(10,30,48,.90)');ctx.beginPath();ctx.roundRect(px,py,pw,ph,28);ctx.strokeStyle='rgba(190,220,240,.35)';ctx.lineWidth=2;ctx.stroke();text(ctx,Path,'TAS SIAGA',540,py+72,46,'#f4d398',700);['DOKUMEN','OBAT','MAKANAN','POWER BANK'].forEach((q,k)=>{const yy=py+150+k*78;const on=ease(clamp(u*2.6-k*.22));rrect(ctx,px+70,yy-34,44,44,10,on>.5?'#9fd0ee':'rgba(150,180,205,.55)');text(ctx,Path,q,px+150,yy,40,'#fff',520,'left');});}
  if(i===21){rrect(ctx,190,1180,700,150,24,'rgba(45,100,132,.92)');text(ctx,Path,'TULIS PROVINSIMU',540,1248,52,'#fff',640);text(ctx,Path,'DI KOMENTAR',540,1304,40,'#f9e6be',640);}
  const cue=T.cues.find(q=>frame>=q.start&&frame<q.end);if(cue){let y=1608-(cue.lines.length-1)*25;let widths=cue.lines.map(q=>Math.min(51,880/lettering[q][0])*lettering[q][0]),ww=Math.max(...widths)+58;rrect(ctx,(1080-ww)/2,y-57,ww,58*cue.lines.length+19,20,'rgba(8,23,40,.74)');ctx.beginPath();ctx.roundRect((1080-ww)/2,y-57,ww,58*cue.lines.length+19,20);ctx.strokeStyle='rgba(190,220,240,.28)';ctx.lineWidth=2;ctx.stroke();cue.lines.forEach((q,j)=>text(ctx,Path,q,540,y+j*58,51,'#fff',880));}
  ctx.restore();}
