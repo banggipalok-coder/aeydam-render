@@ -1,0 +1,40 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  },
+  "name": "aeydam-whatif-ep05",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.mjs && node tools/test-characters.mjs && node tools/test-environment.mjs && node tools/test-spatial.mjs && node tools/test-animation.mjs && node tools/test-cinematic.mjs && node tools/test-graphics.mjs && python tools/test-audio.py",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.tsx",
+    "render:draft": "remotion render src/index.tsx AEY-WI-EP05-P01 out/EP05-TIMING-DRAFT.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "render:characters": "remotion render src/index.tsx AEY-WI-EP05-P02 out/EP05-CHARACTER-LAB.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:characters": "node tools/preview-characters.mjs",
+    "render:environment": "remotion render src/index.tsx AEY-WI-EP05-P03 out/EP05-ENVIRONMENT.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:environment": "node tools/preview-environment.mjs",
+    "render:spatial": "remotion render src/index.tsx AEY-WI-EP05-P03B out/EP05-P03B.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:spatial": "node tools/preview-spatial.mjs",
+    "render:animation": "remotion render src/index.tsx AEY-WI-EP05-P04 out/EP05-P04.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:animation": "node tools/preview-animation.mjs",
+    "render:cinematic": "remotion render src/index.tsx AEY-WI-EP05-P05 out/EP05-P05.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:cinematic": "node tools/preview-cinematic.mjs && python tools/preview-cinematic.py",
+    "render:graphics": "remotion render src/index.tsx AEY-WI-EP05-P06 out/EP05-P06.mp4 --codec=h264 --crf=18 --concurrency=2",
+    "preview:graphics": "node tools/preview-graphics.mjs && python tools/preview-graphics.py",
+    "build:audio": "python tools/build-audio.py",
+    "render:audio": "remotion render src/index.tsx AEY-WI-EP05-P07 out/EP05-P07.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18 --concurrency=2",
+    "preview:audio": "python tools/preview-audio.py",
+    "render:final": "remotion render src/index.tsx AEY-WI-EP05-FINAL out/AEYDAM-WHATIF-EP05.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18 --concurrency=2",
+    "render:review": "remotion render src/index.tsx AEY-WI-EP05-FINAL out/EP05-review.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=22 --concurrency=2",
+    "qc:final": "python tools/qc-final.py"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "frames": 2598,
+  "actorFrames": 4946,
+  "locations": 15,
+  "distinctSetSignatures": 15,
+  "deterministicSamples": 137,
+  "generatedSvgBytes": 60297943,
+  "scope": "numeric, presence and deterministic checks; not all-frame visual collision audit"
+}

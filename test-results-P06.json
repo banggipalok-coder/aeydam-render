@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "frames": 2598,
+  "cues": 34,
+  "activeFrames": 1991,
+  "maxWidth": 775.968,
+  "maxLines": 2,
+  "minFontSize": 48,
+  "deterministicFullSamples": 85,
+  "measuredSilences": 52,
+  "alignment": "Editorial estimate, not forced alignment",
+  "scope": "caption layout and deterministic SVG state; no speech accuracy or all-frame pixel audit"
+}

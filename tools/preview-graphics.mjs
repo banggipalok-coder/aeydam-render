@@ -1,0 +1,1 @@
+import fs from 'node:fs';import {graphicsFrame} from '../src/graphics/render.mjs';const t=JSON.parse(fs.readFileSync('data/timeline.json'));const p='previews/P06/svg';fs.mkdirSync(p,{recursive:true});for(let s of t.shots){const f=Math.floor((s.startFrame+s.endFrame-1)/2);fs.writeFileSync(`${p}/${s.id}.svg`,graphicsFrame(t,f));}

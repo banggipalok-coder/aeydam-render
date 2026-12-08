@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "frames": 2598,
+  "samplesPerChannel": 4156800,
+  "seconds": 86.6,
+  "sampleRate": 48000,
+  "channels": 2,
+  "originalAudioHash": "PASS",
+  "lufs": -15.2,
+  "truePeakDbtp": -1.7,
+  "clippedSamples": 0,
+  "maxStemSumError": 2.384185791015625e-07,
+  "events": 95,
+  "duplicateReplacements": 6,
+  "scoreSections": 7,
+  "ambienceSections": 17,
+  "stems": {
+    "voice": {
+      "rmsDbfs": -18.834150126686666,
+      "peakDbfs": -1.4085300940347631
+    },
+    "music": {
+      "rmsDbfs": -35.45390521974398,
+      "peakDbfs": -18.582035662221642
+    },
+    "sfx": {
+      "rmsDbfs": -42.78908830557948,
+      "peakDbfs": -18.21245879491731
+    },
+    "ambience": {
+      "rmsDbfs": -53.12428440696763,
+      "peakDbfs": -34.4353732252317
+    }
+  },
+  "scope": "technical validation; no subjective listening score or forced speech alignment; full Remotion render NOT RUN"
+}

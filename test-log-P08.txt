@@ -1,0 +1,319 @@
+
+> aeydam-whatif-ep05@0.1.0 test
+> node tools/test.mjs && node tools/test-characters.mjs && node tools/test-environment.mjs && node tools/test-spatial.mjs && node tools/test-animation.mjs && node tools/test-cinematic.mjs && node tools/test-graphics.mjs && python tools/test-audio.py
+
+{
+  status: 'PASS',
+  frames: 2598,
+  shots: 28,
+  originalAudioHash: 'PASS',
+  characterAssets: 16,
+  alignment: 'editorial draft; not ASR',
+  remotionRender: 'NOT RUN'
+}
+{
+  frames: 2598,
+  actorFrames: 4946,
+  originalSvgHashes: 16,
+  deterministicSvgSamples: 153,
+  unreachableLimbTargets: 0,
+  maxLimbTargetError: 8.038873388460929e-14,
+  handContactFrames: 268,
+  maxHandContactErrorPx: 0,
+  babySupportFrames: 436,
+  maxBabySupportErrorPx: 0,
+  reachIssues: []
+}
+{
+  status: 'PASS',
+  frames: 2598,
+  actorFrames: 4946,
+  locations: 15,
+  distinctSetSignatures: 15,
+  deterministicSamples: 137,
+  generatedSvgBytes: 60297943,
+  scope: 'numeric, presence and deterministic checks; not all-frame visual collision audit'
+}
+{
+  "status": "PASS",
+  "timelineFrames": 2598,
+  "actorAnchorsChecked": 4946,
+  "renderedDeterministicSamples": 137,
+  "environmentVariants": 15,
+  "worldSpaceFaces": 12675,
+  "objectGroups": 258,
+  "court": {
+    "width": 20,
+    "length": 40,
+    "goalWidth": 3,
+    "goalHeight": 2,
+    "centerZ": 12
+  },
+  "locations": {
+    "rumah-pagi": {
+      "faces": 540,
+      "groups": 9
+    },
+    "teras-rumah": {
+      "faces": 1339,
+      "groups": 15
+    },
+    "kamar-mandi": {
+      "faces": 280,
+      "groups": 14
+    },
+    "kamar-tengah-malam": {
+      "faces": 632,
+      "groups": 9
+    },
+    "pasar-subuh": {
+      "faces": 2010,
+      "groups": 57
+    },
+    "ruang-ganti": {
+      "faces": 520,
+      "groups": 8
+    },
+    "ruang-keluarga": {
+      "faces": 647,
+      "groups": 11
+    },
+    "jalan-kampung": {
+      "faces": 817,
+      "groups": 9
+    },
+    "bengkel-motor": {
+      "faces": 1350,
+      "groups": 10
+    },
+    "warung-kopi": {
+      "faces": 767,
+      "groups": 18
+    },
+    "lapangan-futsal": {
+      "faces": 1236,
+      "groups": 45
+    },
+    "rumah-sore": {
+      "faces": 647,
+      "groups": 11
+    },
+    "koridor-bersalin": {
+      "faces": 274,
+      "groups": 19
+    },
+    "ruang-bersalin": {
+      "faces": 277,
+      "groups": 8
+    },
+    "teras-senja": {
+      "faces": 1339,
+      "groups": 15
+    }
+  },
+  "scope": "all-frame anchor and finite geometry checks; sampled SVG deterministic; painter ordering is approximate, not pixel-depth or collision certification"
+}
+{
+  "status": "PASS",
+  "frames": 2598,
+  "mainActorFrames": 4946,
+  "extraActorFrames": 4554,
+  "limbsChecked": 38000,
+  "maxIKError": 8.038873388460929e-14,
+  "sharedHandFrames": 268,
+  "maxSharedHandError": 0,
+  "maxBabySupportError": 0,
+  "sinkContactFrames": 80,
+  "maxSinkTargetError": 2.842170943040401e-14,
+  "deterministicSvgSamples": 119,
+  "movement": {
+    "S04": {
+      "from": [
+        [
+          0.37283899415184923,
+          -2.220446049250313e-16,
+          -0.04593618451177317
+        ],
+        [
+          -1.35313955718373,
+          0,
+          0.05761539671638971
+        ]
+      ],
+      "to": [
+        [
+          1.144318484324427,
+          0,
+          -0.04379471606193519
+        ],
+        [
+          -0.6577966241918095,
+          -2.220446049250313e-16,
+          0.05802465412013458
+        ]
+      ],
+      "travelMeters": [
+        0.7714824623049198,
+        0.6953430534300524
+      ]
+    },
+    "S14": {
+      "from": [
+        [
+          -1.3651835760670477,
+          0,
+          0.119789494463026
+        ],
+        [
+          0.5847233961051902,
+          0,
+          0.23087073847933953
+        ]
+      ],
+      "to": [
+        [
+          -0.5157172493519717,
+          0,
+          -0.23211231044554664
+        ],
+        [
+          1.30472339610519,
+          0,
+          -0.11912926152066045
+        ]
+      ],
+      "travelMeters": [
+        0.9194715441604027,
+        0.8005623023850172
+      ]
+    },
+    "S21": {
+      "from": [
+        [
+          -1.015825628047792,
+          0,
+          0.6080695728658698
+        ],
+        [
+          -1.3877787807814457e-16,
+          0,
+          0.625
+        ],
+        [
+          1.0252898419737024,
+          0,
+          0.642088164032895
+        ]
+      ],
+      "to": [
+        [
+          -0.8254063738783741,
+          0,
+          -0.6342229811320355
+        ],
+        [
+          -1.3877787807814457e-16,
+          0,
+          -0.625
+        ],
+        [
+          1.0252898419737024,
+          0,
+          -0.607911835967105
+        ]
+      ],
+      "travelMeters": [
+        1.2568016080818307,
+        1.25,
+        1.25
+      ]
+    }
+  },
+  "arena": {
+    "S18": {
+      "minExtra": 27,
+      "maxExtra": 28
+    },
+    "S19": {
+      "minExtra": 13,
+      "maxExtra": 13
+    }
+  },
+  "scope": "Analytic rig targets and projected anchors, no pixel-level collision or foot-plant certification; full Remotion not run."
+}
+{
+  "status": "PASS",
+  "frames": 2598,
+  "shots": 28,
+  "profiles": [
+    "morning",
+    "outdoor",
+    "bath",
+    "night",
+    "garage",
+    "arena",
+    "sunset",
+    "hospital"
+  ],
+  "mainActorFrames": 4946,
+  "extraActorFrames": 4321,
+  "limbTargets": 37068,
+  "maxIK": 8.038873388460929e-14,
+  "sinkError": 5.859285502108464e-14,
+  "sharedError": 0,
+  "deterministicSvgSamples": 91,
+  "tiltedFrames": 198,
+  "conservativeHeadChecks": 4402,
+  "headEnvelopeOutsideOriginalViewport": 0,
+  "headEnvelopeAdditionalCropRisk": 0,
+  "scope": "Conservative projected head envelopes, not pixel segmentation. Counters report possible crop risks, not actual detached anatomy. Geometry group painter ordering remains approximate."
+}
+{
+  status: 'PASS',
+  frames: 2598,
+  cues: 34,
+  activeFrames: 1997,
+  maxWidth: 775.968,
+  maxLines: 2,
+  minFontSize: 48,
+  deterministicFullSamples: 85,
+  measuredSilences: 52,
+  alignment: 'Editorial estimate, not forced alignment',
+  scope: 'caption layout and deterministic SVG state; no speech accuracy or all-frame pixel audit'
+}
+{
+  "status": "PASS",
+  "frames": 2598,
+  "samplesPerChannel": 4156800,
+  "seconds": 86.6,
+  "sampleRate": 48000,
+  "channels": 2,
+  "originalAudioHash": "PASS",
+  "lufs": -15.2,
+  "truePeakDbtp": -1.7,
+  "clippedSamples": 0,
+  "maxStemSumError": 2.384185791015625e-07,
+  "events": 95,
+  "duplicateReplacements": 6,
+  "scoreSections": 7,
+  "ambienceSections": 17,
+  "stems": {
+    "voice": {
+      "rmsDbfs": -18.834150126686666,
+      "peakDbfs": -1.4085300940347631
+    },
+    "music": {
+      "rmsDbfs": -35.45390521974398,
+      "peakDbfs": -18.582035662221642
+    },
+    "sfx": {
+      "rmsDbfs": -42.78908830557948,
+      "peakDbfs": -18.21245879491731
+    },
+    "ambience": {
+      "rmsDbfs": -53.12428440696763,
+      "peakDbfs": -34.4353732252317
+    }
+  },
+  "scope": "technical validation; no subjective listening score or forced speech alignment; full Remotion render NOT RUN"
+}

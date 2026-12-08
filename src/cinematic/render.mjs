@@ -1,0 +1,12 @@
+import {animatedSVG,animationState,blocking} from '../animation/world.mjs';
+import {cinematicCamera,framing,profile} from './direction.mjs';
+import {screen} from '../spatial/geometry.mjs';
+// Soft contact shadows made from concentric projected ellipses; no filter or GPU dependency.
+function shadow(c,e){const k=.22*Math.max(.8,Math.min(1.3,e.a.scale)),l=c.lighting;let result='';for(let j=6;j>=1;j--){let r=k*(.7+j*.22),dx=-l.dir[0]*.13*j/6,dz=-l.dir[2]*.13*j/6,pts=[];for(let i=0;i<20;i++){let a=i*Math.PI/10;pts.push(screen(c,[e.p[0]+dx+r*Math.cos(a),.035,e.p[2]+dz+r*.58*Math.sin(a)]).slice(0,2).map(v=>v.toFixed(2)).join(','));}result+=`<polygon points="${pts.join(' ')}" fill="${l.shade}" opacity="${(.033+(6-j)*.009).toFixed(3)}"/>`;}return result;}
+export function cinematicFrame(s){const c=cinematicCamera(s),b=blocking(s,c),f=framing(s,b),l=profile(s);return {c,b,f,l};}
+export function cinematicSVG(s){const {c,f,l}=cinematicFrame(s);let inner=animatedSVG(s,{camera:c,shadow});inner=inner.slice(inner.indexOf('>')+1,inner.lastIndexOf('</svg>'));const scale=f.zoom,tx=540-f.x*scale,ty=960-f.y*scale;
+ // Broad motivated colour pools add atmosphere, not physically simulated volumetric light.
+ // Use simple gradient overlays supported by Chromium and CairoSVG alike.
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="p05-screen"><rect width="1080" height="1920"/></clipPath><radialGradient id="p05-key" cx="${l.dir[0]<0?'18%':'82%'}" cy="${l.name==='night'?'48%':'18%'}" r="82%"><stop stop-color="${l.glow}" stop-opacity="${l.strength}"/><stop offset=".65" stop-color="${l.glow}" stop-opacity=".02"/><stop offset="1" stop-color="${l.glow}" stop-opacity="0"/></radialGradient><radialGradient id="p05-falloff" cx="50%" cy="43%" r="72%"><stop offset=".30" stop-color="${l.shade}" stop-opacity="0"/><stop offset=".70" stop-color="${l.shade}" stop-opacity=".06"/><stop offset="1" stop-color="${l.shade}" stop-opacity="${l.name==='night'?'.36':'.22'}"/></radialGradient></defs><rect width="1080" height="1920" fill="${l.shade}"/><g clip-path="url(#p05-screen)"><g transform="rotate(${f.tilt} 540 960)"><g transform="translate(${tx.toFixed(4)} ${ty.toFixed(4)}) scale(${scale.toFixed(6)})">${inner}</g></g></g><rect width="1080" height="1920" fill="url(#p05-key)"/><rect width="1080" height="1920" fill="url(#p05-falloff)"/></svg>`;
+}
+export {animationState};

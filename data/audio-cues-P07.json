@@ -1,0 +1,1448 @@
+{
+  "status": "procedural original audio; review alignment and subjective timbre",
+  "sampleRate": 48000,
+  "fps": 30,
+  "durationFrames": 2598,
+  "sections": [
+    {
+      "startFrame": 0,
+      "endFrame": 162,
+      "name": "Curiosity / reveal",
+      "bpm": 108,
+      "instrument": "bell",
+      "chords": [
+        [
+          60,
+          64,
+          67,
+          71
+        ],
+        [
+          57,
+          60,
+          64,
+          67
+        ]
+      ]
+    },
+    {
+      "startFrame": 162,
+      "endFrame": 708,
+      "name": "Domestic comedy",
+      "bpm": 120,
+      "instrument": "pluck",
+      "chords": [
+        [
+          60,
+          64,
+          67,
+          69
+        ],
+        [
+          65,
+          69,
+          72,
+          76
+        ],
+        [
+          67,
+          71,
+          74,
+          77
+        ],
+        [
+          57,
+          60,
+          64,
+          67
+        ]
+      ]
+    },
+    {
+      "startFrame": 708,
+      "endFrame": 1032,
+      "name": "Pregnancy montage",
+      "bpm": 116,
+      "instrument": "keys",
+      "chords": [
+        [
+          57,
+          60,
+          64,
+          67
+        ],
+        [
+          53,
+          57,
+          60,
+          64
+        ],
+        [
+          60,
+          64,
+          67,
+          71
+        ],
+        [
+          55,
+          59,
+          62,
+          65
+        ]
+      ]
+    },
+    {
+      "startFrame": 1032,
+      "endFrame": 1580,
+      "name": "World changes / sport",
+      "bpm": 128,
+      "instrument": "pluck",
+      "chords": [
+        [
+          60,
+          64,
+          67,
+          71
+        ],
+        [
+          65,
+          69,
+          72,
+          76
+        ],
+        [
+          62,
+          65,
+          69,
+          72
+        ],
+        [
+          67,
+          71,
+          74,
+          77
+        ]
+      ]
+    },
+    {
+      "startFrame": 1580,
+      "endFrame": 1794,
+      "name": "Anticipation",
+      "bpm": 82,
+      "instrument": "pad",
+      "chords": [
+        [
+          57,
+          60,
+          64,
+          67
+        ],
+        [
+          53,
+          57,
+          60,
+          64
+        ],
+        [
+          55,
+          59,
+          62,
+          65
+        ]
+      ]
+    },
+    {
+      "startFrame": 1794,
+      "endFrame": 2384,
+      "name": "Birth / empathy",
+      "bpm": 76,
+      "instrument": "keys",
+      "chords": [
+        [
+          60,
+          64,
+          67,
+          71
+        ],
+        [
+          57,
+          60,
+          64,
+          67
+        ],
+        [
+          65,
+          69,
+          72,
+          76
+        ],
+        [
+          67,
+          71,
+          74,
+          77
+        ]
+      ]
+    },
+    {
+      "startFrame": 2384,
+      "endFrame": 2598,
+      "name": "Playful outro",
+      "bpm": 112,
+      "instrument": "bell",
+      "chords": [
+        [
+          60,
+          64,
+          67,
+          69
+        ],
+        [
+          65,
+          69,
+          72,
+          76
+        ],
+        [
+          67,
+          71,
+          74,
+          77
+        ],
+        [
+          60,
+          64,
+          67,
+          71
+        ]
+      ]
+    }
+  ],
+  "events": [
+    {
+      "shot": "S01",
+      "frame": 26,
+      "seconds": 0.8666666666666667,
+      "type": "test_reveal_sting",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.088,
+      "pan": -0.006569131811167084,
+      "durationSeconds": 0.46
+    },
+    {
+      "shot": "S02",
+      "frame": 102,
+      "seconds": 3.4,
+      "type": "belly_reveal",
+      "origin": "P07 editorial addition",
+      "actor": null,
+      "gain": 0.065,
+      "pan": 0.0930147824358522,
+      "durationSeconds": 0.23
+    },
+    {
+      "shot": "S03",
+      "frame": 172,
+      "seconds": 5.733333333333333,
+      "type": "cup_lift",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.07,
+      "pan": 0.013569868612739122,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S03",
+      "frame": 206,
+      "seconds": 6.866666666666666,
+      "type": "nausea_recoil",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.037,
+      "pan": -0.0593480677556803,
+      "durationSeconds": 0.38
+    },
+    {
+      "shot": "S04",
+      "frame": 245,
+      "seconds": 8.166666666666666,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.14347916666666666
+    },
+    {
+      "shot": "S04",
+      "frame": 250,
+      "seconds": 8.333333333333334,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.1565625
+    },
+    {
+      "shot": "S04",
+      "frame": 255,
+      "seconds": 8.5,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.156125
+    },
+    {
+      "shot": "S04",
+      "frame": 257,
+      "seconds": 8.566666666666666,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.15525
+    },
+    {
+      "shot": "S04",
+      "frame": 264,
+      "seconds": 8.8,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.17214583333333333
+    },
+    {
+      "shot": "S04",
+      "frame": 266,
+      "seconds": 8.866666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.12745833333333334
+    },
+    {
+      "shot": "S04",
+      "frame": 271,
+      "seconds": 9.033333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.133625
+    },
+    {
+      "shot": "S04",
+      "frame": 276,
+      "seconds": 9.2,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.17108333333333334
+    },
+    {
+      "shot": "S04",
+      "frame": 278,
+      "seconds": 9.266666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.15533333333333332
+    },
+    {
+      "shot": "S04",
+      "frame": 284,
+      "seconds": 9.466666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.12995833333333334
+    },
+    {
+      "shot": "S04",
+      "frame": 286,
+      "seconds": 9.533333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.13102083333333334
+    },
+    {
+      "shot": "S04",
+      "frame": 291,
+      "seconds": 9.7,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.16797916666666668
+    },
+    {
+      "shot": "S04",
+      "frame": 297,
+      "seconds": 9.9,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.17408333333333334
+    },
+    {
+      "shot": "S04",
+      "frame": 298,
+      "seconds": 9.933333333333334,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.112375
+    },
+    {
+      "shot": "S05",
+      "frame": 320,
+      "seconds": 10.666666666666666,
+      "type": "sink_contact",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.07,
+      "pan": -0.10557544059366425,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S05",
+      "frame": 324,
+      "seconds": 10.8,
+      "type": "soft_gag_non_graphic",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.037,
+      "pan": 0.05882534475672413,
+      "durationSeconds": 0.38
+    },
+    {
+      "shot": "S05",
+      "frame": 337,
+      "seconds": 11.233333333333333,
+      "type": "water_trickle",
+      "origin": "P07 editorial addition",
+      "actor": null,
+      "gain": 0.016,
+      "pan": 0.06823295856243905,
+      "durationSeconds": 0.65
+    },
+    {
+      "shot": "S06",
+      "frame": 410,
+      "seconds": 13.666666666666666,
+      "type": "bed_rustle_adam",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": -0.19868497973615368,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S06",
+      "frame": 448,
+      "seconds": 14.933333333333334,
+      "type": "bed_rustle_wife",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": -0.13510674419959734,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S07",
+      "frame": 540,
+      "seconds": 18.0,
+      "type": "bed_shift",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": 0.01497643018122885,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S08",
+      "frame": 630,
+      "seconds": 21.0,
+      "type": "mango_shimmer",
+      "origin": "P07 editorial addition",
+      "actor": null,
+      "gain": 0.058,
+      "pan": 0.009284290216913405,
+      "durationSeconds": 0.46
+    },
+    {
+      "shot": "S09",
+      "frame": 723,
+      "seconds": 24.1,
+      "type": "calendar_flip",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.037,
+      "pan": -0.19755013674978267,
+      "durationSeconds": 0.18
+    },
+    {
+      "shot": "S09",
+      "frame": 769,
+      "seconds": 25.633333333333333,
+      "type": "calendar_final_tick",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.037,
+      "pan": -0.059047973081382266,
+      "durationSeconds": 0.18
+    },
+    {
+      "shot": "S10",
+      "frame": 786,
+      "seconds": 26.2,
+      "type": "fabric_pull",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": -0.02530262119742427,
+      "durationSeconds": 0.46
+    },
+    {
+      "shot": "S10",
+      "frame": 811,
+      "seconds": 27.033333333333335,
+      "type": "fabric_pull",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": -0.021455083221724014,
+      "durationSeconds": 0.46
+    },
+    {
+      "shot": "S11",
+      "frame": 847,
+      "seconds": 28.233333333333334,
+      "type": "blanket_rustle",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": 0.10905171677660053,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S11",
+      "frame": 872,
+      "seconds": 29.066666666666666,
+      "type": "pillow_shift",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": 0.2490222719489279,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S12",
+      "frame": 896,
+      "seconds": 29.866666666666667,
+      "type": "chair_creak",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.043,
+      "pan": 0.17964414588181266,
+      "durationSeconds": 0.41
+    },
+    {
+      "shot": "S12",
+      "frame": 944,
+      "seconds": 31.466666666666665,
+      "type": "stand_finish",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.043,
+      "pan": -0.1527169180872599,
+      "durationSeconds": 0.41
+    },
+    {
+      "shot": "S13",
+      "frame": 972,
+      "seconds": 32.4,
+      "type": "pov_whoosh",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.029,
+      "pan": -0.13343482963116615,
+      "durationSeconds": 0.4
+    },
+    {
+      "shot": "S13",
+      "frame": 1007,
+      "seconds": 33.56666666666667,
+      "type": "comic_pov_pluck",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.065,
+      "pan": 0.1183585980482727,
+      "durationSeconds": 0.23
+    },
+    {
+      "shot": "S14",
+      "frame": 1035,
+      "seconds": 34.5,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-1",
+      "gain": 0.059,
+      "pan": -0.18622756334385532,
+      "durationSeconds": 0.11047916666666667
+    },
+    {
+      "shot": "S14",
+      "frame": 1035,
+      "seconds": 34.5,
+      "type": "scene_swish",
+      "origin": "P07 editorial addition",
+      "actor": null,
+      "gain": 0.029,
+      "pan": -0.12679741616070533,
+      "durationSeconds": 0.4
+    },
+    {
+      "shot": "S14",
+      "frame": 1043,
+      "seconds": 34.766666666666666,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-1",
+      "gain": 0.059,
+      "pan": -0.035723499252559465,
+      "durationSeconds": 0.11977083333333334
+    },
+    {
+      "shot": "S14",
+      "frame": 1046,
+      "seconds": 34.86666666666667,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-0",
+      "gain": 0.059,
+      "pan": 0.09174990980161407,
+      "durationSeconds": 0.14854166666666666
+    },
+    {
+      "shot": "S14",
+      "frame": 1053,
+      "seconds": 35.1,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-0",
+      "gain": 0.059,
+      "pan": 0.22400964193590722,
+      "durationSeconds": 0.128875
+    },
+    {
+      "shot": "S14",
+      "frame": 1056,
+      "seconds": 35.2,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-1",
+      "gain": 0.059,
+      "pan": 0.1916846070962968,
+      "durationSeconds": 0.15002083333333333
+    },
+    {
+      "shot": "S14",
+      "frame": 1064,
+      "seconds": 35.46666666666667,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-1",
+      "gain": 0.059,
+      "pan": -0.2332363417472011,
+      "durationSeconds": 0.1346875
+    },
+    {
+      "shot": "S14",
+      "frame": 1066,
+      "seconds": 35.53333333333333,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-0",
+      "gain": 0.059,
+      "pan": -0.2177081448928359,
+      "durationSeconds": 0.12902083333333333
+    },
+    {
+      "shot": "S14",
+      "frame": 1074,
+      "seconds": 35.8,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-0",
+      "gain": 0.059,
+      "pan": -0.17948958148160116,
+      "durationSeconds": 0.12395833333333334
+    },
+    {
+      "shot": "S14",
+      "frame": 1077,
+      "seconds": 35.9,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-1",
+      "gain": 0.059,
+      "pan": -0.13131600895442574,
+      "durationSeconds": 0.16122916666666667
+    },
+    {
+      "shot": "S14",
+      "frame": 1084,
+      "seconds": 36.13333333333333,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-1",
+      "gain": 0.059,
+      "pan": 0.07801396297823204,
+      "durationSeconds": 0.1191875
+    },
+    {
+      "shot": "S14",
+      "frame": 1087,
+      "seconds": 36.233333333333334,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-0",
+      "gain": 0.059,
+      "pan": -0.12762930625359237,
+      "durationSeconds": 0.11666666666666667
+    },
+    {
+      "shot": "S14",
+      "frame": 1095,
+      "seconds": 36.5,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "father-0",
+      "gain": 0.059,
+      "pan": 0.1207884793138006,
+      "durationSeconds": 0.17147916666666665
+    },
+    {
+      "shot": "S14",
+      "frame": 1097,
+      "seconds": 36.56666666666667,
+      "type": "footstep_street",
+      "origin": "P04",
+      "actor": "mechanic-1",
+      "gain": 0.059,
+      "pan": 0.21012118113552347,
+      "durationSeconds": 0.15752083333333333
+    },
+    {
+      "shot": "S15",
+      "frame": 1117,
+      "seconds": 37.233333333333334,
+      "type": "workshop_tool_clink",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.07,
+      "pan": 0.2128485017340338,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S16",
+      "frame": 1234,
+      "seconds": 41.13333333333333,
+      "type": "phone_notification",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.075,
+      "pan": -0.1531893635812161,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S17",
+      "frame": 1315,
+      "seconds": 43.833333333333336,
+      "type": "chat_ping_1",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.075,
+      "pan": -0.1319477631891416,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S17",
+      "frame": 1344,
+      "seconds": 44.8,
+      "type": "chat_ping_2",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.075,
+      "pan": 0.06167560361880142,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S17",
+      "frame": 1374,
+      "seconds": 45.8,
+      "type": "chat_ping_3",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.075,
+      "pan": -0.05365879379668659,
+      "durationSeconds": 0.28
+    },
+    {
+      "shot": "S18",
+      "frame": 1438,
+      "seconds": 47.93333333333333,
+      "type": "ball_bounce",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.115,
+      "pan": 0.10585784433781248,
+      "durationSeconds": 0.24
+    },
+    {
+      "shot": "S18",
+      "frame": 1471,
+      "seconds": 49.03333333333333,
+      "type": "ball_bounce",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.115,
+      "pan": -0.17669350089911345,
+      "durationSeconds": 0.24
+    },
+    {
+      "shot": "S19",
+      "frame": 1511,
+      "seconds": 50.36666666666667,
+      "type": "whistle",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.045,
+      "pan": 0.2107986417933737,
+      "durationSeconds": 0.34
+    },
+    {
+      "shot": "S19",
+      "frame": 1535,
+      "seconds": 51.166666666666664,
+      "type": "senam_reveal",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.058,
+      "pan": -0.17537750882153091,
+      "durationSeconds": 0.46
+    },
+    {
+      "shot": "S20",
+      "frame": 1594,
+      "seconds": 53.13333333333333,
+      "type": "tension_accent",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.092,
+      "pan": 0.001963492883554463,
+      "durationSeconds": 0.68
+    },
+    {
+      "shot": "S21",
+      "frame": 1658,
+      "seconds": 55.266666666666666,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-1",
+      "gain": 0.04891,
+      "pan": -0.158797956779008,
+      "durationSeconds": 0.1785
+    },
+    {
+      "shot": "S21",
+      "frame": 1662,
+      "seconds": 55.4,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.12433333333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1667,
+      "seconds": 55.56666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.1430625
+    },
+    {
+      "shot": "S21",
+      "frame": 1668,
+      "seconds": 55.6,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-0",
+      "gain": 0.04891,
+      "pan": 0.030258701449375258,
+      "durationSeconds": 0.17877083333333332
+    },
+    {
+      "shot": "S21",
+      "frame": 1673,
+      "seconds": 55.766666666666666,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.15727083333333333
+    },
+    {
+      "shot": "S21",
+      "frame": 1677,
+      "seconds": 55.9,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.1539375
+    },
+    {
+      "shot": "S21",
+      "frame": 1678,
+      "seconds": 55.93333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-1",
+      "gain": 0.04891,
+      "pan": -0.09024662137187217,
+      "durationSeconds": 0.1463125
+    },
+    {
+      "shot": "S21",
+      "frame": 1683,
+      "seconds": 56.1,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.15195833333333333
+    },
+    {
+      "shot": "S21",
+      "frame": 1688,
+      "seconds": 56.266666666666666,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.17177083333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1689,
+      "seconds": 56.3,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-0",
+      "gain": 0.04891,
+      "pan": 0.17410973819269976,
+      "durationSeconds": 0.15689583333333335
+    },
+    {
+      "shot": "S21",
+      "frame": 1693,
+      "seconds": 56.43333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.151875
+    },
+    {
+      "shot": "S21",
+      "frame": 1698,
+      "seconds": 56.6,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.13922916666666665
+    },
+    {
+      "shot": "S21",
+      "frame": 1699,
+      "seconds": 56.63333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-1",
+      "gain": 0.04891,
+      "pan": -0.2107110891684596,
+      "durationSeconds": 0.13870833333333332
+    },
+    {
+      "shot": "S21",
+      "frame": 1704,
+      "seconds": 56.8,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.16922916666666668
+    },
+    {
+      "shot": "S21",
+      "frame": 1708,
+      "seconds": 56.93333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.1139375
+    },
+    {
+      "shot": "S21",
+      "frame": 1709,
+      "seconds": 56.96666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-0",
+      "gain": 0.04891,
+      "pan": 0.19612460987769614,
+      "durationSeconds": 0.11975
+    },
+    {
+      "shot": "S21",
+      "frame": 1714,
+      "seconds": 57.13333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.172875
+    },
+    {
+      "shot": "S21",
+      "frame": 1719,
+      "seconds": 57.3,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.11627083333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1720,
+      "seconds": 57.333333333333336,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-1",
+      "gain": 0.04891,
+      "pan": -0.22397137573076525,
+      "durationSeconds": 0.12345833333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1724,
+      "seconds": 57.46666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.11766666666666667
+    },
+    {
+      "shot": "S21",
+      "frame": 1729,
+      "seconds": 57.63333333333333,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.14935416666666668
+    },
+    {
+      "shot": "S21",
+      "frame": 1730,
+      "seconds": 57.666666666666664,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-0",
+      "gain": 0.04891,
+      "pan": 0.04534113968676412,
+      "durationSeconds": 0.1526875
+    },
+    {
+      "shot": "S21",
+      "frame": 1735,
+      "seconds": 57.833333333333336,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.16416666666666666
+    },
+    {
+      "shot": "S21",
+      "frame": 1739,
+      "seconds": 57.96666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-0",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.11902083333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1740,
+      "seconds": 58.0,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-1",
+      "gain": 0.04891,
+      "pan": -0.15713395581048328,
+      "durationSeconds": 0.14970833333333333
+    },
+    {
+      "shot": "S21",
+      "frame": 1745,
+      "seconds": 58.166666666666664,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-1",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.12333333333333334
+    },
+    {
+      "shot": "S21",
+      "frame": 1750,
+      "seconds": 58.333333333333336,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "adam-1",
+      "gain": 0.073,
+      "pan": -0.25,
+      "durationSeconds": 0.13333333333333333
+    },
+    {
+      "shot": "S21",
+      "frame": 1751,
+      "seconds": 58.36666666666667,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "clinician-0",
+      "gain": 0.04891,
+      "pan": 0.18433215988641388,
+      "durationSeconds": 0.1569375
+    },
+    {
+      "shot": "S21",
+      "frame": 1755,
+      "seconds": 58.5,
+      "type": "footstep_tile",
+      "origin": "P04",
+      "actor": "wife-0",
+      "gain": 0.04891,
+      "pan": 0.25,
+      "durationSeconds": 0.13366666666666666
+    },
+    {
+      "shot": "S22",
+      "frame": 1761,
+      "seconds": 58.7,
+      "type": "hand_hold_fabric",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.022,
+      "pan": 0.06378329299567459,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S22",
+      "frame": 1770,
+      "seconds": 59.0,
+      "type": "tension_heartbeat",
+      "origin": "P07 editorial addition",
+      "actor": null,
+      "gain": 0.092,
+      "pan": -0.06240165302670925,
+      "durationSeconds": 0.68
+    },
+    {
+      "shot": "S23",
+      "frame": 1812,
+      "seconds": 60.4,
+      "type": "baby_cry",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.08,
+      "pan": 0.0908225409378815,
+      "durationSeconds": 1.55
+    },
+    {
+      "shot": "S24",
+      "frame": 2007,
+      "seconds": 66.9,
+      "type": "blanket_rustle",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.036,
+      "pan": 0.13363713829620505,
+      "durationSeconds": 0.32
+    },
+    {
+      "shot": "S27",
+      "frame": 2450,
+      "seconds": 81.66666666666667,
+      "type": "comedy_sting",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.065,
+      "pan": 0.026334726419874555,
+      "durationSeconds": 0.23
+    },
+    {
+      "shot": "S28",
+      "frame": 2532,
+      "seconds": 84.4,
+      "type": "cta_soft_pop",
+      "origin": "P06",
+      "actor": null,
+      "gain": 0.065,
+      "pan": -0.07147104072209037,
+      "durationSeconds": 0.23
+    },
+    {
+      "shot": "S28",
+      "frame": 2591,
+      "seconds": 86.36666666666666,
+      "type": "outro_accent",
+      "origin": "P04",
+      "actor": null,
+      "gain": 0.065,
+      "pan": -0.2443527190487053,
+      "durationSeconds": 0.23
+    }
+  ],
+  "removedDuplicateCues": [
+    {
+      "shot": "S01",
+      "frame": 33,
+      "seconds": 1.1,
+      "type": "test_reveal_sting",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S09",
+      "frame": 712,
+      "seconds": 23.7333,
+      "type": "calendar_flip_start",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S09",
+      "frame": 771,
+      "seconds": 25.7,
+      "type": "calendar_flip_end",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S17",
+      "frame": 1316,
+      "seconds": 43.8667,
+      "type": "phone_notification",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S17",
+      "frame": 1352,
+      "seconds": 45.0667,
+      "type": "comedy_reaction",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S19",
+      "frame": 1541,
+      "seconds": 51.3667,
+      "type": "exercise_accent",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    }
+  ],
+  "ambience": [
+    {
+      "startFrame": 0,
+      "endFrame": 162,
+      "location": "rumah-pagi",
+      "style": "birds",
+      "gain": 0.012
+    },
+    {
+      "startFrame": 162,
+      "endFrame": 243,
+      "location": "teras-rumah",
+      "style": "birds",
+      "gain": 0.017
+    },
+    {
+      "startFrame": 243,
+      "endFrame": 400,
+      "location": "kamar-mandi",
+      "style": "room",
+      "gain": 0.01
+    },
+    {
+      "startFrame": 400,
+      "endFrame": 603,
+      "location": "kamar-tengah-malam",
+      "style": "crickets",
+      "gain": 0.01
+    },
+    {
+      "startFrame": 603,
+      "endFrame": 708,
+      "location": "pasar-subuh",
+      "style": "market",
+      "gain": 0.02
+    },
+    {
+      "startFrame": 708,
+      "endFrame": 837,
+      "location": "ruang-ganti",
+      "style": "room",
+      "gain": 0.01
+    },
+    {
+      "startFrame": 837,
+      "endFrame": 888,
+      "location": "kamar-tengah-malam",
+      "style": "crickets",
+      "gain": 0.01
+    },
+    {
+      "startFrame": 888,
+      "endFrame": 1032,
+      "location": "ruang-keluarga",
+      "style": "room",
+      "gain": 0.011
+    },
+    {
+      "startFrame": 1032,
+      "endFrame": 1101,
+      "location": "jalan-kampung",
+      "style": "birds",
+      "gain": 0.017
+    },
+    {
+      "startFrame": 1101,
+      "endFrame": 1206,
+      "location": "bengkel-motor",
+      "style": "motor",
+      "gain": 0.019
+    },
+    {
+      "startFrame": 1206,
+      "endFrame": 1407,
+      "location": "warung-kopi",
+      "style": "market",
+      "gain": 0.017
+    },
+    {
+      "startFrame": 1407,
+      "endFrame": 1580,
+      "location": "lapangan-futsal",
+      "style": "arena",
+      "gain": 0.017
+    },
+    {
+      "startFrame": 1580,
+      "endFrame": 1656,
+      "location": "rumah-sore",
+      "style": "room",
+      "gain": 0.011
+    },
+    {
+      "startFrame": 1656,
+      "endFrame": 1756,
+      "location": "koridor-bersalin",
+      "style": "vent",
+      "gain": 0.011
+    },
+    {
+      "startFrame": 1756,
+      "endFrame": 2128,
+      "location": "ruang-bersalin",
+      "style": "vent",
+      "gain": 0.009
+    },
+    {
+      "startFrame": 2128,
+      "endFrame": 2384,
+      "location": "teras-senja",
+      "style": "crickets",
+      "gain": 0.013
+    },
+    {
+      "startFrame": 2384,
+      "endFrame": 2598,
+      "location": "ruang-keluarga",
+      "style": "room",
+      "gain": 0.011
+    }
+  ],
+  "mix": {
+    "musicDuckingMaxDb": 5,
+    "sfxDuckingMaxDb": 1.8,
+    "ambienceDuckingMaxDb": 3,
+    "voiceHighPassHz": 75,
+    "lufs": -15.2,
+    "truePeakDbtp": -1.7
+  },
+  "note": "All sounds synthesized. Baby cry is a stylized synthetic vocal cue, not a real recording. No externally licensed recordings. Timing follows authored frame cues, not forced speech alignment."
+}

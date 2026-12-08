@@ -1,0 +1,694 @@
+{
+  "status": "cue plan only; no SFX audio generated until P07",
+  "fps": 30,
+  "events": [
+    {
+      "shot": "S01",
+      "frame": 33,
+      "seconds": 1.1,
+      "type": "test_reveal_sting",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S03",
+      "frame": 172,
+      "seconds": 5.7333,
+      "type": "cup_lift",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S03",
+      "frame": 206,
+      "seconds": 6.8667,
+      "type": "nausea_recoil",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S04",
+      "frame": 245,
+      "seconds": 8.1667,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 250,
+      "seconds": 8.3333,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 255,
+      "seconds": 8.5,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 257,
+      "seconds": 8.5667,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 264,
+      "seconds": 8.8,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 266,
+      "seconds": 8.8667,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 271,
+      "seconds": 9.0333,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 276,
+      "seconds": 9.2,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 278,
+      "seconds": 9.2667,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 284,
+      "seconds": 9.4667,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 286,
+      "seconds": 9.5333,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 291,
+      "seconds": 9.7,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 297,
+      "seconds": 9.9,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S04",
+      "frame": 298,
+      "seconds": 9.9333,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S05",
+      "frame": 320,
+      "seconds": 10.6667,
+      "type": "sink_contact",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S05",
+      "frame": 324,
+      "seconds": 10.8,
+      "type": "soft_gag_non_graphic",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S06",
+      "frame": 410,
+      "seconds": 13.6667,
+      "type": "bed_rustle_adam",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S06",
+      "frame": 448,
+      "seconds": 14.9333,
+      "type": "bed_rustle_wife",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S07",
+      "frame": 540,
+      "seconds": 18,
+      "type": "bed_shift",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S09",
+      "frame": 712,
+      "seconds": 23.7333,
+      "type": "calendar_flip_start",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S09",
+      "frame": 771,
+      "seconds": 25.7,
+      "type": "calendar_flip_end",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S10",
+      "frame": 786,
+      "seconds": 26.2,
+      "type": "fabric_pull",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S10",
+      "frame": 811,
+      "seconds": 27.0333,
+      "type": "fabric_pull",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S11",
+      "frame": 847,
+      "seconds": 28.2333,
+      "type": "blanket_rustle",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S11",
+      "frame": 872,
+      "seconds": 29.0667,
+      "type": "pillow_shift",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S12",
+      "frame": 896,
+      "seconds": 29.8667,
+      "type": "chair_creak",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S12",
+      "frame": 944,
+      "seconds": 31.4667,
+      "type": "stand_finish",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S14",
+      "frame": 1035,
+      "seconds": 34.5,
+      "type": "footstep_street",
+      "actor": "mechanic-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1043,
+      "seconds": 34.7667,
+      "type": "footstep_street",
+      "actor": "father-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1046,
+      "seconds": 34.8667,
+      "type": "footstep_street",
+      "actor": "mechanic-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1053,
+      "seconds": 35.1,
+      "type": "footstep_street",
+      "actor": "father-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1056,
+      "seconds": 35.2,
+      "type": "footstep_street",
+      "actor": "mechanic-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1064,
+      "seconds": 35.4667,
+      "type": "footstep_street",
+      "actor": "father-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1066,
+      "seconds": 35.5333,
+      "type": "footstep_street",
+      "actor": "mechanic-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1074,
+      "seconds": 35.8,
+      "type": "footstep_street",
+      "actor": "father-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1077,
+      "seconds": 35.9,
+      "type": "footstep_street",
+      "actor": "mechanic-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1084,
+      "seconds": 36.1333,
+      "type": "footstep_street",
+      "actor": "father-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1087,
+      "seconds": 36.2333,
+      "type": "footstep_street",
+      "actor": "mechanic-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1095,
+      "seconds": 36.5,
+      "type": "footstep_street",
+      "actor": "father-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S14",
+      "frame": 1097,
+      "seconds": 36.5667,
+      "type": "footstep_street",
+      "actor": "mechanic-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S15",
+      "frame": 1117,
+      "seconds": 37.2333,
+      "type": "workshop_tool_clink",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S16",
+      "frame": 1234,
+      "seconds": 41.1333,
+      "type": "phone_notification",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S17",
+      "frame": 1316,
+      "seconds": 43.8667,
+      "type": "phone_notification",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S17",
+      "frame": 1352,
+      "seconds": 45.0667,
+      "type": "comedy_reaction",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S18",
+      "frame": 1438,
+      "seconds": 47.9333,
+      "type": "ball_bounce",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S18",
+      "frame": 1471,
+      "seconds": 49.0333,
+      "type": "ball_bounce",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S19",
+      "frame": 1511,
+      "seconds": 50.3667,
+      "type": "whistle",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S19",
+      "frame": 1541,
+      "seconds": 51.3667,
+      "type": "exercise_accent",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S20",
+      "frame": 1594,
+      "seconds": 53.1333,
+      "type": "tension_accent",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S21",
+      "frame": 1658,
+      "seconds": 55.2667,
+      "type": "footstep_tile",
+      "actor": "clinician-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1662,
+      "seconds": 55.4,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1667,
+      "seconds": 55.5667,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1668,
+      "seconds": 55.6,
+      "type": "footstep_tile",
+      "actor": "clinician-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1673,
+      "seconds": 55.7667,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1677,
+      "seconds": 55.9,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1678,
+      "seconds": 55.9333,
+      "type": "footstep_tile",
+      "actor": "clinician-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1683,
+      "seconds": 56.1,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1688,
+      "seconds": 56.2667,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1689,
+      "seconds": 56.3,
+      "type": "footstep_tile",
+      "actor": "clinician-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1693,
+      "seconds": 56.4333,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1698,
+      "seconds": 56.6,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1699,
+      "seconds": 56.6333,
+      "type": "footstep_tile",
+      "actor": "clinician-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1704,
+      "seconds": 56.8,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1708,
+      "seconds": 56.9333,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1709,
+      "seconds": 56.9667,
+      "type": "footstep_tile",
+      "actor": "clinician-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1714,
+      "seconds": 57.1333,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1719,
+      "seconds": 57.3,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1720,
+      "seconds": 57.3333,
+      "type": "footstep_tile",
+      "actor": "clinician-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1724,
+      "seconds": 57.4667,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1729,
+      "seconds": 57.6333,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1730,
+      "seconds": 57.6667,
+      "type": "footstep_tile",
+      "actor": "clinician-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1735,
+      "seconds": 57.8333,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1739,
+      "seconds": 57.9667,
+      "type": "footstep_tile",
+      "actor": "adam-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1740,
+      "seconds": 58,
+      "type": "footstep_tile",
+      "actor": "clinician-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1745,
+      "seconds": 58.1667,
+      "type": "footstep_tile",
+      "actor": "wife-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1750,
+      "seconds": 58.3333,
+      "type": "footstep_tile",
+      "actor": "adam-1",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1751,
+      "seconds": 58.3667,
+      "type": "footstep_tile",
+      "actor": "clinician-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S21",
+      "frame": 1755,
+      "seconds": 58.5,
+      "type": "footstep_tile",
+      "actor": "wife-0",
+      "source": "procedural gait stance transition"
+    },
+    {
+      "shot": "S22",
+      "frame": 1761,
+      "seconds": 58.7,
+      "type": "hand_hold_fabric",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S23",
+      "frame": 1812,
+      "seconds": 60.4,
+      "type": "baby_cry",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S24",
+      "frame": 2007,
+      "seconds": 66.9,
+      "type": "blanket_rustle",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S27",
+      "frame": 2450,
+      "seconds": 81.6667,
+      "type": "comedy_sting",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    },
+    {
+      "shot": "S28",
+      "frame": 2591,
+      "seconds": 86.3667,
+      "type": "outro_accent",
+      "actor": null,
+      "source": "authored action cue; review against voice and final render"
+    }
+  ]
+}

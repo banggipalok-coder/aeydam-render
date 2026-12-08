@@ -1,0 +1,1 @@
+import fs from 'node:fs';import {cinematicSVG,animationState} from '../src/cinematic/render.mjs';const t=JSON.parse(fs.readFileSync('data/timeline.json'));const p='previews/P05/svg';fs.mkdirSync(p,{recursive:true});for(let s of t.shots){const f=Math.floor((s.startFrame+s.endFrame-1)/2);fs.writeFileSync(`${p}/${s.id}.svg`,cinematicSVG(animationState(t,f)));}

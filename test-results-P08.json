@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_HANDOFF_HOLD",
+  "npmTest": "PASS",
+  "remotionInstall": "BLOCKED: offline zod 4.6.7 not cached",
+  "remotionRender": "NOT RUN",
+  "typecheck": "NOT RUN",
+  "timelineFrames": 2598,
+  "shots": 28,
+  "voiceHashMatchesUpload": true,
+  "actorArtworkHashes": 16,
+  "headEnvelopeAdditionalCropRisk": 0,
+  "lufs": -15.2,
+  "truePeakDbtp": -1.7,
+  "clippedSamples": 0,
+  "sfxEvents": 95,
+  "subtitleAlignment": "editorial, unverified",
+  "reviewVideos": [
+    {
+      "name": "EP05_P08_Birth.mp4",
+      "decode": "PASS",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 270,
+            "height": 480,
+            "r_frame_rate": "15/1",
+            "nb_frames": "70"
+          },
+          {
+            "r_frame_rate": "0/0",
+            "nb_frames": "220"
+          }
+        ],
+        "format": {
+          "duration": "4.666667"
+        }
+      }
+    },
+    {
+      "name": "EP05_P08_Full_Review.mp4",
+      "decode": "PASS",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 270,
+            "height": 480,
+            "r_frame_rate": "5/1",
+            "nb_frames": "433"
+          },
+          {
+            "r_frame_rate": "0/0",
+            "nb_frames": "4061"
+          }
+        ],
+        "format": {
+          "duration": "86.600000"
+        }
+      }
+    }
+  ],
+  "manualApproval": "PENDING"
+}

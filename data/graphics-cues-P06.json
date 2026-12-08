@@ -1,0 +1,76 @@
+{
+  "status": "SFX plan only",
+  "fps": 30,
+  "events": [
+    {
+      "shot": "S01",
+      "frame": 26,
+      "seconds": 0.8667,
+      "type": "test_reveal_sting",
+      "note": "replace matching P04 cue"
+    },
+    {
+      "shot": "S09",
+      "frame": 723,
+      "seconds": 24.1,
+      "type": "calendar_flip",
+      "note": "merge with P04 calendar cue if present"
+    },
+    {
+      "shot": "S09",
+      "frame": 769,
+      "seconds": 25.6333,
+      "type": "calendar_final_tick",
+      "note": "soft accent"
+    },
+    {
+      "shot": "S13",
+      "frame": 972,
+      "seconds": 32.4,
+      "type": "pov_whoosh",
+      "note": "short soft transition"
+    },
+    {
+      "shot": "S13",
+      "frame": 1007,
+      "seconds": 33.5667,
+      "type": "comic_pov_pluck",
+      "note": "merge with P04 comic accent"
+    },
+    {
+      "shot": "S17",
+      "frame": 1315,
+      "seconds": 43.8333,
+      "type": "chat_ping_1",
+      "note": "merge with P04 notification cue"
+    },
+    {
+      "shot": "S17",
+      "frame": 1344,
+      "seconds": 44.8,
+      "type": "chat_ping_2",
+      "note": "merge with P04 notification cue"
+    },
+    {
+      "shot": "S17",
+      "frame": 1374,
+      "seconds": 45.8,
+      "type": "chat_ping_3",
+      "note": "merge with P04 notification cue"
+    },
+    {
+      "shot": "S19",
+      "frame": 1535,
+      "seconds": 51.1667,
+      "type": "senam_reveal",
+      "note": "merge with P04 comic accent"
+    },
+    {
+      "shot": "S28",
+      "frame": 2532,
+      "seconds": 84.4,
+      "type": "cta_soft_pop",
+      "note": "soft accent"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import {glyphs,units} from './glyphs.mjs';
+export const width=(str,size)=>[...str].reduce((n,c)=>n+(glyphs[c]||glyphs['?'])[0],0)*size/units;
+export function lettering(str,x,y,size,fill='#fff8ed',align='left',stroke=null){let pos=x-(align==='center'?width(str,size)/2:align==='right'?width(str,size):0),out='',k=size/units;for(const c of str){let [w,d]=glyphs[c]||glyphs['?'];if(d)out+=`<path d="${d}" transform="translate(${pos.toFixed(3)} ${y}) scale(${k} ${-k})"/>`;pos+=w*k;}return `${stroke?`<g fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(5/k)}" stroke-linejoin="round">${out}</g>`:''}<g fill="${fill}">${out}</g>`;}
+export function wrap(text,size,max){let lines=[],line='';for(const word of text.split(' ')){let next=line?line+' '+word:word;if(line&&width(next,size)>max){lines.push(line);line=word;}else line=next;}if(line)lines.push(line);return lines;}

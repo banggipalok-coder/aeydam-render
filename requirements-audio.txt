@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+# Optional preview generation:
+# cairosvg>=2.7
+# Install ffmpeg separately in the operating system.

@@ -1,0 +1,2 @@
+import fs from 'node:fs';import {frameState,stageSVG} from '../src/characters/choreography.mjs';
+const t=JSON.parse(fs.readFileSync('data/timeline.json'));fs.mkdirSync('previews/svg',{recursive:true});for(const s of t.shots){const f=Math.floor((s.startFrame+s.endFrame)/2);fs.writeFileSync(`previews/svg/${s.id}.svg`,stageSVG(frameState(t,f)));}for(const [name,f] of [['early',t.shots[8].startFrame],['late',t.shots[8].endFrame-1]])fs.writeFileSync(`previews/svg/${name}.svg`,stageSVG(frameState(t,f)));console.log('30 rehearsal SVGs created');

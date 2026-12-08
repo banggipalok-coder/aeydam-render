@@ -1,0 +1,1 @@
+import fs from 'node:fs';import {frameState,stageSVG} from '../src/characters/choreography.mjs';const t=JSON.parse(fs.readFileSync('data/timeline.json'));const start=Number(process.argv[2]??0),end=Number(process.argv[3]??t.durationInFrames);for(let f=start;f<end;f++)console.log(JSON.stringify({f,svg:stageSVG(frameState(t,f))}));
