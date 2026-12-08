@@ -190,9 +190,9 @@ type RGB = [number, number, number];
 // bayangan kontak lembut dan kolam cahaya lampu; urutan painter mesh
 // membuat aktor (digambar sesudah mesh) tetap di atas bayangan ini.
 const floorBlob = (m: Mesh, x: number, z: number, rx: number, rz: number, col: RGB, alpha: number, y = 0.016) => {
-  m.quad([x - rx, y, z], [x, y, z - rz], [x + rx, y, z], [x, y, z + rz], col, 0, alpha);
+  m.quad([x - rx, y, z], [x, y, z - rz], [x + rx, y, z], [x, y, z + rz], col, 0, alpha * 0.5);
   m.quad([x - rx * 0.72, y + 0.002, z - rz * 0.72], [x + rx * 0.72, y + 0.002, z - rz * 0.72],
-    [x + rx * 0.72, y + 0.002, z + rz * 0.72], [x - rx * 0.72, y + 0.002, z + rz * 0.72], col, 0, alpha * 0.85);
+    [x + rx * 0.72, y + 0.002, z + rz * 0.72], [x - rx * 0.72, y + 0.002, z + rz * 0.72], col, 0, alpha * 0.42);
 };
 const contact = (m: Mesh, x: number, z: number, rx: number, rz: number, a = 0.2) => {
   floorBlob(m, x + rx * 0.16, z + rz * 0.12, rx * 1.12, rz * 1.12, H('#0a1018'), a * 0.4);
@@ -284,9 +284,9 @@ const rugPattern = (m: Mesh, x: number, z: number, w: number, d: number,
     const cz = z - d / 2 + 0.32 + i * ((d - 0.64) / Math.max(1, nz - 1));
     dia(x - w / 2 + 0.31, cz, 0.11, accent); dia(x + w / 2 - 0.31, cz, 0.11, accent);
   }
-  dia(x, z, Math.min(w, d) * 0.3, accent, 0.03);
-  dia(x, z, Math.min(w, d) * 0.21, base, 0.033);
-  dia(x, z, Math.min(w, d) * 0.12, accent, 0.036);
+  dia(x, z, Math.min(w, d) * 0.17, accent, 0.03);
+  dia(x, z, Math.min(w, d) * 0.115, base, 0.033);
+  dia(x, z, Math.min(w, d) * 0.065, accent, 0.036);
   for (const qx of [-0.3, 0.3]) for (const qz of [-0.3, 0.3])
     dia(x + qx * w, z + qz * d, 0.13, accent);
   for (let i = 0; i < Math.floor(w / 0.16); i++) // rumbai ujung depan
@@ -426,8 +426,8 @@ const hook: SceneDef = {
     wallPanels(m, -4.2, 15, 6.6, '#3d4a7d', '#d8c9a8', 1.0);
     // Jendela malam kiri: kusen, palang, bulan, tirai separuh.
     m.wall(-2.35, 1.35, -4.16, 1.9, 2.5, H('#14244c'), 0.3);
-    m.sphere(-1.85, 3.42, -4.1, 0.27, H('#f8edd2'), 0.95);
-    m.sphere(-1.98, 3.5, -4.06, 0.2, H('#14244c'), 0.2); // sabit
+    m.sphere(-1.85, 3.42, -4.1, 0.22, H('#f8edd2'), 0.95);
+    gem(m, -1.92, 3.48, -3.9, 0.045, H('#e2d2ae'), 0.5); gem(m, -1.76, 3.34, -3.9, 0.035, H('#e2d2ae'), 0.5);
     for (let i = 0; i < 14; i++)
       gem(m, -3.15 + rnd(i * 3) * 1.7, 1.6 + rnd(i * 7) * 2.1, -4.12, 0.028, H('#eef4ff'), 0.9);
     m.box(-3.34, 1.3, -4.1, 0.13, 2.62, 0.15, H('#d8c9a8')).box(-1.36, 1.3, -4.1, 0.13, 2.62, 0.15, H('#d8c9a8'));
@@ -498,12 +498,12 @@ const hook: SceneDef = {
   actors: (_t, _u, id) => [{character: 'Adam', point: id === 'hook-adam' ? [0.15, 0, -0.35] : [0.78, 0, -0.55], heightM: 1.7,
     expression: 'surprised', action: id === 'hook-adam' ? 'slap' : 'reveal'}],
   heroes: (t, _u, id) => id === 'hook-adam'
-    ? [{pos: [-1.08 + Math.sin(t * 1.7) * 0.15, 1.58 + Math.cos(t * 2.3) * 0.1, 1.85], lenM: 0.44, heading: 0.5, belly: 0.22, proboscis: 0.15, legSpread: 0.25, seed: 3}]
-    : [{pos: [0.02, 0.7, 2.3], lenM: 0.54, heading: 0.38, belly: 0.16 + 0.26 * ease(_u), proboscis: 0.92, legSpread: 1, seed: 1}],
+    ? [{pos: [-1.08 + Math.sin(t * 1.7) * 0.15, 1.58 + Math.cos(t * 2.3) * 0.1, 1.85], lenM: 0.30, heading: 0.5, belly: 0.22, proboscis: 0.15, legSpread: 0.25, seed: 3}]
+    : [{pos: [-0.72, 0.52, 2.05], lenM: 0.34, heading: 0.3, belly: 0.16 + 0.26 * ease(_u), proboscis: 0.92, legSpread: 1, seed: 1}],
   fg: (ctx, cam, t, _u, id) => {
     glow(ctx, cam, [-0.95, 1.3, -2.95], 1.6, 'rgba(255,180,94,0.34)');
     glow(ctx, cam, [-2.35, 2.7, -4.0], 2.0, 'rgba(150,185,255,0.16)');
-    signText(ctx, cam, [-0.42, 0.73, -2.68], ['23:47'], 30, 120, '#aee6f5');
+    signText(ctx, cam, [-0.42, 0.73, -2.68], ['23:47'], 28, 84, '#aee6f5');
     fgEdges(ctx, 'rgba(255,192,106,0.13)', 5); // daun/bokeh tepi: parallax macro
     if (id === 'hook-macro') { // pori + rambut halus di kulit macro
       const [cx, cy, d] = project(cam, [-0.95, 0.32, 2.4]);
@@ -538,8 +538,8 @@ const bedroom: SceneDef = {
     m.box(-3.48, 0, 0.2, 0.08, 0.95, 7.4, H('#323d6e'));
     // Jendela: kaca malam, bulan, kusen, daun terbuka berputar, ambang + pot kecil.
     m.wall(0.55, 1.05, -3.6, 2.05, 2.32, H('#16264f'), 0.28);
-    m.sphere(1.12, 2.95, -3.52, 0.27, H('#f8edd2'), 0.95);
-    m.sphere(1.0, 3.03, -3.48, 0.2, H('#16264f'), 0.2);
+    m.sphere(1.08, 2.98, -3.52, 0.21, H('#f8edd2'), 0.95);
+    gem(m, 1.0, 3.05, -3.34, 0.04, H('#e2d2ae'), 0.5); gem(m, 1.16, 2.9, -3.34, 0.03, H('#e2d2ae'), 0.5);
     const open = shotId === 'kamar-wide' ? ease(clamp(u * 1.4)) : 1; // jendela tetap terbuka antar-shot
     m.box(-0.52, 1.0, -3.52, 0.14, 2.44, 0.16, H('#d8c9a8')).box(1.62, 1.0, -3.52, 0.14, 2.44, 0.16, H('#d8c9a8'));
     m.box(0.55, 3.4, -3.52, 2.28, 0.14, 0.16, H('#d8c9a8')).box(0.55, 0.96, -3.5, 2.34, 0.13, 0.26, H('#c9b48d'));
@@ -625,12 +625,12 @@ const bedroom: SceneDef = {
     ? [{character: 'Adam', point: [0.72, 0, 0.72], heightM: 1.7, expression: 'neutral', action: 'window', view: 'back'}]
     : [{character: 'Adam', point: [0.35, 0, -1.7], heightM: 1.7, expression: 'worried', action: 'window'}],
   // Kawanan masuk jendela, tetap di atas kepala Adam (tidak menutupi wajah).
-  swarm: (_t, u, id) => ({center: id === 'kamar-wide' ? [0.15, 2.7 - u * 0.3, -3.0 + u * 1.05] : [0.15, 2.4 - u * 0.15, -1.95 + u * 0.4], count: 17, radius: 0.85, lenM: 0.12, belly: 0.15, attract: 0.2}),
+  swarm: (_t, u, id) => ({center: id === 'kamar-wide' ? [0.55, 2.45 - u * 0.2, -3.15 + u * 0.55] : [0.55, 2.35 - u * 0.1, -2.6 + u * 0.3], count: 11, radius: 0.42, lenM: 0.06, belly: 0.15, attract: 0.2}),
   fg: (ctx, cam, t, _u, id) => {
     glow(ctx, cam, [-0.98, 1.34, -3.05], 1.7, 'rgba(255,192,106,0.34)');
     glow(ctx, cam, [0.55, 2.35, -3.45], 2.2, 'rgba(150,185,255,0.2)');
     glow(ctx, cam, [0.3, 3.44, -1.6], 1.5, 'rgba(255,217,138,0.2)');
-    if (id !== 'kamar-window') signText(ctx, cam, [-0.5, 0.75, -2.72], ['23:47'], 30, 120, '#aee6f5');
+    if (id !== 'kamar-window') signText(ctx, cam, [-0.5, 0.75, -2.72], ['23:47'], 28, 84, '#aee6f5');
     clockFace(ctx, cam, [-1.25, 2.78, -3.52], 0.33, 23, 47);
     fgEdges(ctx, 'rgba(169,198,242,0.12)', 9);
     for (let i = 0; i < 36; i++) { // bintang di jendela
@@ -648,7 +648,7 @@ const pov: SceneDef = {
   fg: (ctx, cam, t, u) => {
     bedroom.fg?.(ctx, cam, t, u, 'mosquito-pov');
     // Sayap POV di sudut bawah + proboscis tengah: kamera = mata nyamuk.
-    const flap = Math.sin(t * Math.PI * 2 * 9);
+    const flap = Math.sin(t * Math.PI * 2 * 3.5);
     for (const s of [-1, 1]) for (let k = 0; k < 3; k++) {
       ctx.save(); ctx.translate(540 + s * 430, 1780); ctx.rotate(s * (0.5 + flap * 0.3 + k * 0.16));
       ctx.beginPath(); ctx.ellipse(s * 190, -40, 260, 62, s * 0.35, 0, Math.PI * 2);
@@ -773,7 +773,7 @@ const clinic: SceneDef = {
     : [{character: 'Raka', point: [-1.62, 0, -1.78], heightM: 1.72, expression: 'happy', action: 'present', cap: true, phase: 1.2},
        {character: 'Adam', point: [0.55, 0, -0.05], heightM: 1.7, expression: 'thinking', action: 'point'}],
   swarm: (_t, _u, id) => ({center: id === 'klinik-vip' ? [1.38, 1.5, -3.0] : [0, 1.42, -3.0],
-    count: id === 'klinik-vip' ? 14 : 12, radius: 0.58, lenM: 0.1, belly: 0.3, attract: 0.12}),
+    count: id === 'klinik-vip' ? 12 : 10, radius: 0.36, lenM: 0.055, belly: 0.3, attract: 0.12}),
   fg: (ctx, cam, _t, _u, id) => {
     glow(ctx, cam, [-1.7, 3.74, -2.1], 1.5, 'rgba(255,243,208,0.3)');
     glow(ctx, cam, [0, 3.74, -2.1], 1.5, 'rgba(255,243,208,0.3)');
@@ -885,9 +885,9 @@ const belly: SceneDef = {
   // Kawanan di perut (y~0,78) — tepi atasnya di bawah dagu, wajah bebas.
   // Cincin renggang di sekeliling perut (pusat digeser kiri-depan, attract
   // rendah, radius besar): individu terbaca, tangan/wajah/badan tak tertutup.
-  swarm: (_t, u, id) => ({center: id === 'perut-scale' ? [1.35, 0.72, -0.95] : [-0.1, 0.82, -0.25],
-    count: 22, radius: (id === 'perut-scale' ? 0.72 : 0.82) - 0.08 * ease(u),
-    lenM: 0.125, belly: id === 'perut-scale' ? 0.85 : 0.35 + 0.5 * ease(u), attract: 0.3}),
+  swarm: (_t, u, id) => ({center: id === 'perut-scale' ? [1.55, 0.95, -1.15] : [-0.1, 0.95, -0.45],
+    count: 16, radius: (id === 'perut-scale' ? 0.5 : 0.55) - 0.05 * ease(u),
+    lenM: 0.07, belly: id === 'perut-scale' ? 0.85 : 0.35 + 0.5 * ease(u), attract: 0.3}),
   fg: (ctx, cam, _t, u, id) => {
     glow(ctx, cam, [2.0, 2.5, -4.0], 2.3, 'rgba(255,223,158,0.36)');
     glow(ctx, cam, [3.15, 1.78, -3.1], 1.5, 'rgba(255,192,106,0.3)');
@@ -998,8 +998,8 @@ const mirror: SceneDef = {
   },
   actors: (_t, u, id) => [{character: 'Adam', point: [-0.4, 0, -1.15], heightM: 1.7, expression: 'confused',
     action: 'touchCheek', cheekSwell: id === 'wajah-close' ? 0.70 + 0.30 * ease(u) : 0.25 + 0.45 * ease(u)}],
-  heroes: (t) => [{pos: [-0.85 + Math.sin(t * 2.1) * 0.05, 1.48 + Math.cos(t * 2.7) * 0.04, -0.7],
-    lenM: 0.15, heading: 2.6, belly: 0.85, proboscis: 0.2, legSpread: 0.3, seed: 9}],
+  heroes: (t) => [{pos: [-1.35 + Math.sin(t * 2.1) * 0.05, 1.85 + Math.cos(t * 2.7) * 0.04, -1.2],
+    lenM: 0.085, heading: 2.6, belly: 0.85, proboscis: 0.2, legSpread: 0.3, seed: 9}],
   fg: async (ctx, cam, t, u, shotId) => {
     glow(ctx, cam, [2.3, 2.6, -3.25], 2.4, 'rgba(255,214,150,0.4)');
     glow(ctx, cam, [MIRROR.cx, 4.06, -3.2], 1.9, 'rgba(255,217,138,0.28)');
@@ -1191,8 +1191,8 @@ const gym: SceneDef = {
        {character: 'Raka', point: [1.78, 0.35, -3.25], heightM: 1.72, expression: 'neutral', action: 'walk', view: 'side', phase: 0.2}],
   // Kawanan menjauhi wajah: diet di depan-atas jalur Nara, bulking di perut Dimas.
   swarm: (_t, _u, id) => id === 'gym-diet'
-    ? {center: [1.25, 2.15, -0.8], count: 11, radius: 0.62, lenM: 0.12, belly: 0.2, attract: 0.18}
-    : {center: [1.18, 0.82, -0.42], count: 16, radius: 0.5, lenM: 0.115, belly: 0.45, attract: 0.3},
+    ? {center: [1.05, 1.55, -0.9], count: 10, radius: 0.42, lenM: 0.06, belly: 0.2, attract: 0.18}
+    : {center: [1.18, 0.95, -0.55], count: 13, radius: 0.42, lenM: 0.058, belly: 0.45, attract: 0.3},
   fg: (ctx, cam) => {
     for (const x of [-2.2, 0, 2.2]) glow(ctx, cam, [x, 3.97, -2.0], 1.9, 'rgba(210,232,250,0.36)');
     signPanel(ctx, cam, [-0.25, 2.73, -4.5], ['AEYDAM GYM'], {wM: 2.55, hM: 0.62, bg: '#1c2739', trim: '#e86a5a', size: 66});
@@ -1256,7 +1256,7 @@ const micro: SceneDef = {
       const x = -5.9 + col * 1.28 + (row % 2) * 0.55 + (rnd(i * 3) - 0.5) * 0.42;
       const y = back ? 1.86 + (rnd(i * 7) - 0.5) * 0.2 : 0.92 + row * 0.58 + (rnd(i * 7) - 0.5) * 0.26;
       const near = Math.max(0, 1 - Math.hypot(x - 0.9, y - 1.25) / 2.6);
-      const r0 = 0.27 + rnd(i * 11) * 0.27;
+      const r0 = 0.2 + rnd(i * 11) * 0.19;
       const r = r0 * (1 - 0.46 * suck * near) * (1 + 0.025 * Math.sin(t * 2 + i * 1.7)) * (back ? 0.78 : 1);
       const z = back ? -0.3 : 0.3 + (rnd(i * 5) - 0.5) * 0.22;
       const sy = 0.8 + rnd(i * 13) * 0.28;
@@ -1304,10 +1304,10 @@ const micro: SceneDef = {
       m.sphere(-5.9 + i * 0.4, 3.14 + Math.sin(i * 1.15) * 0.1, 0.32, 0.052, H('#ffd968'), 0.5, 0.8);
     // Proboscis raksasa: tabung halus menaper + garis kilau, menembus lapisan.
     const tip: V3 = [0.9, 1.25, 0.55], head: V3 = [3.1, 5.6, 0.9];
-    for (let i = 0; i <= 20; i++) {
-      const q = i / 20, x = mix(tip[0], head[0], q), y = mix(tip[1], head[1], q), z = mix(tip[2], head[2], q);
-      m.sphere(x, y, z, mix(0.045, 0.16, q ** 0.8), H('#4a3428'), 0.12, 1.15);
-      m.sphere(x - 0.05, y + 0.04, z + 0.08, mix(0.02, 0.05, q), H('#8a6a4e'), 0.35, 1.2);
+    for (let i = 0; i <= 64; i++) {
+      const q = i / 64, x = mix(tip[0], head[0], q), y = mix(tip[1], head[1], q), z = mix(tip[2], head[2], q);
+      m.sphere(x, y, z, mix(0.022, 0.075, q ** 0.8), H('#4a3428'), 0.12, 1.15);
+      m.sphere(x - 0.03, y + 0.02, z + 0.05, mix(0.01, 0.025, q), H('#8a6a4e'), 0.35, 1.2);
     }
     // Partikel lemak mengalir dari adiposit dekat menuju ujung proboscis
     // (jalur lengkung), lalu naik di dalam proboscis: sedotan terbaca.
@@ -1323,9 +1323,9 @@ const micro: SceneDef = {
       m.sphere(mix(tip[0], head[0], q), mix(tip[1], head[1], q), mix(tip[2], head[2], q) + 0.1, 0.085, H('#ffd968'), 0.65, 0.95);
     }
     // Kepala nyamuk macro: mata majemuk besar + antena beruas.
-    m.sphere(3.35, 5.85, 0.9, 0.52, H('#2c241e'));
-    m.sphere(3.02, 5.98, 1.3, 0.31, H('#7a2e22'), 0.3, 1.1);
-    m.sphere(3.62, 5.68, 1.28, 0.27, H('#8a3626'), 0.3, 1.1);
+    m.sphere(3.35, 5.85, 0.9, 0.34, H('#2c241e'));
+    m.sphere(3.12, 5.98, 1.18, 0.2, H('#7a2e22'), 0.3, 1.1);
+    m.sphere(3.55, 5.72, 1.16, 0.18, H('#8a3626'), 0.3, 1.1);
     m.sphere(2.94, 6.12, 1.52, 0.07, H('#ffd9c9'), 0.85);
     for (const sd of [-1, 1]) for (let i = 0; i < 6; i++)
       m.sphere(3.35 + sd * (0.3 + i * 0.19), 6.28 + i * 0.14, 1.0, 0.045, H('#4a3428'), 0, 0.85);
@@ -1510,8 +1510,8 @@ const park: SceneDef = {
   // Kawanan tinggi di atas kepala (tepi bawah >2,1 m), tidak menutupi wajah.
   // Kawanan jauh & renggang di atas skyline (bukan gumpalan di langit):
   // individu kecil terbaca, wajah/HUD bebas.
-  swarm: (_t, _u, id) => ({center: id === 'closing-cta' ? [0, 4.5, -8.2] : [0.4, 4.7, -9.5],
-    count: 34, radius: 3.1, lenM: 0.16, belly: 0.5, attract: 0.1}),
+  swarm: (_t, _u, id) => ({center: id === 'closing-cta' ? [0, 2.7, -4.2] : [0.3, 3.0, -5.5],
+    count: 26, radius: 2.0, lenM: 0.075, belly: 0.5, attract: 0.1}),
   fg: (ctx, cam, t) => {
     glow(ctx, cam, [6.8, 7.6, -24], 5.0, 'rgba(255,205,120,0.45)');
     for (const [x, z] of [[-2.05, 0.7], [2.15, -0.7], [-2.2, -4.6], [2.3, -5.6]] as const)

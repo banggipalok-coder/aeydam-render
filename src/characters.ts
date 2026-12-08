@@ -82,12 +82,12 @@ function poseFor(a: Actor, t: number, u: number, frame: number): Pose {
   switch (a.action) {
     case 'reveal': { // kaget: R menjaga dekat pipi, L turun ke belakang, badan recoil menjauh
       const snap = pulse(u, 0.05, 0.26), snapLag = pulse(u, 0.11, 0.38);
-      arm('R', 64, 106, snap, snapLag, 0, 7 * over); hands.R = {pose: 'open_palm', rotation: 10};
+      arm('R', 58, 42, snap, snapLag, 0, 7 * over); hands.R = {pose: 'open_palm', rotation: 18};
       arm('L', -3, 32, snap, snapLag, 1.5 * breath, 0);
       body(3.5, -4.5, -2.6, -0.6, 5, 2.2); angles.head += 2 * over; break; }
     case 'point': { // menunjuk diagonal atas-kiri, L di pinggang, badan condong ke target
       const jab = seq(u, [[0, 0], [0.42, 0], [0.55, 1], [0.68, 0.15], [0.82, 0.8], [1, 0.3]]);
-      arm('R', 50, 100, act, lag, -10 * ant, -6 * jab * act); hands.R = {pose: 'point', rotation: -6};
+      arm('R', 62, 48, act, lag, -10 * ant, -6 * jab * act); hands.R = {pose: 'point', rotation: 25};
       arm('L', -18, 38); hands.L = {pose: 'relaxed'};
       body(-4, -3.5, -2.8, -0.8, -5, 2.4); break; }
     case 'explain': { // ngobrol: R telapak ke atas di pinggang berdenyut, L turun ikut beat lawan fase
@@ -97,20 +97,27 @@ function poseFor(a: Actor, t: number, u: number, frame: number): Pose {
       arm('L', -10, 26, act, lag, -4 * Math.max(0, -beat) * act, -5 * Math.max(0, beat) * act);
       body(2, seq(u, [[0,0],[0.35,2.5],[0.62,-1.8],[0.85,1.6],[1,0.6]]), -2.2, 0.3, -3 + seq(u, [[0,0],[0.4,1.5],[0.75,-1.2],[1,0.5]]), 2); break; }
     case 'wave': { // R melambai tinggi di samping kepala, L turun; kepala miring ke arah lambaian
-      arm('R', 102, 36, act, lag, seq(u, [[0,0],[0.3,-4],[0.45,5],[0.6,-4],[0.75,4],[0.9,-2],[1,1]]) * act, seq(u, [[0,0],[0.28,13],[0.42,-11],[0.56,12],[0.7,-9],[0.84,7],[1,0]]) * act);
+      arm('R', 118, 18, act, lag, seq(u, [[0,0],[0.3,-4],[0.45,5],[0.6,-4],[0.75,4],[0.9,-2],[1,1]]) * act, seq(u, [[0,0],[0.28,13],[0.42,-11],[0.56,12],[0.7,-9],[0.84,7],[1,0]]) * act);
       hands.R = {pose: 'wave', rotation: 8};
       arm('L', -8, 20, act, lag, 1.5 * breath, 0);
       body(-2.5, -4, -1.6, -0.4, -2, 1.4 + seq(u, [[0,0],[0.35,1.2],[0.55,0.3],[0.78,1.0],[1,0.5]]) * act); break; }
-    case 'window': { // meraih jendela: R tinggi, L lebih rendah, dorong dua beat, badan miring+jinjit
+    case 'window': { // front: mencari nyamuk, tangan menjauh dari kepala; back: membuka jendela
       const push = seq(u, [[0, 0.15], [0.3, 0.9], [0.48, 0.45], [0.68, 1], [0.86, 0.6], [1, 0.85]]);
-      arm('R', 104, 38, act, lag, 5 * push * act, -4 * push * act); hands.R = {pose: 'open_palm'};
-      arm('L', -52, -98, act, lag, -4 * (1 - push) * act, 5 * (1 - push) * act); hands.L = {pose: 'open_palm'};
-      body(-4.5 - 1.5 * push * act, -6, -1.8, -1.9, -4.5, 1.1 + 1.6 * push * act);
-      if (a.view === 'back') { // label arm tertukar sisi di back-view: tukar agar siluet sama
+      if (a.view === 'back') {
+        // Kedua lengan meraih kusen dengan siku menekuk lebar, tangan terpisah
+        // jauh dari kepala (siluet terbaca, tidak menempel rambut).
+        arm('R', 96, 34, act, lag, 4 * push * act, -3 * push * act); hands.R = {pose: 'open_palm'};
+        arm('L', -84, -34, act, lag, -4 * (1 - push) * act, 3 * (1 - push) * act); hands.L = {pose: 'open_palm'};
         const [ru, rl] = [angles['arm-R-upper'], angles['arm-R-lower']];
         angles['arm-R-upper'] = angles['arm-L-upper']; angles['arm-R-lower'] = angles['arm-L-lower'];
         angles['arm-L-upper'] = ru; angles['arm-L-lower'] = rl;
+      } else {
+        // Mencari nyamuk: R telapak terbuka setinggi bahu di luar siluet kepala,
+        // menyapu dua beat; L turun menekuk di pinggang. Tidak ada tangan di pipi/kepala.
+        arm('R', 84, 46, act, lag, 7 * push * act, -6 * push * act); hands.R = {pose: 'open_palm', rotation: 48};
+        arm('L', -16, 34, act, lag, -2 * (1 - push) * act, 3 * (1 - push) * act); hands.L = {pose: 'relaxed'};
       }
+      body(-4.5 - 1.5 * push * act, -6, -1.8, -1.9, -4.5, 1.1 + 1.6 * push * act);
       break; }
     case 'slap': { // menepuk: coil mundur -> ayun menyilang turun -> recoil; L counterbalance
       const k = pulse(u, 0.06, 0.34), f = pulse(u, 0.34, 0.58), rec = pulse(u, 0.58, 0.88);
@@ -136,15 +143,15 @@ function poseFor(a: Actor, t: number, u: number, frame: number): Pose {
       body(3.5, 5, 2.2, 1.4, 1.5, 3.2, lag, lag); break; } // lag: masuk dari flex di tengah shot tanpa pop
     case 'flex': { // double-bicep tak simetris: R lebih tinggi, pump bergantian lawan fase
       const pump = seq(u, [[0, 0], [0.3, 1], [0.48, -0.55], [0.68, 0.85], [0.86, -0.3], [1, 0.5]]);
-      arm('R', 66, 104, act, lag, 2 * pump * act, 7 * pump * act); hands.R = {pose: 'fist'};
-      arm('L', -54, -96, act, lag, 2 * pump * act, 7 * pump * act); hands.L = {pose: 'fist'};
+      arm('R', 74, 58, act, lag, 2 * pump * act, 7 * pump * act); hands.R = {pose: 'fist'};
+      arm('L', -66, -58, act, lag, 2 * pump * act, 7 * pump * act); hands.L = {pose: 'fist'};
       body(-3, -4, -2.6, -0.5, -3, 2.6 + 1.1 * Math.abs(pump) * act); break; }
     case 'flexProtect': { // Dimas: flex -> kaget -> protect, di-blend kontinu (v1 snap 1 frame)
       const k = ease(clamp((u - 0.30) / 0.20));
       const pump = seq(u, [[0, 0], [0.22, 1], [0.38, -0.4], [0.55, 0.3], [1, 0.55]]);
       const squeeze = seq(u, [[0, 0.3], [0.55, 1], [0.75, 0.6], [1, 0.85]]);
-      const flexR: [number, number] = [66 + 2 * pump, 104 + 7 * pump];
-      const flexL: [number, number] = [-54 + 2 * pump, -96 + 7 * pump];
+      const flexR: [number, number] = [74 + 2 * pump, 58 + 7 * pump];
+      const flexL: [number, number] = [-66 + 2 * pump, -58 + 7 * pump];
       const protR: [number, number] = [-26, -66 - 6 * squeeze];
       const protL: [number, number] = [30, 62 + 6 * squeeze];
       const enter = Math.max(act, k); // pose masuk lalu blend, tanpa lompat
@@ -165,19 +172,23 @@ function poseFor(a: Actor, t: number, u: number, frame: number): Pose {
       arm('L', -6, 34, act, lag, 5 * wob, 3 * wob);
       body(4.5 + 2.2 * wob, 7.5, 0.6, 1.9, seq(u, [[0,0],[0.35,2.6],[0.65,-2.2],[1,0.8]]) * act, 3.4); break; }
     case 'present': { // petugas mempersilakan: R telapak terbuka menyapu, L memegang clipboard di pinggang
-      arm('R', 46, 102, act, lag, seq(u, [[0,0],[0.38,3.6],[0.66,-2.8],[0.88,2.4],[1,0.8]]) * act, seq(u, [[0,0],[0.45,3.2],[0.74,-2.4],[1,1.2]]) * act);
-      hands.R = {pose: 'open_palm', rotation: 12};
+      arm('R', 58, 44, act, lag, seq(u, [[0,0],[0.38,3.6],[0.66,-2.8],[0.88,2.4],[1,0.8]]) * act, seq(u, [[0,0],[0.45,3.2],[0.74,-2.4],[1,1.2]]) * act);
+      hands.R = {pose: 'open_palm', rotation: 33};
       arm('L', 10, 50); hands.L = {pose: 'hold_clipboard'};
       body(-2, 2, -1.8, 0.1, -1.5, 2); angles.head += 3 * ant; break; }
     case 'cta': { // menunjuk kamera berdenyut + jempol L terangkat, badan memantul ringan
       const thrust = seq(u, [[0, 0.2], [0.32, 1], [0.5, 0.35], [0.7, 0.95], [0.88, 0.5], [1, 0.75]]);
-      arm('R', 56, 98, act, lag, 0, -10 * thrust * act); hands.R = {pose: 'point', rotation: -4};
-      arm('L', -52, -98, act, lag, -3 * thrust * act, -4 * (1 - thrust) * act); hands.L = {pose: 'thumbs_up'};
+      arm('R', 64, 42, act, lag, 0, -10 * thrust * act); hands.R = {pose: 'point', rotation: 24};
+      arm('L', -58, -42, act, lag, -3 * thrust * act, -4 * (1 - thrust) * act); hands.L = {pose: 'thumbs_up'};
       body(-2 + seq(u, [[0,0],[0.36,1.4],[0.62,-1.1],[0.86,0.9],[1,0.3]]) * act, -2.5, 0, 0,
         seq(u, [[0,0],[0.4,1.8],[0.72,-1.5],[1,0.6]]) * act, 1.2 + 2.0 * (1 - thrust) * act); break; }
     default: break; // idle bernapas + sway asimetris (sudut dasar di atas)
   }
   // IK kaki: shift y negatif / x besar tanpa squash = kaki tak terjangkau.
+  // Semua pose front memakai pack tangan yang sama (skala 1,42 di renderer):
+  // tangan tidak mengecil/membesar saat action berganti.
+  if (!hands.R) hands.R = {pose: 'relaxed'};
+  if (!hands.L) hands.L = {pose: 'relaxed'};
   const floorY = 0.8 + 1.2 * ease(clamp((Math.abs(shift[0]) - 3) / 3));
   shift = [shift[0], floorY + Math.log1p(Math.exp(Math.max(-20, Math.min(20, shift[1] - floorY))))];
   return {character: a.character, expression: a.expression, angles, hands, shift, blink, look,
@@ -194,7 +205,7 @@ function svgImage(svg: string): Promise<HTMLImageElement> {
       const img = new Image();
       img.onload = () => res(img);
       img.onerror = rej;
-      const big = svg.replace(/width="410"/, 'width="820"').replace(/height="810"/, 'height="1620"');
+      const big = svg.replace(/viewBox="0 0 410 810"/, 'viewBox="-95 -15 600 840"').replace(/width="410"/, 'width="1200"').replace(/height="810"/, 'height="1680"'); // padding: tangan terangkat tidak terpotong viewBox
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(big);
     });
     if (imgCache.size > 240) imgCache.clear(); // buffer segar, anti bocor antar-frame
@@ -221,25 +232,26 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
   }
   const [fx, fy, depth] = project(cam, a.point);
   const heightPx = (cam.focal * a.heightM) / depth; // skala dari kamera, bukan speaker-scale
-  const wPx = heightPx * (410 / 810) * (a.widthScale ?? 1);
-  const x0 = fx - wPx / 2, y0 = fy - heightPx;
+  const unit = heightPx / 810;
+  const wPx = 600 * unit * (a.widthScale ?? 1);
+  const x0 = fx - 300 * unit * (a.widthScale ?? 1), y0 = fy - 825 * unit;
   ctx.save();
   if (a.flip) { ctx.translate(fx, 0); ctx.scale(-1, 1); ctx.translate(-fx, 0); }
   // Bayangan kontak wajib di anchor kaki (kecuali refleksi cermin).
-  const rx = wPx * 0.52;
+  const rx = 410 * unit * 0.52;
   if (!opts.noShadow) {
   const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, rx);
   g.addColorStop(0, 'rgba(8,12,20,0.36)'); g.addColorStop(1, 'rgba(8,12,20,0)');
   ctx.save(); ctx.translate(fx, fy); ctx.scale(1, 0.26); ctx.translate(-fx, -fy);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, fy, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-  if (img2 && eBlend >= 0.999) ctx.drawImage(img2, x0, y0, wPx, heightPx);
-  else { ctx.drawImage(img, x0, y0, wPx, heightPx);
-    if (img2) { ctx.save(); ctx.globalAlpha = eBlend; ctx.drawImage(img2, x0, y0, wPx, heightPx); ctx.restore(); } }
-  const sx = wPx / 410, sy = heightPx / 810;
+  if (img2 && eBlend >= 0.999) ctx.drawImage(img2, x0, y0, wPx, 840 * unit);
+  else { ctx.drawImage(img, x0, y0, wPx, 840 * unit);
+    if (img2) { ctx.save(); ctx.globalAlpha = eBlend; ctx.drawImage(img2, x0, y0, wPx, 840 * unit); ctx.restore(); } }
+  const sx = unit * (a.widthScale ?? 1), sy = unit;
   // Perut menonjol terhubung badan (di atas jas, mengikuti anchor torso).
   if (a.belly) {
     const pShift = (pose.shift ?? [0, 0]) as [number, number];
-    const bx = fx + pShift[0] * sx, by = y0 + heightPx * 0.545 + pShift[1] * sy, br = wPx * 0.30 * a.belly;
+    const bx = fx + pShift[0] * sx, by = fy - heightPx * 0.455 + pShift[1] * sy, br = 410 * sx * 0.235 * a.belly;
     const bg = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.35, br * 0.1, bx, by, br);
     bg.addColorStop(0, '#f7e8d2'); bg.addColorStop(0.75, '#eccfa8'); bg.addColorStop(1, '#cfa87e');
     ctx.beginPath(); ctx.ellipse(bx, by, br, br * 0.88, 0, 0, Math.PI * 2); ctx.fillStyle = bg; ctx.fill();
@@ -270,7 +282,7 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
     const angles = (pose.angles ?? {}) as Record<string, number>;
     const shift = (pose.shift ?? [0, 0]) as [number, number];
     ctx.save();
-    ctx.translate(x0, y0); ctx.scale(sx, sy);
+    ctx.translate(x0 + 95 * sx, y0 + 15 * sy); ctx.scale(sx, sy);
     ctx.translate(shift[0], shift[1]);
     // Pivot front master: upper-body (212,552), head (212,320).
     ctx.translate(212, 552); ctx.rotate(((angles['upper-body'] ?? 0) * Math.PI) / 180); ctx.translate(-212, -552);
@@ -328,17 +340,17 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
   }
   if (a.cap) { // topi petugas: mengikuti posisi kepala master
     const cShift = (pose.shift ?? [0, 0]) as [number, number];
-    const cx = fx + cShift[0] * sx, cy = y0 + heightPx * 0.062 + cShift[1] * sy;
-    ctx.beginPath(); ctx.ellipse(cx, cy, wPx * 0.21, heightPx * 0.035, 0, Math.PI, Math.PI * 2);
+    const cx = fx + cShift[0] * sx, cy = fy - heightPx * 0.938 + cShift[1] * sy;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 410 * sx * 0.21, heightPx * 0.035, 0, Math.PI, Math.PI * 2);
     ctx.fillStyle = '#1f6f6b'; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(cx, cy, wPx * 0.27, heightPx * 0.014, 0, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(cx, cy, 410 * sx * 0.27, heightPx * 0.014, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#17524f'; ctx.fill();
     ctx.fillStyle = '#f4d398'; ctx.font = `700 ${heightPx * 0.02}px DejaVuSans, sans-serif`;
     ctx.textAlign = 'center'; ctx.fillText('A', cx, cy - heightPx * 0.008);
   }
   if (a.racket) { // raket di titik genggam FK asli; view samping = estimasi titik tangan near
     const att = attachments.R ?? [315, 445];
-    const hx = x0 + att[0] * sx, hy = y0 + att[1] * sy;
+    const hx = x0 + (att[0] + 95) * sx, hy = y0 + (att[1] + 15) * sy;
     const ang = -0.7 + Math.sin(t * 2.3) * 0.34 + Math.sin(t * 3.9 + 1) * 0.12, L = heightPx * 0.34;
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
     ctx.strokeStyle = '#26313d'; ctx.lineWidth = heightPx * 0.012; ctx.lineCap = 'round';
@@ -353,5 +365,5 @@ export async function drawActor(ctx: CanvasRenderingContext2D, cam: Cam, a: Acto
     ctx.restore();
   }
   ctx.restore();
-  return {heightPx, heightPct: (heightPx / cam.h) * 100, depth, headXY: [fx, y0 + heightPx * 0.13]};
+  return {heightPx, heightPct: (heightPx / cam.h) * 100, depth, headXY: [fx, fy - heightPx * 0.87]};
 }

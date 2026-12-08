@@ -22,6 +22,7 @@ export interface MosqOpts {
   legSpread?: number;  // 0 terbang menjuntai .. 1 menapak
   tint?: number;       // variasi individu 0..1
   alpha?: number;
+  flip?: boolean;
 }
 
 type RGB = [number, number, number];
@@ -32,14 +33,14 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   const belly = clamp(o.belly ?? 0), prob = o.proboscis ?? 0.3, spread = o.legSpread ?? 0.4, tint = o.tint ?? rnd(seed);
   const baseAlpha = o.alpha ?? 1;
   ctx.save();
-  ctx.translate(x, y); ctx.rotate(heading); ctx.globalAlpha = baseAlpha;
+  ctx.translate(x, y); if (o.flip) ctx.scale(-1, 1); ctx.rotate(heading); ctx.globalAlpha = baseAlpha;
   const u = len / 100; // satuan lokal: rentang tubuh (kepala-ujung abdomen) ~100
   const lw = (w: number, minPx: number) => Math.max(minPx, w * u); // lantai px utk ukuran kecil
   // Palet gelap cokelat/abu; krem pucat hanya muncul merata saat kenyang.
   const bodyDark: RGB = [46 + tint * 18, 38 + tint * 14, 32 + tint * 10];
   const bodyMid: RGB = [72 + tint * 22, 60 + tint * 18, 48 + tint * 14];
   const dark = lerpRgb(bodyDark, bodyDark, 0);
-  const flap = Math.sin(t * Math.PI * 2 * 5.5 + seed * 7.3) * 0.7; // 5,5Hz + ghost blur: anti strobo 9Hz v2
+  const flap = Math.sin(t * Math.PI * 2 * 3.5 + seed * 7.3) * 0.7; // 3,5Hz: anti aliasing kepak
 
   // ---- Sayap jauh (pasangan yang sama, terlihat samar di belakang tubuh).
   const wing = (far: boolean, ghost: number) => {
@@ -48,13 +49,13 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     const lift = flap * (far ? 0.16 : 0.22) + ghost * 0.13 + (far ? 0.1 : 0);
     ctx.save();
     ctx.translate(8 * u, -9 * u); ctx.rotate(0.16 + lift); // ujung (-x) terangkat ke belakang-atas
-    const L = 82 * u, W = (far ? 8.5 : 11) * u;
+    const L = 68 * u, W = (far ? 6.5 : 8.5) * u;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(-L * 0.45, -W * 1.15, -L, -W * 0.18); // tepi depan
     ctx.quadraticCurveTo(-L * 0.55, W * 0.85, 0, W * 0.35);   // tepi belakang
     ctx.closePath();
-    ctx.globalAlpha = baseAlpha * (ghost ? 0.09 : far ? 0.22 : 0.42);
+    ctx.globalAlpha = baseAlpha * (ghost ? 0.045 : far ? 0.18 : 0.42);
     ctx.fillStyle = 'rgba(222,238,246,0.9)'; ctx.fill();
     ctx.strokeStyle = 'rgba(150,180,196,0.75)'; ctx.lineWidth = lw(1.1, 0.7); ctx.stroke();
     if (!ghost) { // venasi: costa tebal, urat memanjang bercabang, urat silang,
@@ -100,7 +101,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     const kneeY = hipY + (-13 + spread * 16 + pair * 2) * u;
     // Tibia panjang menjuntai; saat menapak (spread->1) kaki membuka keluar.
     const footX = kneeX + ((pair === 0 ? 16 : pair === 1 ? -4 : -30) + side * (7 + spread * 20)) * u + sway;
-    const footY = kneeY + (58 + pair * 13 + spread * 14) * u;
+    const footY = kneeY + (52 + pair * 11 + spread * 14) * u;
     const toeX = footX + (side * 5 - 4 - pair * 3) * u + sway * 0.5;
     const toeY = footY + 13 * u;
     ctx.strokeStyle = side < 0 ? lerpRgb(bodyDark, [90, 84, 78], 0.45, 0.75) : dark;
@@ -152,8 +153,8 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   // ---- Abdomen: satu bentuk ramping taper, sedikit melengkung ke atas di
   // ujung. Profil jari-jari: lapar = sangat ramping; kenyang = membesar
   // membulat di tengah-ujung, warna beralih merata ke krem translusen.
-  const abLen = (60 + belly * 9) * u;
-  const abR = (4.9 + belly * 6.3) * u;
+  const abLen = (66 + belly * 5) * u;
+  const abR = (3.55 + belly * 3.1) * u;
   const centerY = (s: number) => (-7 * s * s + belly * 3.5 * s) * u; // ujung naik, perut penuh turun sedikit
   const radiusAt = (s: number) => {
     const peak = mix(0.42, 0.6, belly); // titik tergemuk bergeser ke ujung saat kenyang
@@ -235,9 +236,9 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   for (let s = 0; s < 3; s++) leg(s, 1); // kaki dekat di depan pangkal abdomen
 
   // ---- Toraks kecil membungkuk (jauh lebih kecil dari abdomen).
-  ctx.beginPath(); ctx.ellipse(9 * u, -3 * u, 13.5 * u, 10.5 * u, -0.38, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.ellipse(9 * u, -3 * u, 10.5 * u, 7.8 * u, -0.38, 0, Math.PI * 2);
   ctx.fillStyle = lerpRgb(bodyMid, bodyDark, 0.35); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(5 * u, -9.5 * u, 8.5 * u, 4.6 * u, -0.42, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.ellipse(5 * u, -8 * u, 6.8 * u, 3.6 * u, -0.42, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(232,220,198,0.3)'; ctx.fill(); // sisik pucat di punggung toraks
   if (len > 70) { // garis scutum + haltere (tongkat berknop, ciri Diptera)
     ctx.strokeStyle = 'rgba(232,220,198,0.5)'; ctx.lineWidth = lw(1.4, 0.7);
@@ -256,9 +257,9 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   }
 
   // ---- Kepala kecil, mata majemuk besar mendominasi (khas nyamuk).
-  ctx.beginPath(); ctx.arc(25 * u, -6 * u, 8 * u, 0, Math.PI * 2); ctx.fillStyle = dark; ctx.fill();
+  ctx.beginPath(); ctx.arc(24 * u, -6 * u, 6.2 * u, 0, Math.PI * 2); ctx.fillStyle = dark; ctx.fill();
   for (const dy of [-3.4, 2.6]) {
-    const ex = 28.5 * u, ey = (-6 + dy) * u, erx = 6.1 * u, ery = 5 * u;
+    const ex = 27 * u, ey = (-6 + dy * 0.8) * u, erx = 4.8 * u, ery = 4 * u;
     const eg = ctx.createRadialGradient(ex + erx * 0.35, ey - ery * 0.4, erx * 0.15, ex, ey, erx * 1.15);
     eg.addColorStop(0, '#9c4a34'); eg.addColorStop(0.55, '#5d2b20'); eg.addColorStop(1, '#33160f');
     ctx.beginPath(); ctx.ellipse(ex, ey, erx, ery, 0.35, 0, Math.PI * 2);
@@ -307,7 +308,7 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
     ctx.beginPath(); ctx.moveTo(0, side * 2.6 * u);
     ctx.quadraticCurveTo(10 * u, side * 5 * u, 17 * u, side * 6.5 * u); ctx.stroke();
   }
-  const pLen = 56 * u, pHalf = Math.max(0.65, 1.85 * u);
+  const pLen = 42 * u, pHalf = Math.max(0.65, 1.85 * u);
   ctx.beginPath();
   ctx.moveTo(-2 * u, -pHalf); ctx.lineTo(pLen, 0); ctx.lineTo(-2 * u, pHalf); ctx.closePath();
   ctx.fillStyle = '#211812'; ctx.fill();
@@ -333,8 +334,8 @@ export function drawMosquito(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.restore();
 
   // ---- Sayap dekat + dua salinan blur kepak (atas & bawah) = gerak terbaca.
-  wing(false, -1.6);
-  wing(false, 1.6);
+  wing(false, -0.7);
+  wing(false, 0.7);
   wing(false, 0);
   ctx.restore();
 }
@@ -356,5 +357,6 @@ export function swarmPos(seed: number, t: number, center: V3, radius: number, at
     center[2] + Math.sin(a) * r * 0.72 + Math.cos(t * 1.4 + seed * 0.9) * wob,
   ];
 }
-export const headingOf = (p0: V3, p1: V3) => Math.max(-0.55, Math.min(0.55, Math.atan2(-(p1[1] - p0[1]), Math.abs(p1[0] - p0[0]) + 0.02))); // pitch ter-clamp, anti tumbling
+export const headingOf = (p0: V3, p1: V3) => Math.max(-0.55, Math.min(0.55, Math.atan2(-(p1[1] - p0[1]), Math.abs(p1[0] - p0[0]) + 0.02))); // pitch ter-clamp
+export const flipOf = (p0: V3, p1: V3) => p1[0] < p0[0]; // badan menghadap arah gerak, anti terbang mundur
 export const clamp01 = clamp;

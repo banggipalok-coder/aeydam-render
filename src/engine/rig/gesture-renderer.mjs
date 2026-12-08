@@ -7,13 +7,13 @@ export function handMarkup(pose='relaxed', side='R', options={}) {
   const {rotation=side==='R'?12:-12,objectRotation=0,showObject=true}=options;
   if (![rotation,objectRotation].every(Number.isFinite)) throw new Error('Invalid rotation');
   const [x,y]=WRISTS[side], flip=side==='R'?1:-1, p=GESTURES[pose], [ax,ay]=p.attachment??[0,0];
-  return `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${flip} 1)"><g data-layer="hand-back">${p.back}</g><g data-layer="held-object" transform="rotate(${objectRotation} ${ax} ${ay})">${showObject?p.object:''}</g><g data-layer="hand-front">${p.front}</g></g>`;
+  return `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${flip*1.22} 1.22)"><g data-layer="hand-back">${p.back}</g><g data-layer="held-object" transform="rotate(${objectRotation} ${ax} ${ay})">${showObject?p.object:''}</g><g data-layer="hand-front">${p.front}</g></g>`;
 }
 export function attachmentPoint(pose,side,rotation=side==='R'?12:-12) {
   const p=GESTURES[pose]; if(!p || !WRISTS[side]) throw new Error('Unknown pose or side'); if(!p.attachment) return null;
-  const [x,y]=WRISTS[side], [a,b]=p.attachment, t=rotation*Math.PI/180, u=side==='R'?a:-a;
+  const [x,y]=WRISTS[side], [a,b]=p.attachment, t=rotation*Math.PI/180, u=(side==='R'?a:-a)*1.22, bb=b*1.22;
   // Returned in parent forearm artwork coordinates; apply parent FK for world coordinates.
-  return [x+u*Math.cos(t)-b*Math.sin(t),y+u*Math.sin(t)+b*Math.cos(t)];
+  return [x+u*Math.cos(t)-bb*Math.sin(t),y+u*Math.sin(t)+bb*Math.cos(t)];
 }
 export const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 export function gestureCue(frame,start,end){return smooth((frame-start)/Math.max(1,end-start));}

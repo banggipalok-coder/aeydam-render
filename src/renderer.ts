@@ -1,6 +1,6 @@
 import {makeCam, project, clamp, mix, ease, lerp3, rnd, mod} from './engine/math';
 import {renderMesh, skyGradient} from './engine/mesh';
-import {drawMosquito, swarmPos, headingOf} from './engine/mosquito';
+import {drawMosquito, swarmPos, headingOf, flipOf} from './engine/mosquito';
 import {drawActor, DrawnActor} from './characters';
 import {SCENES, CAMERAS} from './environments';
 import {drawHud} from './hud';
@@ -111,7 +111,8 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
     Math.sin(t * 1.1 + 2) * 0.006,
     0,
   ];
-  const eye = lerp3(ck.eye0, ck.eye1, ue * 0.62); // travel kamera diperkecil: orbit besar v2 terbaca menyentak eye[0] += shake[0]; eye[1] += shake[1];
+  const eye = lerp3(ck.eye0, ck.eye1, ue * 0.62); // travel kamera diperkecil
+  eye[0] += shake[0]; eye[1] += shake[1];
   const look = lerp3(ck.look0, ck.look1, ue);
   const cam = makeCam(eye, look, mix(ck.fov0, ck.fov1, ue), (ck.roll ?? 0) * Math.sin(Math.PI * u) ** 2);
   skyGradient(ctx, cam.w, cam.h, scene.sky);
@@ -144,7 +145,7 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
     items.sort((p, q) => q.d - p.d);
     const nearestActor = actorDepths.length ? Math.min(...actorDepths) : -1;
     const drawSwarm = (list: typeof items) => { for (const it of list) {
-      const lenPx = (cam.focal * swarm.lenM * (0.75 + rnd(it.seed * 9) * 0.6)) / it.d;
+      const lenPx = (cam.focal * swarm.lenM * (0.85 + rnd(it.seed * 9) * 0.3)) / it.d;
       if (it.pos[1] > 0.25 && lenPx > 26) { // bayangan dinamis mengikuti posisi
         const [sx, sy, sd] = project(cam, [it.pos[0] + 0.22, 0.02, it.pos[2]]);
         if (sd > 0.3) {
@@ -153,7 +154,7 @@ export async function drawFrame(ctx: CanvasRenderingContext2D, frame: number): P
         }
       }
       drawMosquito(ctx, it.x, it.y, lenPx, headingOf(it.pos, it.pos2) + (rnd(it.seed) - 0.5) * 0.4, t, it.seed,
-        {belly: clamp(swarm.belly * (0.5 + rnd(it.seed * 4))), proboscis: 0.25 + 0.5 * rnd(it.seed * 6), legSpread: 0.35});
+        {belly: clamp(swarm.belly * (0.5 + rnd(it.seed * 4))), proboscis: 0.25 + 0.5 * rnd(it.seed * 6), legSpread: 0.35, flip: flipOf(it.pos, it.pos2)});
     } };
     // Nyamuk di belakang aktor digambar sebelum aktor (anti tembus wajah).
     drawSwarm(items.filter((it) => it.d > nearestActor));
