@@ -15,3 +15,4 @@ public/audio/sfx.wav
 public/audio/voice-mixed.wav
 public/audio/voice-original.wav
 *.mp4
+node_modules
