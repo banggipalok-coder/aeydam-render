@@ -62,7 +62,7 @@ jobs:
           for f in $(ls chunk-*.mp4 | sort -t- -k2 -n); do echo "file '$f'" >> list.txt; done
           cat list.txt
           # Renumber timestamp: chunk membawa PTS global, filter fps lama menyisipkan frame beku + drift 8 frame.
-          ffmpeg -y -f concat -safe 0 -i list.txt -i public/audio/master.wav -map 0:v -map 1:a -vf "setpts=N/(30*TB),trim=end_frame=2030,setpts=N/(30*TB)" -r 30 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest AEYDAM-WHATIF-EP04.mp4
+          ffmpeg -y -f concat -safe 0 -i list.txt -i public/audio/master.wav -map 0:v -map 1:a -vf "setpts=N/(30*TB),trim=end_frame=2030,setpts=N/(30*TB)" -r 30 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -af apad -c:a aac -b:a 192k -t 67.667 AEYDAM-WHATIF-EP04.mp4
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of default=noprint_wrappers=1 AEYDAM-WHATIF-EP04.mp4 | tee ffprobe.txt
           ffmpeg -y -i AEYDAM-WHATIF-EP04.mp4 -vf "select='eq(n\,60)+eq(n\,300)+eq(n\,700)+eq(n\,850)+eq(n\,1180)+eq(n\,1450)+eq(n\,1720)+eq(n\,1980)',tile=8x1" -vsync vfr qc_stills.png || true
       - uses: actions/upload-artifact@v4

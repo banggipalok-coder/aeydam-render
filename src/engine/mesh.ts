@@ -64,10 +64,10 @@ export function renderMesh(ctx: CanvasRenderingContext2D, cam: Cam, polys: Poly[
     const sortDepth = Math.max(...scr.map((q) => q[2]));
     return {p, scr, depth, sortDepth};
   }).filter((it) => it.depth > 0.18 && it.scr.every((q) => q[2] > 0.05));
-  items.sort((a, b) => ((a.p.a ?? 1) < 1 ? 1 : 0) - ((b.p.a ?? 1) < 1 ? 1 : 0) || b.sortDepth - a.sortDepth); // opak jauh->dekat, alpha terakhir
+  items.sort((a, b) => b.sortDepth - a.sortDepth); // semua poly jauh->dekat; alpha terakhir v1 menimpa scene (segitiga cahaya)
   for (const {p, scr, depth} of items) {
     const n = unit(cross(sub(p.pts[1], p.pts[0]), sub(p.pts[2], p.pts[0])));
-    const lam = light.amb + (1 - light.amb) * Math.max(0, dot(n, unit(light.dir)));
+    const lam = light.amb + (1 - light.amb) * Math.abs(dot(n, unit(light.dir))); // dua sisi: shading tidak flip saat kamera bergerak
     let col = shade(p.c, mix(lam, 1.15, p.e ?? 0));
     const fogT = clamp((depth - light.fogNear) / Math.max(1, light.fogFar - light.fogNear)) * 0.75;
     col = [mix(col[0], light.fog[0], fogT), mix(col[1], light.fog[1], fogT), mix(col[2], light.fog[2], fogT)];

@@ -70,16 +70,20 @@ interface SignOpts {wM: number; hM: number; bg: string; trim?: string; col?: str
   size?: number; motif?: 'target' | 'dumbbell'; frame?: string}
 const signPanel = (ctx: CanvasRenderingContext2D, cam: Cam, p: V3, lines: string[], o: SignOpts) => {
   const [x, y, d] = project(cam, p);
-  if (d < 0.2 || x < -260 || x > 1340 || y < TEXT_TOP - 140 || y > TEXT_BOT + 140) return;
+  if (d < 0.2) return;
+  // Fade di ambang visibilitas: papan tidak pop-in 1 frame (spike klinik v1/v2).
+  const fade = clamp(Math.min((x + 260) / 180, (1340 - x) / 180,
+    (y - (TEXT_TOP - 140)) / 140, ((TEXT_BOT + 140) - y) / 140));
+  if (fade <= 0) return;
   const ppm = cam.focal / d;
   let w = o.wM * ppm, h = o.hM * ppm;
   const maxW = 1010, maxH = 620;
   if (w > maxW) { h *= maxW / w; w = maxW; }
   if (h > maxH) { w *= maxH / h; h = maxH; }
-  if (w < 90 || h < 34) return; // terlalu jauh: jangan teks mungil melayang
+  if (w < 70 || h < 26) return; // terlalu jauh: jangan teks mungil melayang
   const cx = clamp(x, w / 2 + 24, 1080 - w / 2 - 24);
   const cy = clamp(y, TEXT_TOP + h / 2, 1440 - h / 2);
-  ctx.save();
+  ctx.save(); ctx.globalAlpha = fade * clamp((w - 70) / 50);
   ctx.shadowColor = 'rgba(10,16,26,0.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 7;
   ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, Math.min(20, h * 0.14));
   ctx.fillStyle = o.bg; ctx.fill();
