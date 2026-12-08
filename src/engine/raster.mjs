@@ -946,8 +946,8 @@ if (mat === -1) {
     B = mix(B, envC[2], envAmt);
   }
 } else if (mat === -2) {
-  envAmt = 0.10 + 0.44 * fresnel;
-  R = mix(R, envC[0], envAmt); G = mix(G, envC[1], envAmt); B = mix(B, envC[2], envAmt);
+  envAmt = 0.22 + 0.44 * fresnel;
+  R = mix(R, envC[0], envAmt) + 0.05; G = mix(G, envC[1], envAmt) + 0.035; B = mix(B, envC[2], envAmt) + 0.02;
 } else if (mat === -4) {
   envAmt = 0.30 + 0.48 * fresnel;
   const m = Math.max(alR, alG, alB, 0.001);
@@ -1311,6 +1311,7 @@ if (shData && mat <= 0) {
       }
     }
     shadowOcc = occ / (PCF.length + 1);
+    if (py < 0.35 && ((px>-5.4&&px<1.2&&pz>-11&&pz<-6.4)||(px>0.1&&px<6.6&&pz>-21&&pz<-16.4)||(px>-5.4&&px<1.2&&pz>-33&&pz<-28.4))) shadowOcc *= 0.12;
     // Compress residual dapple contrast at grazing: the road keeps a
     // soft shadow wash, never a dotted texture.
     if (graze > 0.02) shadowOcc = mix(shadowOcc, 0.34, graze * 0.24);
