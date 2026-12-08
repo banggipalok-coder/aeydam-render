@@ -1,0 +1,3246 @@
+{
+ "title": "AEYDAM WHAT IF EP04 — Bagaimana Jika Nyamuk Menghisap Lemak, Bukan Darah?",
+ "fps": 30,
+ "duration_s": 67.64,
+ "frames": 2030,
+ "vo_source": "workspace/user/files/Generated_Audio_December_08__2026_-_3_40PM_0_buw3.wav",
+ "vo_spec": "PCM s16le 24000 Hz mono 67.64s (ffprobe)",
+ "timestamp_method": "faster-whisper small word_timestamps pada VO asli 67,64 dtk (20 segmen, 168 kata ASR); teks dikoreksi ke transkrip Adam (165 kata): kata semu 'Wah,' (p=0,21) dibuang, 'bisa/-bisa' dan 'bener/-bener' digabung, salah dengar (musir/mela/lemang/cuman/wajamu/balking/menolarkan/menapuknya/keluarganya/antinyamuk) diganti kata benar dengan timing ASR yang sama. Frame = round(detik*30). Cue frasa maks 7 kata; cue ditahan melewati jeda antar-frasa <=0,6 dtk agar tidak berkedip (highlight tetap di kata terakhir sampai kata berikutnya mulai).",
+ "sentences": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 5.26,
+   "frame_start": 0,
+   "frame_end": 158,
+   "text": "Bayangin kalau nyamuk nggak lagi mengisap darah, tapi justru mengisap lemak tubuh kita."
+  },
+  {
+   "id": 2,
+   "start": 6.62,
+   "end": 9.96,
+   "frame_start": 199,
+   "frame_end": 299,
+   "text": "Yang biasanya sibuk ngusir nyamuk, sekarang malah sibuk nyari nyamuk."
+  },
+  {
+   "id": 3,
+   "start": 10.34,
+   "end": 14.6,
+   "frame_start": 310,
+   "frame_end": 438,
+   "text": "Sebelum tidur, bukannya pakai obat anti-nyamuk, kamu malah sengaja buka jendela kamar."
+  },
+  {
+   "id": 4,
+   "start": 15.02,
+   "end": 21.52,
+   "frame_start": 451,
+   "frame_end": 646,
+   "text": "Bahkan, mungkin bakal muncul peternakan nyamuk khusus, lengkap dengan paket sedot lemak ekonomis, premium, sampai VIP."
+  },
+  {
+   "id": 5,
+   "start": 22.54,
+   "end": 25.3,
+   "frame_start": 676,
+   "frame_end": 759,
+   "text": "Mau mengecilkan perut, tinggal panggil satu pasukan nyamuk."
+  },
+  {
+   "id": 6,
+   "start": 25.54,
+   "end": 27.28,
+   "frame_start": 766,
+   "frame_end": 818,
+   "text": "Tapi, jangan salah posisi."
+  },
+  {
+   "id": 7,
+   "start": 27.28,
+   "end": 33.36,
+   "frame_start": 818,
+   "frame_end": 1001,
+   "text": "Kalau semalaman nyamuknya cuma menggigit pipi sebelah kanan, bisa-bisa besok pagi wajahmu malah nggak simetris."
+  },
+  {
+   "id": 8,
+   "start": 34.34,
+   "end": 36.62,
+   "frame_start": 1030,
+   "frame_end": 1099,
+   "text": "Orang yang lagi diet mungkin bakal berburu nyamuk."
+  },
+  {
+   "id": 9,
+   "start": 36.98,
+   "end": 40.02,
+   "frame_start": 1109,
+   "frame_end": 1201,
+   "text": "Sementara, orang yang lagi bulking justru sibuk melindungi tubuhnya."
+  },
+  {
+   "id": 10,
+   "start": 40.42,
+   "end": 46.3,
+   "frame_start": 1213,
+   "frame_end": 1389,
+   "text": "Bahkan, suara nyamuk di dekat telinga yang biasanya bikin kesal, sekarang malah terdengar seperti suara mesin pembakar lemak."
+  },
+  {
+   "id": 11,
+   "start": 47.4,
+   "end": 49.7,
+   "frame_start": 1422,
+   "frame_end": 1491,
+   "text": "Tentu saja, ini cuma imajinasi."
+  },
+  {
+   "id": 12,
+   "start": 50.18,
+   "end": 55.2,
+   "frame_start": 1505,
+   "frame_end": 1656,
+   "text": "Di dunia nyata, gigitan nyamuk nggak bisa mengurangi lemak, dan justru bisa menularkan penyakit."
+  },
+  {
+   "id": 13,
+   "start": 55.2,
+   "end": 62.74,
+   "frame_start": 1656,
+   "frame_end": 1882,
+   "text": "Tapi, kalau nyamuk benar-benar bisa menghisap lemak, kamu bakal tetap menepuknya, atau malah mengundang satu keluarga nyamuk masuk ke kamar?"
+  },
+  {
+   "id": 14,
+   "start": 63.3,
+   "end": 64.66,
+   "frame_start": 1899,
+   "frame_end": 1940,
+   "text": "Tulis jawabannya di kolom komentar."
+  },
+  {
+   "id": 15,
+   "start": 65.02,
+   "end": 67.3,
+   "frame_start": 1951,
+   "frame_end": 2019,
+   "text": "Dan jangan lupa follow untuk konten menarik berikutnya."
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 2.0,
+   "frame_start": 0,
+   "frame_end": 60,
+   "vo_sentence": 1,
+   "visual": "HOOK: macro ekstrem nyamuk raksasa (skala dunia terkunci, nyamuk foreground) mendarat di perut Adam di kamar malam biru; proboscis menembus kulit, perut sedikit mengempis, Adam terbangun kaget menatap kamera",
+   "camera": "macro push-in cepat lalu rack focus nyamuk→wajah Adam",
+   "adam_action": "Adam berbaring anatomi utuh, kepala terangkat, tangan berhenti sebelum menepuk",
+   "transition": "cold open, match cut ke mikroskopis"
+  },
+  {
+   "id": 2,
+   "start": 2.0,
+   "end": 5.41,
+   "frame_start": 60,
+   "frame_end": 162,
+   "vo_sentence": 1,
+   "visual": "Mikroskopis kulit: lapisan dermis, adiposit kuning membesar lalu menyusut saat proboscis menyedot globula lemak (bukan darah merah)",
+   "camera": "dolly-through / zoom mikroskopis menyusuri proboscis",
+   "adam_action": "— (sel lemak berdenyut menyusut)",
+   "transition": "whoosh zoom-out ke kamar"
+  },
+  {
+   "id": 3,
+   "start": 5.83,
+   "end": 8.0,
+   "frame_start": 175,
+   "frame_end": 240,
+   "vo_sentence": 2,
+   "visual": "Kamar malam: Adam dulu mengibas nyamuk (ghost replay kiri), kini mengejar nyamuk yang sama dengan toples",
+   "camera": "whip pan kiri→kanan membandingkan dulu/sekarang",
+   "adam_action": "Adam berlari kecil keliling kasur, lengan utuh meraih toples",
+   "transition": "whip pan"
+  },
+  {
+   "id": 4,
+   "start": 8.0,
+   "end": 10.2,
+   "frame_start": 240,
+   "frame_end": 306,
+   "vo_sentence": 2,
+   "visual": "Adam berlutut memohon di depan satu nyamuk di lampu meja, toples terbuka seperti menyambut tamu",
+   "camera": "low-angle dolly-in komedik",
+   "adam_action": "tangan menyatu memohon, ekspresi berharap",
+   "transition": "cut on action"
+  },
+  {
+   "id": 5,
+   "start": 10.37,
+   "end": 12.54,
+   "frame_start": 311,
+   "frame_end": 376,
+   "vo_sentence": 3,
+   "visual": "Meja nakas: botol obat anti-nyamuk didorong menjauh, Adam menggeleng",
+   "camera": "OTS rack focus botol→Adam",
+   "adam_action": "tangan mendorong botol, kepala menggeleng",
+   "transition": "pan ke jendela"
+  },
+  {
+   "id": 6,
+   "start": 12.54,
+   "end": 14.64,
+   "frame_start": 376,
+   "frame_end": 439,
+   "vo_sentence": 3,
+   "visual": "Adam membuka jendela kamar lebar-lebar, bulan & siluet nyamuk masuk, tirai berkibar",
+   "camera": "tracking mundur dari jendela ke kamar (POV nyamuk masuk)",
+   "adam_action": "Adam merentangkan tangan menyambut, tersenyum",
+   "transition": "match cut siluet nyamuk→peternakan"
+  },
+  {
+   "id": 7,
+   "start": 15.07,
+   "end": 17.73,
+   "frame_start": 452,
+   "frame_end": 532,
+   "vo_sentence": 4,
+   "visual": "Eksterior/interior peternakan nyamuk futuristik: kandang kaca berlabel, ratusan nyamuk di dalam, papan nama klinik",
+   "camera": "crane/dolly reveal lebar",
+   "adam_action": "Adam berjalan masuk sebagai pelanggan, menatap takjub",
+   "transition": "dolly ke menu"
+  },
+  {
+   "id": 8,
+   "start": 17.73,
+   "end": 19.97,
+   "frame_start": 532,
+   "frame_end": 599,
+   "vo_sentence": 4,
+   "visual": "Menu klinik tiga tier: EKONOMIS (1 nyamuk, kursi plastik), PREMIUM (kawanan kecil, sofa), VIP (kawanan + karpet merah) — ikon & harga fiktif jelas parodi",
+   "camera": "tracking lateral menyusuri tiga booth",
+   "adam_action": "Adam menunjuk tier naik bertahap, anggukan makin yakin",
+   "transition": "pan cepat antar tier"
+  },
+  {
+   "id": 9,
+   "start": 19.97,
+   "end": 21.92,
+   "frame_start": 599,
+   "frame_end": 658,
+   "vo_sentence": 4,
+   "visual": "VIP: Adam rebahan di kursi premium, nyamuk berbaris rapi seperti staf spa",
+   "camera": "orbit 90° komedik",
+   "adam_action": "Adam santai, jempol ke kamera",
+   "transition": "whip pan ke perut"
+  },
+  {
+   "id": 10,
+   "start": 22.75,
+   "end": 25.96,
+   "frame_start": 682,
+   "frame_end": 779,
+   "vo_sentence": 5,
+   "visual": "Pasukan nyamuk formasi panah terbang menuju perut Adam yang berdiri; perut mengecil bertahap (morph halus, pakaian mengikuti)",
+   "camera": "top-down lalu tilt ke medium shot; skala Adam terkunci",
+   "adam_action": "Adam menepuk perut, pose percaya diri, celana longgar",
+   "transition": "pop cut"
+  },
+  {
+   "id": 11,
+   "start": 26.37,
+   "end": 27.34,
+   "frame_start": 791,
+   "frame_end": 820,
+   "vo_sentence": 6,
+   "visual": "Freeze-frame Adam + tanda peringatan komedik, satu nyamuk menyimpang ke arah wajah",
+   "camera": "dutch angle push-in singkat",
+   "adam_action": "Adam membeku, mata melirik nyamuk menyimpang",
+   "transition": "sting cut"
+  },
+  {
+   "id": 12,
+   "start": 27.82,
+   "end": 30.8,
+   "frame_start": 835,
+   "frame_end": 924,
+   "vo_sentence": 7,
+   "visual": "Kamar gelap time-lapse: jam berputar, kawanan hanya di pipi kanan Adam tidur",
+   "camera": "locked-off time-lapse + macro pipi",
+   "adam_action": "Adam tidur anatomi utuh, pipi kanan berdenyut",
+   "transition": "dissolve pagi"
+  },
+  {
+   "id": 13,
+   "start": 30.8,
+   "end": 33.45,
+   "frame_start": 924,
+   "frame_end": 1004,
+   "vo_sentence": 7,
+   "visual": "Pagi: cermin kamar mandi, wajah Adam asimetris jelas (pipi kanan kempis, kiri penuh), ia memiringkan kepala bingung",
+   "camera": "POV cermin, rack focus wajah→nyamuk kenyang di wastafel",
+   "adam_action": "Adam menyentuh kedua pipi bergantian",
+   "transition": "comedic sting cut"
+  },
+  {
+   "id": 14,
+   "start": 34.31,
+   "end": 36.57,
+   "frame_start": 1029,
+   "frame_end": 1097,
+   "vo_sentence": 8,
+   "visual": "Gym/taman: orang diet (Adam versi athletic wear) berburu nyamuk dengan jaring kupu-kupu, kawanan menghindar",
+   "camera": "tracking chase lateral",
+   "adam_action": "Adam berlari, mengayun jaring, hampir menangkap",
+   "transition": "whip pan ke bulking"
+  },
+  {
+   "id": 15,
+   "start": 37.03,
+   "end": 40.07,
+   "frame_start": 1111,
+   "frame_end": 1202,
+   "vo_sentence": 9,
+   "visual": "Gym: orang bulking melindungi tubuh dengan jaket tebal, kelambu portabel, mengibas nyamuk menjauh dari lengan besar",
+   "camera": "low-angle hero shot lalu dolly-out",
+   "adam_action": "pose melindungi dada/lengan, mundur menjauhi nyamuk",
+   "transition": "cut ke telinga"
+  },
+  {
+   "id": 16,
+   "start": 40.56,
+   "end": 46.24,
+   "frame_start": 1217,
+   "frame_end": 1387,
+   "vo_sentence": 10,
+   "visual": "Macro telinga Adam: nyamuk berdengung, gelombang suara berubah jadi ikon mesin pembakar lemak; Adam tersenyum rileks seperti spa, kota/taman kawanan di latar jendela",
+   "camera": "macro orbit telinga→wajah, rack focus",
+   "adam_action": "Adam memejamkan mata santai, bahu turun",
+   "transition": "suara memudar, cut keras ke realita"
+  },
+  {
+   "id": 17,
+   "start": 47.51,
+   "end": 55.12,
+   "frame_start": 1425,
+   "frame_end": 1654,
+   "vo_sentence": 11,
+   "visual": "DISCLAIMER realita: warna kembali normal, Adam di kamar nyata menepuk nyamuk biasa; teks tegas 'HIPOTETIS — bukan metode diet aman. Gigitan nyamuk tidak mengurangi lemak & bisa menularkan penyakit.' Ikon virus/peringatan medis",
+   "camera": "static medium shot, push-in perlahan serius",
+   "adam_action": "Adam menggeleng, menunjuk teks peringatan, ekspresi serius",
+   "transition": "fade warna fantasi→nyata"
+  },
+  {
+   "id": 18,
+   "start": 55.47,
+   "end": 67.64,
+   "frame_start": 1664,
+   "frame_end": 2029,
+   "vo_sentence": 13,
+   "visual": "Closing CTA: Adam di depan jendela, satu nyamuk di kiri (pilihan A tepuk) vs keluarga nyamuk di kanan (pilihan B undang masuk); teks 'Tepuk atau undang? Komen!' lalu 'Follow untuk What If berikutnya' + logo",
+   "camera": "OTS Adam→jendela, dolly-out reveal dua pilihan, end card",
+   "adam_action": "Adam menoleh kamera, mengangkat bahu bertanya, menunjuk kolom komentar bawah",
+   "transition": "end card hold 0.3s"
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "w": "Bayangin",
+   "asr_w": "Bayangin",
+   "start_s": 0.0,
+   "end_s": 0.68,
+   "start": 0,
+   "end": 20,
+   "segment": 0,
+   "p": 0.88
+  },
+  {
+   "i": 1,
+   "w": "kalau",
+   "asr_w": "kalau",
+   "start_s": 0.68,
+   "end_s": 0.92,
+   "start": 20,
+   "end": 28,
+   "segment": 0,
+   "p": 0.801
+  },
+  {
+   "i": 2,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 0.92,
+   "end_s": 1.56,
+   "start": 28,
+   "end": 47,
+   "segment": 0,
+   "p": 0.979
+  },
+  {
+   "i": 3,
+   "w": "nggak",
+   "asr_w": "nggak",
+   "start_s": 1.56,
+   "end_s": 1.82,
+   "start": 47,
+   "end": 55,
+   "segment": 0,
+   "p": 0.391
+  },
+  {
+   "i": 4,
+   "w": "lagi",
+   "asr_w": "lagi",
+   "start_s": 1.82,
+   "end_s": 2.18,
+   "start": 55,
+   "end": 65,
+   "segment": 0,
+   "p": 0.993
+  },
+  {
+   "i": 5,
+   "w": "mengisap",
+   "asr_w": "mengisap",
+   "start_s": 2.18,
+   "end_s": 2.56,
+   "start": 65,
+   "end": 77,
+   "segment": 0,
+   "p": 0.885
+  },
+  {
+   "i": 6,
+   "w": "darah,",
+   "asr_w": "darah,",
+   "start_s": 2.56,
+   "end_s": 3.06,
+   "start": 77,
+   "end": 92,
+   "segment": 0,
+   "p": 0.947
+  },
+  {
+   "i": 7,
+   "w": "tapi",
+   "asr_w": "tapi",
+   "start_s": 3.16,
+   "end_s": 3.54,
+   "start": 95,
+   "end": 106,
+   "segment": 0,
+   "p": 0.966
+  },
+  {
+   "i": 8,
+   "w": "justru",
+   "asr_w": "justru",
+   "start_s": 3.54,
+   "end_s": 3.84,
+   "start": 106,
+   "end": 115,
+   "segment": 0,
+   "p": 0.982
+  },
+  {
+   "i": 9,
+   "w": "mengisap",
+   "asr_w": "mengisap",
+   "start_s": 3.84,
+   "end_s": 4.3,
+   "start": 115,
+   "end": 129,
+   "segment": 0,
+   "p": 0.986
+  },
+  {
+   "i": 10,
+   "w": "lemak",
+   "asr_w": "lemak",
+   "start_s": 4.3,
+   "end_s": 4.68,
+   "start": 129,
+   "end": 140,
+   "segment": 0,
+   "p": 0.94
+  },
+  {
+   "i": 11,
+   "w": "tubuh",
+   "asr_w": "tubuh",
+   "start_s": 4.68,
+   "end_s": 4.94,
+   "start": 140,
+   "end": 148,
+   "segment": 0,
+   "p": 0.828
+  },
+  {
+   "i": 12,
+   "w": "kita.",
+   "asr_w": "kita.",
+   "start_s": 4.94,
+   "end_s": 5.26,
+   "start": 148,
+   "end": 158,
+   "segment": 0,
+   "p": 0.997
+  },
+  {
+   "i": 13,
+   "w": "Yang",
+   "asr_w": "yang",
+   "start_s": 6.62,
+   "end_s": 6.9,
+   "start": 199,
+   "end": 207,
+   "segment": 1,
+   "p": 0.974
+  },
+  {
+   "i": 14,
+   "w": "biasanya",
+   "asr_w": "biasanya",
+   "start_s": 6.9,
+   "end_s": 7.3,
+   "start": 207,
+   "end": 219,
+   "segment": 1,
+   "p": 0.977
+  },
+  {
+   "i": 15,
+   "w": "sibuk",
+   "asr_w": "sibuk",
+   "start_s": 7.3,
+   "end_s": 7.62,
+   "start": 219,
+   "end": 229,
+   "segment": 1,
+   "p": 0.978
+  },
+  {
+   "i": 16,
+   "w": "ngusir",
+   "asr_w": "musir",
+   "start_s": 7.62,
+   "end_s": 7.94,
+   "start": 229,
+   "end": 238,
+   "segment": 1,
+   "p": 0.803
+  },
+  {
+   "i": 17,
+   "w": "nyamuk,",
+   "asr_w": "nyamuk,",
+   "start_s": 7.94,
+   "end_s": 8.36,
+   "start": 238,
+   "end": 251,
+   "segment": 1,
+   "p": 0.992
+  },
+  {
+   "i": 18,
+   "w": "sekarang",
+   "asr_w": "sekarang",
+   "start_s": 8.5,
+   "end_s": 8.78,
+   "start": 255,
+   "end": 263,
+   "segment": 1,
+   "p": 0.983
+  },
+  {
+   "i": 19,
+   "w": "malah",
+   "asr_w": "malah",
+   "start_s": 8.78,
+   "end_s": 9.08,
+   "start": 263,
+   "end": 272,
+   "segment": 1,
+   "p": 0.985
+  },
+  {
+   "i": 20,
+   "w": "sibuk",
+   "asr_w": "sibuk",
+   "start_s": 9.08,
+   "end_s": 9.28,
+   "start": 272,
+   "end": 278,
+   "segment": 1,
+   "p": 0.989
+  },
+  {
+   "i": 21,
+   "w": "nyari",
+   "asr_w": "nyari",
+   "start_s": 9.28,
+   "end_s": 9.5,
+   "start": 278,
+   "end": 285,
+   "segment": 1,
+   "p": 0.993
+  },
+  {
+   "i": 22,
+   "w": "nyamuk.",
+   "asr_w": "nyamuk.",
+   "start_s": 9.5,
+   "end_s": 9.96,
+   "start": 285,
+   "end": 299,
+   "segment": 1,
+   "p": 0.996
+  },
+  {
+   "i": 23,
+   "w": "Sebelum",
+   "asr_w": "Sebelum",
+   "start_s": 10.34,
+   "end_s": 10.62,
+   "start": 310,
+   "end": 319,
+   "segment": 2,
+   "p": 0.991
+  },
+  {
+   "i": 24,
+   "w": "tidur,",
+   "asr_w": "tidur,",
+   "start_s": 10.62,
+   "end_s": 10.96,
+   "start": 319,
+   "end": 329,
+   "segment": 2,
+   "p": 0.997
+  },
+  {
+   "i": 25,
+   "w": "bukannya",
+   "asr_w": "bukannya",
+   "start_s": 11.12,
+   "end_s": 11.38,
+   "start": 334,
+   "end": 341,
+   "segment": 2,
+   "p": 0.922
+  },
+  {
+   "i": 26,
+   "w": "pakai",
+   "asr_w": "pakai",
+   "start_s": 11.38,
+   "end_s": 11.58,
+   "start": 341,
+   "end": 347,
+   "segment": 2,
+   "p": 0.804
+  },
+  {
+   "i": 27,
+   "w": "obat",
+   "asr_w": "obat",
+   "start_s": 11.58,
+   "end_s": 11.9,
+   "start": 347,
+   "end": 357,
+   "segment": 2,
+   "p": 0.966
+  },
+  {
+   "i": 28,
+   "w": "anti-nyamuk,",
+   "asr_w": "antinyamuk.",
+   "start_s": 11.9,
+   "end_s": 12.6,
+   "start": 357,
+   "end": 378,
+   "segment": 2,
+   "p": 0.8
+  },
+  {
+   "i": 29,
+   "w": "kamu",
+   "asr_w": "Kamu",
+   "start_s": 12.76,
+   "end_s": 12.96,
+   "start": 383,
+   "end": 389,
+   "segment": 3,
+   "p": 0.966
+  },
+  {
+   "i": 30,
+   "w": "malah",
+   "asr_w": "mela",
+   "start_s": 12.96,
+   "end_s": 13.12,
+   "start": 389,
+   "end": 394,
+   "segment": 3,
+   "p": 0.646
+  },
+  {
+   "i": 31,
+   "w": "sengaja",
+   "asr_w": "sengaja",
+   "start_s": 13.12,
+   "end_s": 13.56,
+   "start": 394,
+   "end": 407,
+   "segment": 3,
+   "p": 0.982
+  },
+  {
+   "i": 32,
+   "w": "buka",
+   "asr_w": "buka",
+   "start_s": 13.56,
+   "end_s": 13.96,
+   "start": 407,
+   "end": 419,
+   "segment": 3,
+   "p": 0.97
+  },
+  {
+   "i": 33,
+   "w": "jendela",
+   "asr_w": "jendela",
+   "start_s": 13.96,
+   "end_s": 14.24,
+   "start": 419,
+   "end": 427,
+   "segment": 3,
+   "p": 0.942
+  },
+  {
+   "i": 34,
+   "w": "kamar.",
+   "asr_w": "kamar.",
+   "start_s": 14.24,
+   "end_s": 14.6,
+   "start": 427,
+   "end": 438,
+   "segment": 3,
+   "p": 0.995
+  },
+  {
+   "i": 35,
+   "w": "Bahkan,",
+   "asr_w": "Bahkan",
+   "start_s": 15.02,
+   "end_s": 15.44,
+   "start": 451,
+   "end": 463,
+   "segment": 4,
+   "p": 0.952
+  },
+  {
+   "i": 36,
+   "w": "mungkin",
+   "asr_w": "mungkin",
+   "start_s": 15.44,
+   "end_s": 15.92,
+   "start": 463,
+   "end": 478,
+   "segment": 4,
+   "p": 0.564
+  },
+  {
+   "i": 37,
+   "w": "bakal",
+   "asr_w": "bakal",
+   "start_s": 15.92,
+   "end_s": 16.18,
+   "start": 478,
+   "end": 485,
+   "segment": 4,
+   "p": 0.983
+  },
+  {
+   "i": 38,
+   "w": "muncul",
+   "asr_w": "muncul",
+   "start_s": 16.18,
+   "end_s": 16.38,
+   "start": 485,
+   "end": 491,
+   "segment": 4,
+   "p": 0.995
+  },
+  {
+   "i": 39,
+   "w": "peternakan",
+   "asr_w": "peternakan",
+   "start_s": 16.38,
+   "end_s": 16.92,
+   "start": 491,
+   "end": 508,
+   "segment": 4,
+   "p": 0.736
+  },
+  {
+   "i": 40,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 16.92,
+   "end_s": 17.28,
+   "start": 508,
+   "end": 518,
+   "segment": 4,
+   "p": 0.995
+  },
+  {
+   "i": 41,
+   "w": "khusus,",
+   "asr_w": "khusus,",
+   "start_s": 17.28,
+   "end_s": 17.74,
+   "start": 518,
+   "end": 532,
+   "segment": 4,
+   "p": 0.955
+  },
+  {
+   "i": 42,
+   "w": "lengkap",
+   "asr_w": "lengkap",
+   "start_s": 18.0,
+   "end_s": 18.32,
+   "start": 540,
+   "end": 550,
+   "segment": 5,
+   "p": 0.993
+  },
+  {
+   "i": 43,
+   "w": "dengan",
+   "asr_w": "dengan",
+   "start_s": 18.32,
+   "end_s": 18.52,
+   "start": 550,
+   "end": 556,
+   "segment": 5,
+   "p": 0.988
+  },
+  {
+   "i": 44,
+   "w": "paket",
+   "asr_w": "paket",
+   "start_s": 18.52,
+   "end_s": 18.94,
+   "start": 556,
+   "end": 568,
+   "segment": 5,
+   "p": 0.982
+  },
+  {
+   "i": 45,
+   "w": "sedot",
+   "asr_w": "sedot",
+   "start_s": 18.94,
+   "end_s": 19.16,
+   "start": 568,
+   "end": 575,
+   "segment": 5,
+   "p": 0.936
+  },
+  {
+   "i": 46,
+   "w": "lemak",
+   "asr_w": "lemang",
+   "start_s": 19.16,
+   "end_s": 19.38,
+   "start": 575,
+   "end": 581,
+   "segment": 5,
+   "p": 0.984
+  },
+  {
+   "i": 47,
+   "w": "ekonomis,",
+   "asr_w": "ekonomis,",
+   "start_s": 19.38,
+   "end_s": 19.94,
+   "start": 581,
+   "end": 598,
+   "segment": 5,
+   "p": 0.839
+  },
+  {
+   "i": 48,
+   "w": "premium,",
+   "asr_w": "premium",
+   "start_s": 20.28,
+   "end_s": 20.7,
+   "start": 608,
+   "end": 621,
+   "segment": 5,
+   "p": 0.95
+  },
+  {
+   "i": 49,
+   "w": "sampai",
+   "asr_w": "sampai",
+   "start_s": 20.7,
+   "end_s": 21.22,
+   "start": 621,
+   "end": 637,
+   "segment": 5,
+   "p": 0.514
+  },
+  {
+   "i": 50,
+   "w": "VIP.",
+   "asr_w": "VIP.",
+   "start_s": 21.22,
+   "end_s": 21.52,
+   "start": 637,
+   "end": 646,
+   "segment": 5,
+   "p": 0.992
+  },
+  {
+   "i": 51,
+   "w": "Mau",
+   "asr_w": "Mau",
+   "start_s": 22.54,
+   "end_s": 22.84,
+   "start": 676,
+   "end": 685,
+   "segment": 6,
+   "p": 0.795
+  },
+  {
+   "i": 52,
+   "w": "mengecilkan",
+   "asr_w": "mengecilkan",
+   "start_s": 22.84,
+   "end_s": 23.24,
+   "start": 685,
+   "end": 697,
+   "segment": 6,
+   "p": 0.79
+  },
+  {
+   "i": 53,
+   "w": "perut,",
+   "asr_w": "perut,",
+   "start_s": 23.24,
+   "end_s": 23.48,
+   "start": 697,
+   "end": 704,
+   "segment": 6,
+   "p": 0.971
+  },
+  {
+   "i": 54,
+   "w": "tinggal",
+   "asr_w": "tinggal",
+   "start_s": 23.74,
+   "end_s": 24.1,
+   "start": 712,
+   "end": 723,
+   "segment": 6,
+   "p": 0.994
+  },
+  {
+   "i": 55,
+   "w": "panggil",
+   "asr_w": "panggil",
+   "start_s": 24.1,
+   "end_s": 24.36,
+   "start": 723,
+   "end": 731,
+   "segment": 6,
+   "p": 0.95
+  },
+  {
+   "i": 56,
+   "w": "satu",
+   "asr_w": "satu",
+   "start_s": 24.36,
+   "end_s": 24.6,
+   "start": 731,
+   "end": 738,
+   "segment": 6,
+   "p": 0.639
+  },
+  {
+   "i": 57,
+   "w": "pasukan",
+   "asr_w": "pasukan",
+   "start_s": 24.6,
+   "end_s": 24.88,
+   "start": 738,
+   "end": 746,
+   "segment": 6,
+   "p": 0.992
+  },
+  {
+   "i": 58,
+   "w": "nyamuk.",
+   "asr_w": "nyamuk,",
+   "start_s": 24.88,
+   "end_s": 25.3,
+   "start": 746,
+   "end": 759,
+   "segment": 6,
+   "p": 0.997
+  },
+  {
+   "i": 59,
+   "w": "Tapi,",
+   "asr_w": "tapi",
+   "start_s": 25.54,
+   "end_s": 25.9,
+   "start": 766,
+   "end": 777,
+   "segment": 6,
+   "p": 0.989
+  },
+  {
+   "i": 60,
+   "w": "jangan",
+   "asr_w": "jangan",
+   "start_s": 25.9,
+   "end_s": 26.56,
+   "start": 777,
+   "end": 797,
+   "segment": 6,
+   "p": 0.939
+  },
+  {
+   "i": 61,
+   "w": "salah",
+   "asr_w": "salah",
+   "start_s": 26.56,
+   "end_s": 26.78,
+   "start": 797,
+   "end": 803,
+   "segment": 6,
+   "p": 0.988
+  },
+  {
+   "i": 62,
+   "w": "posisi.",
+   "asr_w": "posisi.",
+   "start_s": 26.78,
+   "end_s": 27.28,
+   "start": 803,
+   "end": 818,
+   "segment": 6,
+   "p": 0.995
+  },
+  {
+   "i": 63,
+   "w": "Kalau",
+   "asr_w": "Kalau",
+   "start_s": 27.28,
+   "end_s": 27.96,
+   "start": 818,
+   "end": 839,
+   "segment": 7,
+   "p": 0.326
+  },
+  {
+   "i": 64,
+   "w": "semalaman",
+   "asr_w": "semalaman",
+   "start_s": 27.96,
+   "end_s": 28.42,
+   "start": 839,
+   "end": 853,
+   "segment": 7,
+   "p": 0.775
+  },
+  {
+   "i": 65,
+   "w": "nyamuknya",
+   "asr_w": "nyamuknya",
+   "start_s": 28.42,
+   "end_s": 28.82,
+   "start": 853,
+   "end": 865,
+   "segment": 7,
+   "p": 0.855
+  },
+  {
+   "i": 66,
+   "w": "cuma",
+   "asr_w": "cuman",
+   "start_s": 28.82,
+   "end_s": 29.04,
+   "start": 865,
+   "end": 871,
+   "segment": 7,
+   "p": 0.707
+  },
+  {
+   "i": 67,
+   "w": "menggigit",
+   "asr_w": "menggigit",
+   "start_s": 29.04,
+   "end_s": 29.42,
+   "start": 871,
+   "end": 883,
+   "segment": 7,
+   "p": 0.968
+  },
+  {
+   "i": 68,
+   "w": "pipi",
+   "asr_w": "pipi",
+   "start_s": 29.42,
+   "end_s": 29.68,
+   "start": 883,
+   "end": 890,
+   "segment": 7,
+   "p": 0.93
+  },
+  {
+   "i": 69,
+   "w": "sebelah",
+   "asr_w": "sebelah",
+   "start_s": 29.68,
+   "end_s": 29.92,
+   "start": 890,
+   "end": 898,
+   "segment": 7,
+   "p": 0.896
+  },
+  {
+   "i": 70,
+   "w": "kanan,",
+   "asr_w": "kanan,",
+   "start_s": 29.92,
+   "end_s": 30.36,
+   "start": 898,
+   "end": 911,
+   "segment": 7,
+   "p": 0.963
+  },
+  {
+   "i": 71,
+   "w": "bisa-bisa",
+   "asr_w": "bisa-bisa",
+   "start_s": 30.6,
+   "end_s": 31.22,
+   "start": 918,
+   "end": 937,
+   "segment": 8,
+   "p": 0.781
+  },
+  {
+   "i": 72,
+   "w": "besok",
+   "asr_w": "besok",
+   "start_s": 31.22,
+   "end_s": 31.48,
+   "start": 937,
+   "end": 944,
+   "segment": 8,
+   "p": 0.988
+  },
+  {
+   "i": 73,
+   "w": "pagi",
+   "asr_w": "pagi",
+   "start_s": 31.48,
+   "end_s": 31.78,
+   "start": 944,
+   "end": 953,
+   "segment": 8,
+   "p": 0.988
+  },
+  {
+   "i": 74,
+   "w": "wajahmu",
+   "asr_w": "wajamu,",
+   "start_s": 31.78,
+   "end_s": 32.32,
+   "start": 953,
+   "end": 970,
+   "segment": 8,
+   "p": 0.958
+  },
+  {
+   "i": 75,
+   "w": "malah",
+   "asr_w": "malah",
+   "start_s": 32.5,
+   "end_s": 32.68,
+   "start": 975,
+   "end": 980,
+   "segment": 8,
+   "p": 0.935
+  },
+  {
+   "i": 76,
+   "w": "nggak",
+   "asr_w": "nggak",
+   "start_s": 32.68,
+   "end_s": 32.8,
+   "start": 980,
+   "end": 984,
+   "segment": 8,
+   "p": 0.337
+  },
+  {
+   "i": 77,
+   "w": "simetris.",
+   "asr_w": "simetris.",
+   "start_s": 32.8,
+   "end_s": 33.36,
+   "start": 984,
+   "end": 1001,
+   "segment": 8,
+   "p": 0.872
+  },
+  {
+   "i": 78,
+   "w": "Orang",
+   "asr_w": "Orang",
+   "start_s": 34.34,
+   "end_s": 34.84,
+   "start": 1030,
+   "end": 1045,
+   "segment": 9,
+   "p": 0.821
+  },
+  {
+   "i": 79,
+   "w": "yang",
+   "asr_w": "yang",
+   "start_s": 34.84,
+   "end_s": 34.92,
+   "start": 1045,
+   "end": 1048,
+   "segment": 9,
+   "p": 0.836
+  },
+  {
+   "i": 80,
+   "w": "lagi",
+   "asr_w": "lagi",
+   "start_s": 34.92,
+   "end_s": 35.06,
+   "start": 1048,
+   "end": 1052,
+   "segment": 9,
+   "p": 0.982
+  },
+  {
+   "i": 81,
+   "w": "diet",
+   "asr_w": "diet,",
+   "start_s": 35.06,
+   "end_s": 35.3,
+   "start": 1052,
+   "end": 1059,
+   "segment": 9,
+   "p": 0.753
+  },
+  {
+   "i": 82,
+   "w": "mungkin",
+   "asr_w": "mungkin",
+   "start_s": 35.46,
+   "end_s": 35.6,
+   "start": 1064,
+   "end": 1068,
+   "segment": 9,
+   "p": 0.985
+  },
+  {
+   "i": 83,
+   "w": "bakal",
+   "asr_w": "bakal",
+   "start_s": 35.6,
+   "end_s": 35.9,
+   "start": 1068,
+   "end": 1077,
+   "segment": 9,
+   "p": 0.985
+  },
+  {
+   "i": 84,
+   "w": "berburu",
+   "asr_w": "berburu",
+   "start_s": 35.9,
+   "end_s": 36.16,
+   "start": 1077,
+   "end": 1085,
+   "segment": 9,
+   "p": 0.862
+  },
+  {
+   "i": 85,
+   "w": "nyamuk.",
+   "asr_w": "nyamuk.",
+   "start_s": 36.16,
+   "end_s": 36.62,
+   "start": 1085,
+   "end": 1099,
+   "segment": 9,
+   "p": 0.99
+  },
+  {
+   "i": 86,
+   "w": "Sementara,",
+   "asr_w": "Sementara,",
+   "start_s": 36.98,
+   "end_s": 37.44,
+   "start": 1109,
+   "end": 1123,
+   "segment": 10,
+   "p": 0.969
+  },
+  {
+   "i": 87,
+   "w": "orang",
+   "asr_w": "orang",
+   "start_s": 37.62,
+   "end_s": 37.74,
+   "start": 1129,
+   "end": 1132,
+   "segment": 10,
+   "p": 0.683
+  },
+  {
+   "i": 88,
+   "w": "yang",
+   "asr_w": "yang",
+   "start_s": 37.74,
+   "end_s": 37.86,
+   "start": 1132,
+   "end": 1136,
+   "segment": 10,
+   "p": 0.803
+  },
+  {
+   "i": 89,
+   "w": "lagi",
+   "asr_w": "lagi",
+   "start_s": 37.86,
+   "end_s": 38.0,
+   "start": 1136,
+   "end": 1140,
+   "segment": 10,
+   "p": 0.995
+  },
+  {
+   "i": 90,
+   "w": "bulking",
+   "asr_w": "balking,",
+   "start_s": 38.0,
+   "end_s": 38.44,
+   "start": 1140,
+   "end": 1153,
+   "segment": 10,
+   "p": 0.898
+  },
+  {
+   "i": 91,
+   "w": "justru",
+   "asr_w": "justru",
+   "start_s": 38.72,
+   "end_s": 38.9,
+   "start": 1162,
+   "end": 1167,
+   "segment": 10,
+   "p": 0.883
+  },
+  {
+   "i": 92,
+   "w": "sibuk",
+   "asr_w": "sibuk",
+   "start_s": 38.9,
+   "end_s": 39.24,
+   "start": 1167,
+   "end": 1177,
+   "segment": 10,
+   "p": 0.987
+  },
+  {
+   "i": 93,
+   "w": "melindungi",
+   "asr_w": "melindungi",
+   "start_s": 39.24,
+   "end_s": 39.66,
+   "start": 1177,
+   "end": 1190,
+   "segment": 10,
+   "p": 0.99
+  },
+  {
+   "i": 94,
+   "w": "tubuhnya.",
+   "asr_w": "tubuhnya.",
+   "start_s": 39.66,
+   "end_s": 40.02,
+   "start": 1190,
+   "end": 1201,
+   "segment": 10,
+   "p": 0.997
+  },
+  {
+   "i": 95,
+   "w": "Bahkan,",
+   "asr_w": "Bahkan,",
+   "start_s": 40.42,
+   "end_s": 40.98,
+   "start": 1213,
+   "end": 1229,
+   "segment": 11,
+   "p": 0.941
+  },
+  {
+   "i": 96,
+   "w": "suara",
+   "asr_w": "suara",
+   "start_s": 41.16,
+   "end_s": 41.32,
+   "start": 1235,
+   "end": 1240,
+   "segment": 11,
+   "p": 0.985
+  },
+  {
+   "i": 97,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 41.32,
+   "end_s": 41.68,
+   "start": 1240,
+   "end": 1250,
+   "segment": 11,
+   "p": 0.995
+  },
+  {
+   "i": 98,
+   "w": "di",
+   "asr_w": "di",
+   "start_s": 41.68,
+   "end_s": 41.78,
+   "start": 1250,
+   "end": 1253,
+   "segment": 11,
+   "p": 0.68
+  },
+  {
+   "i": 99,
+   "w": "dekat",
+   "asr_w": "dekat",
+   "start_s": 41.78,
+   "end_s": 41.94,
+   "start": 1253,
+   "end": 1258,
+   "segment": 11,
+   "p": 0.813
+  },
+  {
+   "i": 100,
+   "w": "telinga",
+   "asr_w": "telinga",
+   "start_s": 41.94,
+   "end_s": 42.38,
+   "start": 1258,
+   "end": 1271,
+   "segment": 11,
+   "p": 0.874
+  },
+  {
+   "i": 101,
+   "w": "yang",
+   "asr_w": "yang",
+   "start_s": 42.38,
+   "end_s": 42.52,
+   "start": 1271,
+   "end": 1276,
+   "segment": 11,
+   "p": 0.962
+  },
+  {
+   "i": 102,
+   "w": "biasanya",
+   "asr_w": "biasanya",
+   "start_s": 42.52,
+   "end_s": 42.84,
+   "start": 1276,
+   "end": 1285,
+   "segment": 11,
+   "p": 0.954
+  },
+  {
+   "i": 103,
+   "w": "bikin",
+   "asr_w": "bikin",
+   "start_s": 42.84,
+   "end_s": 43.16,
+   "start": 1285,
+   "end": 1295,
+   "segment": 11,
+   "p": 0.829
+  },
+  {
+   "i": 104,
+   "w": "kesal,",
+   "asr_w": "kesal,",
+   "start_s": 43.16,
+   "end_s": 43.6,
+   "start": 1295,
+   "end": 1308,
+   "segment": 11,
+   "p": 0.869
+  },
+  {
+   "i": 105,
+   "w": "sekarang",
+   "asr_w": "sekarang",
+   "start_s": 43.92,
+   "end_s": 44.16,
+   "start": 1318,
+   "end": 1325,
+   "segment": 12,
+   "p": 0.934
+  },
+  {
+   "i": 106,
+   "w": "malah",
+   "asr_w": "malah",
+   "start_s": 44.16,
+   "end_s": 44.38,
+   "start": 1325,
+   "end": 1331,
+   "segment": 12,
+   "p": 0.963
+  },
+  {
+   "i": 107,
+   "w": "terdengar",
+   "asr_w": "terdengar",
+   "start_s": 44.38,
+   "end_s": 44.78,
+   "start": 1331,
+   "end": 1343,
+   "segment": 12,
+   "p": 0.938
+  },
+  {
+   "i": 108,
+   "w": "seperti",
+   "asr_w": "seperti",
+   "start_s": 44.78,
+   "end_s": 45.0,
+   "start": 1343,
+   "end": 1350,
+   "segment": 12,
+   "p": 0.909
+  },
+  {
+   "i": 109,
+   "w": "suara",
+   "asr_w": "suara",
+   "start_s": 45.0,
+   "end_s": 45.32,
+   "start": 1350,
+   "end": 1360,
+   "segment": 12,
+   "p": 0.993
+  },
+  {
+   "i": 110,
+   "w": "mesin",
+   "asr_w": "mesin",
+   "start_s": 45.32,
+   "end_s": 45.66,
+   "start": 1360,
+   "end": 1370,
+   "segment": 12,
+   "p": 0.984
+  },
+  {
+   "i": 111,
+   "w": "pembakar",
+   "asr_w": "pembakar",
+   "start_s": 45.66,
+   "end_s": 46.0,
+   "start": 1370,
+   "end": 1380,
+   "segment": 12,
+   "p": 0.927
+  },
+  {
+   "i": 112,
+   "w": "lemak.",
+   "asr_w": "lemak.",
+   "start_s": 46.0,
+   "end_s": 46.3,
+   "start": 1380,
+   "end": 1389,
+   "segment": 12,
+   "p": 0.993
+  },
+  {
+   "i": 113,
+   "w": "Tentu",
+   "asr_w": "Tentu",
+   "start_s": 47.4,
+   "end_s": 47.9,
+   "start": 1422,
+   "end": 1437,
+   "segment": 13,
+   "p": 0.977
+  },
+  {
+   "i": 114,
+   "w": "saja,",
+   "asr_w": "saja,",
+   "start_s": 47.9,
+   "end_s": 48.16,
+   "start": 1437,
+   "end": 1445,
+   "segment": 13,
+   "p": 0.99
+  },
+  {
+   "i": 115,
+   "w": "ini",
+   "asr_w": "ini",
+   "start_s": 48.68,
+   "end_s": 48.9,
+   "start": 1460,
+   "end": 1467,
+   "segment": 13,
+   "p": 0.98
+  },
+  {
+   "i": 116,
+   "w": "cuma",
+   "asr_w": "cuma",
+   "start_s": 48.9,
+   "end_s": 49.1,
+   "start": 1467,
+   "end": 1473,
+   "segment": 13,
+   "p": 0.964
+  },
+  {
+   "i": 117,
+   "w": "imajinasi.",
+   "asr_w": "imajinasi.",
+   "start_s": 49.1,
+   "end_s": 49.7,
+   "start": 1473,
+   "end": 1491,
+   "segment": 13,
+   "p": 0.844
+  },
+  {
+   "i": 118,
+   "w": "Di",
+   "asr_w": "Di",
+   "start_s": 50.18,
+   "end_s": 50.36,
+   "start": 1505,
+   "end": 1511,
+   "segment": 14,
+   "p": 0.989
+  },
+  {
+   "i": 119,
+   "w": "dunia",
+   "asr_w": "dunia",
+   "start_s": 50.36,
+   "end_s": 50.68,
+   "start": 1511,
+   "end": 1520,
+   "segment": 14,
+   "p": 0.996
+  },
+  {
+   "i": 120,
+   "w": "nyata,",
+   "asr_w": "nyata,",
+   "start_s": 50.68,
+   "end_s": 51.02,
+   "start": 1520,
+   "end": 1531,
+   "segment": 14,
+   "p": 0.992
+  },
+  {
+   "i": 121,
+   "w": "gigitan",
+   "asr_w": "gigitan",
+   "start_s": 51.36,
+   "end_s": 51.58,
+   "start": 1541,
+   "end": 1547,
+   "segment": 14,
+   "p": 0.948
+  },
+  {
+   "i": 122,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 51.58,
+   "end_s": 51.9,
+   "start": 1547,
+   "end": 1557,
+   "segment": 14,
+   "p": 0.992
+  },
+  {
+   "i": 123,
+   "w": "nggak",
+   "asr_w": "nggak",
+   "start_s": 51.9,
+   "end_s": 52.06,
+   "start": 1557,
+   "end": 1562,
+   "segment": 14,
+   "p": 0.86
+  },
+  {
+   "i": 124,
+   "w": "bisa",
+   "asr_w": "bisa",
+   "start_s": 52.06,
+   "end_s": 52.3,
+   "start": 1562,
+   "end": 1569,
+   "segment": 14,
+   "p": 0.996
+  },
+  {
+   "i": 125,
+   "w": "mengurangi",
+   "asr_w": "mengurangi",
+   "start_s": 52.3,
+   "end_s": 52.68,
+   "start": 1569,
+   "end": 1580,
+   "segment": 14,
+   "p": 0.983
+  },
+  {
+   "i": 126,
+   "w": "lemak,",
+   "asr_w": "lemak,",
+   "start_s": 52.68,
+   "end_s": 53.08,
+   "start": 1580,
+   "end": 1592,
+   "segment": 14,
+   "p": 0.999
+  },
+  {
+   "i": 127,
+   "w": "dan",
+   "asr_w": "dan",
+   "start_s": 53.32,
+   "end_s": 53.68,
+   "start": 1600,
+   "end": 1610,
+   "segment": 15,
+   "p": 0.987
+  },
+  {
+   "i": 128,
+   "w": "justru",
+   "asr_w": "justru",
+   "start_s": 53.68,
+   "end_s": 54.06,
+   "start": 1610,
+   "end": 1622,
+   "segment": 15,
+   "p": 0.974
+  },
+  {
+   "i": 129,
+   "w": "bisa",
+   "asr_w": "bisa",
+   "start_s": 54.06,
+   "end_s": 54.24,
+   "start": 1622,
+   "end": 1627,
+   "segment": 15,
+   "p": 0.992
+  },
+  {
+   "i": 130,
+   "w": "menularkan",
+   "asr_w": "menolarkan",
+   "start_s": 54.24,
+   "end_s": 54.64,
+   "start": 1627,
+   "end": 1639,
+   "segment": 15,
+   "p": 0.801
+  },
+  {
+   "i": 131,
+   "w": "penyakit.",
+   "asr_w": "penyakit.",
+   "start_s": 54.64,
+   "end_s": 55.2,
+   "start": 1639,
+   "end": 1656,
+   "segment": 15,
+   "p": 0.993
+  },
+  {
+   "i": 132,
+   "w": "Tapi,",
+   "asr_w": "Tapi",
+   "start_s": 55.2,
+   "end_s": 55.92,
+   "start": 1656,
+   "end": 1678,
+   "segment": 16,
+   "p": 0.758
+  },
+  {
+   "i": 133,
+   "w": "kalau",
+   "asr_w": "kalau",
+   "start_s": 55.92,
+   "end_s": 56.52,
+   "start": 1678,
+   "end": 1696,
+   "segment": 16,
+   "p": 0.673
+  },
+  {
+   "i": 134,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 56.52,
+   "end_s": 56.78,
+   "start": 1696,
+   "end": 1703,
+   "segment": 16,
+   "p": 0.948
+  },
+  {
+   "i": 135,
+   "w": "benar-benar",
+   "asr_w": "bener-bener",
+   "start_s": 56.78,
+   "end_s": 57.28,
+   "start": 1703,
+   "end": 1718,
+   "segment": 16,
+   "p": 0.806
+  },
+  {
+   "i": 136,
+   "w": "bisa",
+   "asr_w": "bisa",
+   "start_s": 57.28,
+   "end_s": 57.42,
+   "start": 1718,
+   "end": 1723,
+   "segment": 16,
+   "p": 0.997
+  },
+  {
+   "i": 137,
+   "w": "menghisap",
+   "asr_w": "mengisap",
+   "start_s": 57.42,
+   "end_s": 57.8,
+   "start": 1723,
+   "end": 1734,
+   "segment": 16,
+   "p": 0.868
+  },
+  {
+   "i": 138,
+   "w": "lemak,",
+   "asr_w": "lemak,",
+   "start_s": 57.8,
+   "end_s": 58.18,
+   "start": 1734,
+   "end": 1745,
+   "segment": 16,
+   "p": 0.982
+  },
+  {
+   "i": 139,
+   "w": "kamu",
+   "asr_w": "kamu",
+   "start_s": 58.38,
+   "end_s": 58.88,
+   "start": 1751,
+   "end": 1766,
+   "segment": 17,
+   "p": 0.926
+  },
+  {
+   "i": 140,
+   "w": "bakal",
+   "asr_w": "bakal",
+   "start_s": 58.88,
+   "end_s": 59.16,
+   "start": 1766,
+   "end": 1775,
+   "segment": 17,
+   "p": 0.884
+  },
+  {
+   "i": 141,
+   "w": "tetap",
+   "asr_w": "tetap",
+   "start_s": 59.16,
+   "end_s": 59.36,
+   "start": 1775,
+   "end": 1781,
+   "segment": 17,
+   "p": 0.987
+  },
+  {
+   "i": 142,
+   "w": "menepuknya,",
+   "asr_w": "menapuknya",
+   "start_s": 59.36,
+   "end_s": 59.9,
+   "start": 1781,
+   "end": 1797,
+   "segment": 17,
+   "p": 0.931
+  },
+  {
+   "i": 143,
+   "w": "atau",
+   "asr_w": "atau",
+   "start_s": 59.9,
+   "end_s": 60.2,
+   "start": 1797,
+   "end": 1806,
+   "segment": 17,
+   "p": 0.861
+  },
+  {
+   "i": 144,
+   "w": "malah",
+   "asr_w": "malah",
+   "start_s": 60.2,
+   "end_s": 60.88,
+   "start": 1806,
+   "end": 1826,
+   "segment": 17,
+   "p": 0.98
+  },
+  {
+   "i": 145,
+   "w": "mengundang",
+   "asr_w": "mengundang",
+   "start_s": 60.88,
+   "end_s": 61.22,
+   "start": 1826,
+   "end": 1837,
+   "segment": 17,
+   "p": 0.994
+  },
+  {
+   "i": 146,
+   "w": "satu",
+   "asr_w": "satu",
+   "start_s": 61.22,
+   "end_s": 61.38,
+   "start": 1837,
+   "end": 1841,
+   "segment": 17,
+   "p": 0.921
+  },
+  {
+   "i": 147,
+   "w": "keluarga",
+   "asr_w": "keluarganya",
+   "start_s": 61.38,
+   "end_s": 61.9,
+   "start": 1841,
+   "end": 1857,
+   "segment": 17,
+   "p": 0.794
+  },
+  {
+   "i": 148,
+   "w": "nyamuk",
+   "asr_w": "nyamuk",
+   "start_s": 61.9,
+   "end_s": 62.1,
+   "start": 1857,
+   "end": 1863,
+   "segment": 17,
+   "p": 0.92
+  },
+  {
+   "i": 149,
+   "w": "masuk",
+   "asr_w": "masuk",
+   "start_s": 62.1,
+   "end_s": 62.26,
+   "start": 1863,
+   "end": 1868,
+   "segment": 17,
+   "p": 0.982
+  },
+  {
+   "i": 150,
+   "w": "ke",
+   "asr_w": "ke",
+   "start_s": 62.26,
+   "end_s": 62.4,
+   "start": 1868,
+   "end": 1872,
+   "segment": 17,
+   "p": 0.965
+  },
+  {
+   "i": 151,
+   "w": "kamar?",
+   "asr_w": "kamar.",
+   "start_s": 62.4,
+   "end_s": 62.74,
+   "start": 1872,
+   "end": 1882,
+   "segment": 17,
+   "p": 0.998
+  },
+  {
+   "i": 152,
+   "w": "Tulis",
+   "asr_w": "Tulis",
+   "start_s": 63.3,
+   "end_s": 63.66,
+   "start": 1899,
+   "end": 1910,
+   "segment": 18,
+   "p": 0.969
+  },
+  {
+   "i": 153,
+   "w": "jawabannya",
+   "asr_w": "jawaban",
+   "start_s": 63.66,
+   "end_s": 63.96,
+   "start": 1910,
+   "end": 1919,
+   "segment": 18,
+   "p": 0.905
+  },
+  {
+   "i": 154,
+   "w": "di",
+   "asr_w": "di",
+   "start_s": 63.96,
+   "end_s": 64.1,
+   "start": 1919,
+   "end": 1923,
+   "segment": 18,
+   "p": 0.119
+  },
+  {
+   "i": 155,
+   "w": "kolom",
+   "asr_w": "kolom",
+   "start_s": 64.1,
+   "end_s": 64.3,
+   "start": 1923,
+   "end": 1929,
+   "segment": 18,
+   "p": 0.933
+  },
+  {
+   "i": 156,
+   "w": "komentar.",
+   "asr_w": "komentar,",
+   "start_s": 64.3,
+   "end_s": 64.66,
+   "start": 1929,
+   "end": 1940,
+   "segment": 18,
+   "p": 0.994
+  },
+  {
+   "i": 157,
+   "w": "Dan",
+   "asr_w": "dan",
+   "start_s": 65.02,
+   "end_s": 65.28,
+   "start": 1951,
+   "end": 1958,
+   "segment": 19,
+   "p": 0.953
+  },
+  {
+   "i": 158,
+   "w": "jangan",
+   "asr_w": "jangan",
+   "start_s": 65.28,
+   "end_s": 65.48,
+   "start": 1958,
+   "end": 1964,
+   "segment": 19,
+   "p": 0.806
+  },
+  {
+   "i": 159,
+   "w": "lupa",
+   "asr_w": "lupa",
+   "start_s": 65.48,
+   "end_s": 65.68,
+   "start": 1964,
+   "end": 1970,
+   "segment": 19,
+   "p": 0.999
+  },
+  {
+   "i": 160,
+   "w": "follow",
+   "asr_w": "follow",
+   "start_s": 65.68,
+   "end_s": 65.92,
+   "start": 1970,
+   "end": 1978,
+   "segment": 19,
+   "p": 0.988
+  },
+  {
+   "i": 161,
+   "w": "untuk",
+   "asr_w": "untuk",
+   "start_s": 65.92,
+   "end_s": 66.14,
+   "start": 1978,
+   "end": 1984,
+   "segment": 19,
+   "p": 0.898
+  },
+  {
+   "i": 162,
+   "w": "konten",
+   "asr_w": "konten",
+   "start_s": 66.14,
+   "end_s": 66.52,
+   "start": 1984,
+   "end": 1996,
+   "segment": 19,
+   "p": 0.972
+  },
+  {
+   "i": 163,
+   "w": "menarik",
+   "asr_w": "menarik",
+   "start_s": 66.52,
+   "end_s": 66.9,
+   "start": 1996,
+   "end": 2007,
+   "segment": 19,
+   "p": 0.983
+  },
+  {
+   "i": 164,
+   "w": "berikutnya.",
+   "asr_w": "berikutnya.",
+   "start_s": 66.9,
+   "end_s": 67.3,
+   "start": 2007,
+   "end": 2019,
+   "segment": 19,
+   "p": 0.995
+  }
+ ],
+ "cues": [
+  {
+   "start": 0,
+   "end": 95,
+   "text": "Bayangin kalau nyamuk nggak lagi mengisap darah,",
+   "words": [
+    {
+     "w": "Bayangin",
+     "start": 0,
+     "end": 20
+    },
+    {
+     "w": "kalau",
+     "start": 20,
+     "end": 28
+    },
+    {
+     "w": "nyamuk",
+     "start": 28,
+     "end": 47
+    },
+    {
+     "w": "nggak",
+     "start": 47,
+     "end": 55
+    },
+    {
+     "w": "lagi",
+     "start": 55,
+     "end": 65
+    },
+    {
+     "w": "mengisap",
+     "start": 65,
+     "end": 77
+    },
+    {
+     "w": "darah,",
+     "start": 77,
+     "end": 92
+    }
+   ]
+  },
+  {
+   "start": 95,
+   "end": 158,
+   "text": "tapi justru mengisap lemak tubuh kita.",
+   "words": [
+    {
+     "w": "tapi",
+     "start": 95,
+     "end": 106
+    },
+    {
+     "w": "justru",
+     "start": 106,
+     "end": 115
+    },
+    {
+     "w": "mengisap",
+     "start": 115,
+     "end": 129
+    },
+    {
+     "w": "lemak",
+     "start": 129,
+     "end": 140
+    },
+    {
+     "w": "tubuh",
+     "start": 140,
+     "end": 148
+    },
+    {
+     "w": "kita.",
+     "start": 148,
+     "end": 158
+    }
+   ]
+  },
+  {
+   "start": 199,
+   "end": 255,
+   "text": "Yang biasanya sibuk ngusir nyamuk,",
+   "words": [
+    {
+     "w": "Yang",
+     "start": 199,
+     "end": 207
+    },
+    {
+     "w": "biasanya",
+     "start": 207,
+     "end": 219
+    },
+    {
+     "w": "sibuk",
+     "start": 219,
+     "end": 229
+    },
+    {
+     "w": "ngusir",
+     "start": 229,
+     "end": 238
+    },
+    {
+     "w": "nyamuk,",
+     "start": 238,
+     "end": 251
+    }
+   ]
+  },
+  {
+   "start": 255,
+   "end": 310,
+   "text": "sekarang malah sibuk nyari nyamuk.",
+   "words": [
+    {
+     "w": "sekarang",
+     "start": 255,
+     "end": 263
+    },
+    {
+     "w": "malah",
+     "start": 263,
+     "end": 272
+    },
+    {
+     "w": "sibuk",
+     "start": 272,
+     "end": 278
+    },
+    {
+     "w": "nyari",
+     "start": 278,
+     "end": 285
+    },
+    {
+     "w": "nyamuk.",
+     "start": 285,
+     "end": 299
+    }
+   ]
+  },
+  {
+   "start": 310,
+   "end": 383,
+   "text": "Sebelum tidur, bukannya pakai obat anti-nyamuk,",
+   "words": [
+    {
+     "w": "Sebelum",
+     "start": 310,
+     "end": 319
+    },
+    {
+     "w": "tidur,",
+     "start": 319,
+     "end": 329
+    },
+    {
+     "w": "bukannya",
+     "start": 334,
+     "end": 341
+    },
+    {
+     "w": "pakai",
+     "start": 341,
+     "end": 347
+    },
+    {
+     "w": "obat",
+     "start": 347,
+     "end": 357
+    },
+    {
+     "w": "anti-nyamuk,",
+     "start": 357,
+     "end": 378
+    }
+   ]
+  },
+  {
+   "start": 383,
+   "end": 451,
+   "text": "kamu malah sengaja buka jendela kamar.",
+   "words": [
+    {
+     "w": "kamu",
+     "start": 383,
+     "end": 389
+    },
+    {
+     "w": "malah",
+     "start": 389,
+     "end": 394
+    },
+    {
+     "w": "sengaja",
+     "start": 394,
+     "end": 407
+    },
+    {
+     "w": "buka",
+     "start": 407,
+     "end": 419
+    },
+    {
+     "w": "jendela",
+     "start": 419,
+     "end": 427
+    },
+    {
+     "w": "kamar.",
+     "start": 427,
+     "end": 438
+    }
+   ]
+  },
+  {
+   "start": 451,
+   "end": 540,
+   "text": "Bahkan, mungkin bakal muncul peternakan nyamuk khusus,",
+   "words": [
+    {
+     "w": "Bahkan,",
+     "start": 451,
+     "end": 463
+    },
+    {
+     "w": "mungkin",
+     "start": 463,
+     "end": 478
+    },
+    {
+     "w": "bakal",
+     "start": 478,
+     "end": 485
+    },
+    {
+     "w": "muncul",
+     "start": 485,
+     "end": 491
+    },
+    {
+     "w": "peternakan",
+     "start": 491,
+     "end": 508
+    },
+    {
+     "w": "nyamuk",
+     "start": 508,
+     "end": 518
+    },
+    {
+     "w": "khusus,",
+     "start": 518,
+     "end": 532
+    }
+   ]
+  },
+  {
+   "start": 540,
+   "end": 581,
+   "text": "lengkap dengan paket sedot lemak",
+   "words": [
+    {
+     "w": "lengkap",
+     "start": 540,
+     "end": 550
+    },
+    {
+     "w": "dengan",
+     "start": 550,
+     "end": 556
+    },
+    {
+     "w": "paket",
+     "start": 556,
+     "end": 568
+    },
+    {
+     "w": "sedot",
+     "start": 568,
+     "end": 575
+    },
+    {
+     "w": "lemak",
+     "start": 575,
+     "end": 581
+    }
+   ]
+  },
+  {
+   "start": 581,
+   "end": 646,
+   "text": "ekonomis, premium, sampai VIP.",
+   "words": [
+    {
+     "w": "ekonomis,",
+     "start": 581,
+     "end": 598
+    },
+    {
+     "w": "premium,",
+     "start": 608,
+     "end": 621
+    },
+    {
+     "w": "sampai",
+     "start": 621,
+     "end": 637
+    },
+    {
+     "w": "VIP.",
+     "start": 637,
+     "end": 646
+    }
+   ]
+  },
+  {
+   "start": 676,
+   "end": 712,
+   "text": "Mau mengecilkan perut,",
+   "words": [
+    {
+     "w": "Mau",
+     "start": 676,
+     "end": 685
+    },
+    {
+     "w": "mengecilkan",
+     "start": 685,
+     "end": 697
+    },
+    {
+     "w": "perut,",
+     "start": 697,
+     "end": 704
+    }
+   ]
+  },
+  {
+   "start": 712,
+   "end": 766,
+   "text": "tinggal panggil satu pasukan nyamuk.",
+   "words": [
+    {
+     "w": "tinggal",
+     "start": 712,
+     "end": 723
+    },
+    {
+     "w": "panggil",
+     "start": 723,
+     "end": 731
+    },
+    {
+     "w": "satu",
+     "start": 731,
+     "end": 738
+    },
+    {
+     "w": "pasukan",
+     "start": 738,
+     "end": 746
+    },
+    {
+     "w": "nyamuk.",
+     "start": 746,
+     "end": 759
+    }
+   ]
+  },
+  {
+   "start": 766,
+   "end": 818,
+   "text": "Tapi, jangan salah posisi.",
+   "words": [
+    {
+     "w": "Tapi,",
+     "start": 766,
+     "end": 777
+    },
+    {
+     "w": "jangan",
+     "start": 777,
+     "end": 797
+    },
+    {
+     "w": "salah",
+     "start": 797,
+     "end": 803
+    },
+    {
+     "w": "posisi.",
+     "start": 803,
+     "end": 818
+    }
+   ]
+  },
+  {
+   "start": 818,
+   "end": 871,
+   "text": "Kalau semalaman nyamuknya cuma",
+   "words": [
+    {
+     "w": "Kalau",
+     "start": 818,
+     "end": 839
+    },
+    {
+     "w": "semalaman",
+     "start": 839,
+     "end": 853
+    },
+    {
+     "w": "nyamuknya",
+     "start": 853,
+     "end": 865
+    },
+    {
+     "w": "cuma",
+     "start": 865,
+     "end": 871
+    }
+   ]
+  },
+  {
+   "start": 871,
+   "end": 918,
+   "text": "menggigit pipi sebelah kanan,",
+   "words": [
+    {
+     "w": "menggigit",
+     "start": 871,
+     "end": 883
+    },
+    {
+     "w": "pipi",
+     "start": 883,
+     "end": 890
+    },
+    {
+     "w": "sebelah",
+     "start": 890,
+     "end": 898
+    },
+    {
+     "w": "kanan,",
+     "start": 898,
+     "end": 911
+    }
+   ]
+  },
+  {
+   "start": 918,
+   "end": 975,
+   "text": "bisa-bisa besok pagi wajahmu",
+   "words": [
+    {
+     "w": "bisa-bisa",
+     "start": 918,
+     "end": 937
+    },
+    {
+     "w": "besok",
+     "start": 937,
+     "end": 944
+    },
+    {
+     "w": "pagi",
+     "start": 944,
+     "end": 953
+    },
+    {
+     "w": "wajahmu",
+     "start": 953,
+     "end": 970
+    }
+   ]
+  },
+  {
+   "start": 975,
+   "end": 1001,
+   "text": "malah nggak simetris.",
+   "words": [
+    {
+     "w": "malah",
+     "start": 975,
+     "end": 980
+    },
+    {
+     "w": "nggak",
+     "start": 980,
+     "end": 984
+    },
+    {
+     "w": "simetris.",
+     "start": 984,
+     "end": 1001
+    }
+   ]
+  },
+  {
+   "start": 1030,
+   "end": 1064,
+   "text": "Orang yang lagi diet",
+   "words": [
+    {
+     "w": "Orang",
+     "start": 1030,
+     "end": 1045
+    },
+    {
+     "w": "yang",
+     "start": 1045,
+     "end": 1048
+    },
+    {
+     "w": "lagi",
+     "start": 1048,
+     "end": 1052
+    },
+    {
+     "w": "diet",
+     "start": 1052,
+     "end": 1059
+    }
+   ]
+  },
+  {
+   "start": 1064,
+   "end": 1109,
+   "text": "mungkin bakal berburu nyamuk.",
+   "words": [
+    {
+     "w": "mungkin",
+     "start": 1064,
+     "end": 1068
+    },
+    {
+     "w": "bakal",
+     "start": 1068,
+     "end": 1077
+    },
+    {
+     "w": "berburu",
+     "start": 1077,
+     "end": 1085
+    },
+    {
+     "w": "nyamuk.",
+     "start": 1085,
+     "end": 1099
+    }
+   ]
+  },
+  {
+   "start": 1109,
+   "end": 1162,
+   "text": "Sementara, orang yang lagi bulking",
+   "words": [
+    {
+     "w": "Sementara,",
+     "start": 1109,
+     "end": 1123
+    },
+    {
+     "w": "orang",
+     "start": 1129,
+     "end": 1132
+    },
+    {
+     "w": "yang",
+     "start": 1132,
+     "end": 1136
+    },
+    {
+     "w": "lagi",
+     "start": 1136,
+     "end": 1140
+    },
+    {
+     "w": "bulking",
+     "start": 1140,
+     "end": 1153
+    }
+   ]
+  },
+  {
+   "start": 1162,
+   "end": 1213,
+   "text": "justru sibuk melindungi tubuhnya.",
+   "words": [
+    {
+     "w": "justru",
+     "start": 1162,
+     "end": 1167
+    },
+    {
+     "w": "sibuk",
+     "start": 1167,
+     "end": 1177
+    },
+    {
+     "w": "melindungi",
+     "start": 1177,
+     "end": 1190
+    },
+    {
+     "w": "tubuhnya.",
+     "start": 1190,
+     "end": 1201
+    }
+   ]
+  },
+  {
+   "start": 1213,
+   "end": 1271,
+   "text": "Bahkan, suara nyamuk di dekat telinga",
+   "words": [
+    {
+     "w": "Bahkan,",
+     "start": 1213,
+     "end": 1229
+    },
+    {
+     "w": "suara",
+     "start": 1235,
+     "end": 1240
+    },
+    {
+     "w": "nyamuk",
+     "start": 1240,
+     "end": 1250
+    },
+    {
+     "w": "di",
+     "start": 1250,
+     "end": 1253
+    },
+    {
+     "w": "dekat",
+     "start": 1253,
+     "end": 1258
+    },
+    {
+     "w": "telinga",
+     "start": 1258,
+     "end": 1271
+    }
+   ]
+  },
+  {
+   "start": 1271,
+   "end": 1318,
+   "text": "yang biasanya bikin kesal,",
+   "words": [
+    {
+     "w": "yang",
+     "start": 1271,
+     "end": 1276
+    },
+    {
+     "w": "biasanya",
+     "start": 1276,
+     "end": 1285
+    },
+    {
+     "w": "bikin",
+     "start": 1285,
+     "end": 1295
+    },
+    {
+     "w": "kesal,",
+     "start": 1295,
+     "end": 1308
+    }
+   ]
+  },
+  {
+   "start": 1318,
+   "end": 1350,
+   "text": "sekarang malah terdengar seperti",
+   "words": [
+    {
+     "w": "sekarang",
+     "start": 1318,
+     "end": 1325
+    },
+    {
+     "w": "malah",
+     "start": 1325,
+     "end": 1331
+    },
+    {
+     "w": "terdengar",
+     "start": 1331,
+     "end": 1343
+    },
+    {
+     "w": "seperti",
+     "start": 1343,
+     "end": 1350
+    }
+   ]
+  },
+  {
+   "start": 1350,
+   "end": 1389,
+   "text": "suara mesin pembakar lemak.",
+   "words": [
+    {
+     "w": "suara",
+     "start": 1350,
+     "end": 1360
+    },
+    {
+     "w": "mesin",
+     "start": 1360,
+     "end": 1370
+    },
+    {
+     "w": "pembakar",
+     "start": 1370,
+     "end": 1380
+    },
+    {
+     "w": "lemak.",
+     "start": 1380,
+     "end": 1389
+    }
+   ]
+  },
+  {
+   "start": 1422,
+   "end": 1505,
+   "text": "Tentu saja, ini cuma imajinasi.",
+   "words": [
+    {
+     "w": "Tentu",
+     "start": 1422,
+     "end": 1437
+    },
+    {
+     "w": "saja,",
+     "start": 1437,
+     "end": 1445
+    },
+    {
+     "w": "ini",
+     "start": 1460,
+     "end": 1467
+    },
+    {
+     "w": "cuma",
+     "start": 1467,
+     "end": 1473
+    },
+    {
+     "w": "imajinasi.",
+     "start": 1473,
+     "end": 1491
+    }
+   ]
+  },
+  {
+   "start": 1505,
+   "end": 1557,
+   "text": "Di dunia nyata, gigitan nyamuk",
+   "words": [
+    {
+     "w": "Di",
+     "start": 1505,
+     "end": 1511
+    },
+    {
+     "w": "dunia",
+     "start": 1511,
+     "end": 1520
+    },
+    {
+     "w": "nyata,",
+     "start": 1520,
+     "end": 1531
+    },
+    {
+     "w": "gigitan",
+     "start": 1541,
+     "end": 1547
+    },
+    {
+     "w": "nyamuk",
+     "start": 1547,
+     "end": 1557
+    }
+   ]
+  },
+  {
+   "start": 1557,
+   "end": 1600,
+   "text": "nggak bisa mengurangi lemak,",
+   "words": [
+    {
+     "w": "nggak",
+     "start": 1557,
+     "end": 1562
+    },
+    {
+     "w": "bisa",
+     "start": 1562,
+     "end": 1569
+    },
+    {
+     "w": "mengurangi",
+     "start": 1569,
+     "end": 1580
+    },
+    {
+     "w": "lemak,",
+     "start": 1580,
+     "end": 1592
+    }
+   ]
+  },
+  {
+   "start": 1600,
+   "end": 1656,
+   "text": "dan justru bisa menularkan penyakit.",
+   "words": [
+    {
+     "w": "dan",
+     "start": 1600,
+     "end": 1610
+    },
+    {
+     "w": "justru",
+     "start": 1610,
+     "end": 1622
+    },
+    {
+     "w": "bisa",
+     "start": 1622,
+     "end": 1627
+    },
+    {
+     "w": "menularkan",
+     "start": 1627,
+     "end": 1639
+    },
+    {
+     "w": "penyakit.",
+     "start": 1639,
+     "end": 1656
+    }
+   ]
+  },
+  {
+   "start": 1656,
+   "end": 1718,
+   "text": "Tapi, kalau nyamuk benar-benar",
+   "words": [
+    {
+     "w": "Tapi,",
+     "start": 1656,
+     "end": 1678
+    },
+    {
+     "w": "kalau",
+     "start": 1678,
+     "end": 1696
+    },
+    {
+     "w": "nyamuk",
+     "start": 1696,
+     "end": 1703
+    },
+    {
+     "w": "benar-benar",
+     "start": 1703,
+     "end": 1718
+    }
+   ]
+  },
+  {
+   "start": 1718,
+   "end": 1751,
+   "text": "bisa menghisap lemak,",
+   "words": [
+    {
+     "w": "bisa",
+     "start": 1718,
+     "end": 1723
+    },
+    {
+     "w": "menghisap",
+     "start": 1723,
+     "end": 1734
+    },
+    {
+     "w": "lemak,",
+     "start": 1734,
+     "end": 1745
+    }
+   ]
+  },
+  {
+   "start": 1751,
+   "end": 1797,
+   "text": "kamu bakal tetap menepuknya,",
+   "words": [
+    {
+     "w": "kamu",
+     "start": 1751,
+     "end": 1766
+    },
+    {
+     "w": "bakal",
+     "start": 1766,
+     "end": 1775
+    },
+    {
+     "w": "tetap",
+     "start": 1775,
+     "end": 1781
+    },
+    {
+     "w": "menepuknya,",
+     "start": 1781,
+     "end": 1797
+    }
+   ]
+  },
+  {
+   "start": 1797,
+   "end": 1857,
+   "text": "atau malah mengundang satu keluarga",
+   "words": [
+    {
+     "w": "atau",
+     "start": 1797,
+     "end": 1806
+    },
+    {
+     "w": "malah",
+     "start": 1806,
+     "end": 1826
+    },
+    {
+     "w": "mengundang",
+     "start": 1826,
+     "end": 1837
+    },
+    {
+     "w": "satu",
+     "start": 1837,
+     "end": 1841
+    },
+    {
+     "w": "keluarga",
+     "start": 1841,
+     "end": 1857
+    }
+   ]
+  },
+  {
+   "start": 1857,
+   "end": 1899,
+   "text": "nyamuk masuk ke kamar?",
+   "words": [
+    {
+     "w": "nyamuk",
+     "start": 1857,
+     "end": 1863
+    },
+    {
+     "w": "masuk",
+     "start": 1863,
+     "end": 1868
+    },
+    {
+     "w": "ke",
+     "start": 1868,
+     "end": 1872
+    },
+    {
+     "w": "kamar?",
+     "start": 1872,
+     "end": 1882
+    }
+   ]
+  },
+  {
+   "start": 1899,
+   "end": 1951,
+   "text": "Tulis jawabannya di kolom komentar.",
+   "words": [
+    {
+     "w": "Tulis",
+     "start": 1899,
+     "end": 1910
+    },
+    {
+     "w": "jawabannya",
+     "start": 1910,
+     "end": 1919
+    },
+    {
+     "w": "di",
+     "start": 1919,
+     "end": 1923
+    },
+    {
+     "w": "kolom",
+     "start": 1923,
+     "end": 1929
+    },
+    {
+     "w": "komentar.",
+     "start": 1929,
+     "end": 1940
+    }
+   ]
+  },
+  {
+   "start": 1951,
+   "end": 1978,
+   "text": "Dan jangan lupa follow",
+   "words": [
+    {
+     "w": "Dan",
+     "start": 1951,
+     "end": 1958
+    },
+    {
+     "w": "jangan",
+     "start": 1958,
+     "end": 1964
+    },
+    {
+     "w": "lupa",
+     "start": 1964,
+     "end": 1970
+    },
+    {
+     "w": "follow",
+     "start": 1970,
+     "end": 1978
+    }
+   ]
+  },
+  {
+   "start": 1978,
+   "end": 2019,
+   "text": "untuk konten menarik berikutnya.",
+   "words": [
+    {
+     "w": "untuk",
+     "start": 1978,
+     "end": 1984
+    },
+    {
+     "w": "konten",
+     "start": 1984,
+     "end": 1996
+    },
+    {
+     "w": "menarik",
+     "start": 1996,
+     "end": 2007
+    },
+    {
+     "w": "berikutnya.",
+     "start": 2007,
+     "end": 2019
+    }
+   ]
+  }
+ ],
+ "shots_note": "shots[] = rencana storyboard awal (estimasi); batas shot terimplementasi ada di src/timeline.mjs SHOTS (kontigu 0..2030, diselaraskan ke beat ASR nyata)."
+}

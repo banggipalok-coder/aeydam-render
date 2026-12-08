@@ -1,0 +1,290 @@
+[
+  {
+    "time_s": 0.15,
+    "frame": 4,
+    "file": "audio/sfx/mosquito_buzz.wav",
+    "trim_s": 2.2,
+    "trigger": "nyamuk mendekat hook macro",
+    "volume_db": -16,
+    "pan": -0.3
+  },
+  {
+    "time_s": 1.3,
+    "frame": 39,
+    "file": "audio/sfx/pop_soft.wav",
+    "trim_s": 0.28,
+    "trigger": "pop gigitan di perut",
+    "volume_db": -12,
+    "pan": 0.2
+  },
+  {
+    "time_s": 3.9,
+    "frame": 117,
+    "file": "audio/sfx/whoosh_fast.wav",
+    "trim_s": 0.31,
+    "trigger": "zoom mikroskopis kulit/adiposit",
+    "volume_db": -14,
+    "pan": 0.0
+  },
+  {
+    "time_s": 5.83,
+    "frame": 175,
+    "file": "audio/sfx/fly_buzz.wav",
+    "trim_s": 1.5,
+    "trigger": "nyamuk fly-by dikejar",
+    "volume_db": -18,
+    "pan": 0.5
+  },
+  {
+    "time_s": 8.2,
+    "frame": 246,
+    "file": "audio/sfx/step_floorboard.wav",
+    "trim_s": 1.2,
+    "trigger": "langkah Adam nyari nyamuk",
+    "volume_db": -20,
+    "pan": 0.0
+  },
+  {
+    "time_s": 10.37,
+    "frame": 311,
+    "file": "audio/sfx/night_crickets.wav",
+    "trim_s": 4.0,
+    "trigger": "ambience malam kamar",
+    "volume_db": -26,
+    "pan": 0.0
+  },
+  {
+    "time_s": 12.8,
+    "frame": 384,
+    "file": "audio/sfx/whoosh_fast.wav",
+    "trim_s": 0.31,
+    "trigger": "jendela dibuka, nyamuk masuk",
+    "volume_db": -16,
+    "pan": -0.4
+  },
+  {
+    "time_s": 15.07,
+    "frame": 452,
+    "file": "audio/sfx/sting_reveal.wav",
+    "trim_s": 0.91,
+    "trigger": "reveal peternakan/klinik",
+    "volume_db": -18,
+    "pan": 0.0
+  },
+  {
+    "time_s": 18.0,
+    "frame": 540,
+    "file": "audio/sfx/pop_soft.wav",
+    "trim_s": 0.28,
+    "trigger": "tier ekonomis pop",
+    "volume_db": -16,
+    "pan": -0.4
+  },
+  {
+    "time_s": 19.0,
+    "frame": 570,
+    "file": "audio/sfx/pop_soft.wav",
+    "trim_s": 0.28,
+    "trigger": "tier premium pop",
+    "volume_db": -15,
+    "pan": 0.0
+  },
+  {
+    "time_s": 20.4,
+    "frame": 612,
+    "file": "audio/sfx/jump_spring.wav",
+    "trim_s": 0.71,
+    "trigger": "tier VIP comedic sting",
+    "volume_db": -16,
+    "pan": 0.4
+  },
+  {
+    "time_s": 22.75,
+    "frame": 682,
+    "file": "audio/sfx/vacuum_cleaner.wav",
+    "trim_s": 2.5,
+    "trigger": "suction pasukan nyamuk sedot lemak perut",
+    "volume_db": -21,
+    "pan": 0.0
+  },
+  {
+    "time_s": 24.6,
+    "frame": 738,
+    "file": "audio/sfx/straw_bubbles.wav",
+    "trim_s": 1.3,
+    "trigger": "sedot lemak slurp lanjutan",
+    "volume_db": -19,
+    "pan": 0.2
+  },
+  {
+    "time_s": 26.37,
+    "frame": 791,
+    "file": "audio/sfx/sting_reveal.wav",
+    "trim_s": 0.91,
+    "trigger": "peringatan salah posisi",
+    "volume_db": -16,
+    "pan": 0.0
+  },
+  {
+    "time_s": 27.82,
+    "frame": 835,
+    "file": "audio/sfx/mosquito_buzz.wav",
+    "trim_s": 3.0,
+    "trigger": "dengungan di pipi kanan semalaman",
+    "volume_db": -18,
+    "pan": 0.6
+  },
+  {
+    "time_s": 30.8,
+    "frame": 924,
+    "file": "audio/sfx/pop_soft.wav",
+    "trim_s": 0.28,
+    "trigger": "pop wajah asimetris terungkap",
+    "volume_db": -13,
+    "pan": 0.4
+  },
+  {
+    "time_s": 31.6,
+    "frame": 948,
+    "file": "audio/sfx/rise_air.wav",
+    "trim_s": 1.4,
+    "trigger": "inflation/deflation pipi bengkak-kempis",
+    "volume_db": -17,
+    "pan": 0.4
+  },
+  {
+    "time_s": 33.0,
+    "frame": 990,
+    "file": "audio/sfx/jump_spring.wav",
+    "trim_s": 0.71,
+    "trigger": "comedic sting wajah nggak simetris",
+    "volume_db": -15,
+    "pan": 0.0
+  },
+  {
+    "time_s": 34.31,
+    "frame": 1029,
+    "file": "audio/sfx/step_floorboard.wav",
+    "trim_s": 2.0,
+    "trigger": "footsteps lari berburu (diet)",
+    "volume_db": -18,
+    "pan": -0.3
+  },
+  {
+    "time_s": 35.6,
+    "frame": 1068,
+    "file": "audio/sfx/fly_buzz.wav",
+    "trim_s": 1.5,
+    "trigger": "nyamuk kabur dari jaring",
+    "volume_db": -16,
+    "pan": 0.5
+  },
+  {
+    "time_s": 37.03,
+    "frame": 1111,
+    "file": "audio/sfx/whoosh_fast.wav",
+    "trim_s": 0.31,
+    "trigger": "whip ke gym bulking",
+    "volume_db": -16,
+    "pan": 0.0
+  },
+  {
+    "time_s": 38.8,
+    "frame": 1164,
+    "file": "audio/sfx/hit_slap.wav",
+    "trim_s": 0.24,
+    "trigger": "tepuk pelindung tubuh bulking",
+    "volume_db": -18,
+    "pan": 0.3
+  },
+  {
+    "time_s": 40.56,
+    "frame": 1217,
+    "file": "audio/sfx/mosquito_buzz.wav",
+    "trim_s": 3.2,
+    "trigger": "dengungan dekat telinga kiri",
+    "volume_db": -14,
+    "pan": -0.7
+  },
+  {
+    "time_s": 44.2,
+    "frame": 1326,
+    "file": "audio/sfx/vacuum_cleaner.wav",
+    "trim_s": 1.8,
+    "trigger": "mesin pembakar lemak (suction jauh)",
+    "volume_db": -23,
+    "pan": 0.0
+  },
+  {
+    "time_s": 46.5,
+    "frame": 1395,
+    "file": "audio/sfx/sting_reveal.wav",
+    "trim_s": 0.91,
+    "trigger": "sting dramatis disclaimer",
+    "volume_db": -14,
+    "pan": 0.0
+  },
+  {
+    "time_s": 47.51,
+    "frame": 1425,
+    "file": "audio/sfx/whoosh_fast.wav",
+    "trim_s": 0.31,
+    "trigger": "kembali ke realita",
+    "volume_db": -18,
+    "pan": 0.0
+  },
+  {
+    "time_s": 55.47,
+    "frame": 1664,
+    "file": "audio/sfx/mosquito_buzz.wav",
+    "trim_s": 2.0,
+    "trigger": "pertanyaan penutup, nyamuk kembali",
+    "volume_db": -18,
+    "pan": 0.0
+  },
+  {
+    "time_s": 59.6,
+    "frame": 1788,
+    "file": "audio/sfx/hit_slap.wav",
+    "trim_s": 0.24,
+    "trigger": "slap menepuk (pilihan A)",
+    "volume_db": -12,
+    "pan": 0.3
+  },
+  {
+    "time_s": 61.1,
+    "frame": 1833,
+    "file": "audio/sfx/fly_buzz.wav",
+    "trim_s": 1.8,
+    "trigger": "keluarga nyamuk masuk kamar (pilihan B)",
+    "volume_db": -16,
+    "pan": -0.4
+  },
+  {
+    "time_s": 63.51,
+    "frame": 1905,
+    "file": "audio/sfx/pop_soft.wav",
+    "trim_s": 0.28,
+    "trigger": "CTA komentar pop",
+    "volume_db": -14,
+    "pan": 0.0
+  },
+  {
+    "time_s": 65.0,
+    "frame": 1950,
+    "file": "audio/sfx/jump_spring.wav",
+    "trim_s": 0.71,
+    "trigger": "CTA follow sting",
+    "volume_db": -16,
+    "pan": 0.0
+  },
+  {
+    "time_s": 66.8,
+    "frame": 2004,
+    "file": "audio/sfx/sting_reveal.wav",
+    "trim_s": 0.91,
+    "trigger": "end card sting",
+    "volume_db": -18,
+    "pan": 0.0
+  }
+]
