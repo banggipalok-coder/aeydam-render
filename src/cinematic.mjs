@@ -66,16 +66,6 @@ function breath(ctx,st){if(!st.d.weather)return;const {c,t}=st;for(let ai=0;ai<s
 function text(ctx,Path,s,x,y,size,col='#fff',max=940,align='center'){if(!s)return;const q=lettering[s];if(!q)return;size=Math.min(size,max/q[0]);ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.translate(align==='center'?-q[0]/2:0,0);ctx.fillStyle=col;ctx.fill(new Path(q[1]));ctx.restore();}
 function rrect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();}
 function overlay(ctx,Path,st,T){let {c,s,i,u,t,p,frame}=st;ctx.save();ctx.scale(c.w/1080,c.h/1920);let top=ctx.createLinearGradient(0,0,0,470);top.addColorStop(0,'rgba(8,21,37,.86)');top.addColorStop(1,'rgba(8,21,37,0)');ctx.fillStyle=top;ctx.fillRect(0,0,1080,470);let bot=ctx.createLinearGradient(0,1420,0,1920);bot.addColorStop(0,'rgba(8,21,37,0)');bot.addColorStop(1,'rgba(8,21,37,.84)');ctx.fillStyle=bot;ctx.fillRect(0,1420,1080,500);
- // Horizon jauh: bukit berkabut lembut, tanpa bentuk tempelan.
- const horizonBase={2:888,16:905,8:700,9:765,15:820,20:765}[i];
- if(horizonBase){ctx.save();if(i===8){ctx.beginPath();ctx.rect(620,0,460,1920);ctx.clip();}else if([9,20].includes(i)){ctx.beginPath();ctx.rect(0,0,300,1920);ctx.rect(780,0,300,1920);ctx.clip();}
-  for(const [amp,col,ph] of [[120,'rgba(140,170,195,.16)',1.7],[78,'rgba(115,148,178,.20)',4.2]]){
-   ctx.beginPath();ctx.moveTo(0,horizonBase);
-   for(let x=0;x<=1080;x+=36){const y=horizonBase-amp*(.55+.45*Math.sin(x/210+ph)+.25*Math.sin(x/83+ph*2));ctx.lineTo(x,y);}
-   ctx.lineTo(1080,horizonBase);ctx.closePath();ctx.fillStyle=col;ctx.fill();}
-  const hz=ctx.createLinearGradient(0,horizonBase-170,0,horizonBase+24);
-  hz.addColorStop(0,'rgba(208,228,242,0)');hz.addColorStop(1,'rgba(208,228,242,.38)');
-  ctx.fillStyle=hz;ctx.fillRect(0,horizonBase-170,1080,194);ctx.restore();}
  text(ctx,Path,'AEYDAM',540,99,36,'#efd09a');text(ctx,Path,'WHAT IF',492,144,26,'#d9e8f4');text(ctx,Path,'EP 02',588,144,26,'#d9e8f4');
  // Title comes in fast, then reduces prominence. No permanent oversized HUD.
  let a=ease(clamp((frame-s.start+1)/7)),y=(i===0?290:235)+(1-a)*22;const settle=[0,8,22,23].includes(i)?1:1-.38*ease(clamp((frame-s.start-38)/26));ctx.globalAlpha=(i===0?.90+.10*a:.60+.40*a)*settle;
