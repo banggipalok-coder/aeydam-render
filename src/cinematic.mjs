@@ -40,7 +40,7 @@ export async function loadAssets(url){const get=async p=>{const r=await fetch(ur
 const carBoxes=[[-5.2,-.4,-9.4,-6.6],[.3,5.0,-19.4,-16.6],[-5.2,-.4,-31.4,-28.6]];
 const sm=meshes.street,keep=[];
 for(let i=0;i<sm.length;i+=16){const cx=(sm[i]+sm[i+3]+sm[i+6])/3,cy=(sm[i+1]+sm[i+4]+sm[i+7])/3,cz=(sm[i+2]+sm[i+5]+sm[i+8])/3;
- if(cy>.18&&cy<1.75&&carBoxes.some(b=>cx>b[0]&&cx<b[1]&&cz>b[2]&&cz<b[3]))continue;keep.push(i);}
+ if(cy>.03&&cy<1.75&&carBoxes.some(b=>cx>b[0]&&cx<b[1]&&cz>b[2]&&cz<b[3]))continue;keep.push(i);}
 const filtered=new Float32Array(keep.length*16);keep.forEach((src,j)=>filtered.set(sm.subarray(src,src+16),j*16));
 meshes.street=filtered;
 return {meshes,shadows,motions};}
