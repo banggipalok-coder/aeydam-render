@@ -68,12 +68,12 @@ function rrect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.
 function overlay(ctx,Path,st,T){let {c,s,i,u,t,p,frame}=st;ctx.save();ctx.scale(c.w/1080,c.h/1920);let top=ctx.createLinearGradient(0,0,0,470);top.addColorStop(0,'rgba(8,21,37,.86)');top.addColorStop(1,'rgba(8,21,37,0)');ctx.fillStyle=top;ctx.fillRect(0,0,1080,470);let bot=ctx.createLinearGradient(0,1420,0,1920);bot.addColorStop(0,'rgba(8,21,37,0)');bot.addColorStop(1,'rgba(8,21,37,.84)');ctx.fillStyle=bot;ctx.fillRect(0,1420,1080,500);
  // Kota jauh di horizon: siluet gedung + kabut supaya dunia tidak terasa terbatas.
  const horizonBase={2:888,16:905,9:765,20:765,0:765}[i];
- if(horizonBase){const layers=[['rgba(120,150,175,.38)',1.0,7],['rgba(88,118,148,.55)',.68,13]];
+ if(horizonBase){const layers=[['rgba(130,160,185,.20)',.55,7],['rgba(100,130,160,.30)',.38,13]];
   for(const [col,sc,seed] of layers){let x=-30;let k=seed;
    while(x<1110){const w=44+rnd(k*3.1)*66,h=(90+rnd(k*7.7)*230)*sc;
     ctx.fillStyle=col;ctx.fillRect(x,horizonBase-h,w,h);
-    ctx.fillStyle='rgba(240,248,252,.75)';ctx.fillRect(x-2,horizonBase-h-5,w+4,7);
-    ctx.fillStyle='rgba(255,226,160,.5)';
+    ctx.fillStyle='rgba(240,248,252,.45)';ctx.fillRect(x-2,horizonBase-h-5,w+4,7);
+    ctx.fillStyle='rgba(255,226,160,.35)';
     for(let wy=horizonBase-h+18;wy<horizonBase-16;wy+=26)for(let wx=x+8;wx<x+w-8;wx+=18)if(rnd(wx*1.3+wy)>.72)ctx.fillRect(wx,wy,5,7);
     x+=w+6+rnd(k*5.3)*26;k++;}}
   const hz=ctx.createLinearGradient(0,horizonBase-260,0,horizonBase+30);
