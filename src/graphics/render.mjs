@@ -24,13 +24,18 @@ function pack(p){let progress=ease(p*2.8),a=reveal(p,0,1);let content=`<g transf
 function calendar(p){let month=Math.min(7,1+Math.floor(ease(p)*7)),q=pop((p*7)%1);let body=rect(-130,-130,260,225,24,'#f8efde')+rect(-130,-130,260,59,20,'#ca675b')+txt('BULAN',0,-88,35,ivory,'center')+group(0,40,q,txt(String(month),0,0,112,navy,'center'))+txt('KEHAMILAN',0,75,25,navy,'center');return group(205,215,.62,body,reveal(p,0,1));}
 function chat(p){let content=rect(-325,-200,650,385,36,'#e9e4d8','stroke="#173a35" stroke-width="6"')+rect(-325,-200,650,68,30,'#326d5d')+txt('GRUP BAPAK-BAPAK',-290,-157,35,ivory)+txt('Ilustrasi chat',290,-157,20,ivory,'right');const msgs=[['Pak Rudi','Jadwal futsal kapan?',0.03],['Pak Bimo','Besok kelas senam, Pak.',.30],['Pak Dedi','Ada yang bahas kontraksi?',.57]];msgs.forEach(([name,message,start],i)=>{let a=ease((p-start)/.14);let x=i%2?-235:-295,y=-111+i*90;content+=group(x+(1-a)*40,y,1,rect(0,0,530,77,16,i%2?'#d1efb8':'#fffdf4')+txt(name,18,26,23,'#3c806b')+txt(message,18,61,32,navy),a);});return group(430,350,.82,content,reveal(p,0,1));}
 function povHand(x,y,flip,pat){
- // Real hand cupping the side of the belly: palm pressed onto the dome edge
- // (palm centre sits inside the silhouette so contact reads, fingers wrap
- // inward/down along the curve), four fanned fingers, thumb, nails.
- let fingers=[[-44,-60,-20,78],[-16,-74,-7,92],[14,-74,7,88],[41,-60,19,74]].map(([fx,fy,rot,len])=>
-  `<g transform="translate(${fx} ${fy}) rotate(${rot})"><rect x="-14" y="${-len}" width="28" height="${len+20}" rx="14" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="${-len+14}" rx="8" ry="11" fill="#f6d9bd"/></g>`).join('');
- let thumb=`<g transform="translate(${flip*-58} 8) rotate(${flip*-54})"><rect x="-13" y="-78" width="26" height="88" rx="13" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="-65" rx="7" ry="10" fill="#f6d9bd"/></g>`;
- return `<g transform="translate(${x} ${y+pat}) rotate(${flip*42}) scale(${flip*1.05} 1.05)">${fingers}${thumb}<ellipse cx="0" cy="0" rx="54" ry="70" fill="#eebd97" stroke="#b9825c" stroke-width="4"/><path d="M-36 -20Q0 -5 36 -22M-32 17Q2 30 34 13" fill="none" stroke="#c98f63" stroke-width="3" opacity=".65"/></g>`;
+ // Palm pressed on the belly dome: rounded palm, four tapered two-segment
+ // fingers fanning along the curve, thumb on the inner side, nails.
+ const skin='#eebd97',shade='#b9825c';
+ const fing=(fx,fy,ang,len,w,curl)=>{
+  const a=ang*Math.PI/180,jx=fx+Math.sin(a)*len*.58,jy=fy-Math.cos(a)*len*.58;
+  const a2=a+curl*Math.PI/180,tx=jx+Math.sin(a2)*len*.42,ty=jy-Math.cos(a2)*len*.42;
+  const d=`M${fx} ${fy} Q${(fx+jx)/2} ${(fy+jy)/2} ${jx.toFixed(1)} ${jy.toFixed(1)} Q${(jx+tx)/2} ${(jy+ty)/2} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+  return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/><ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${w*.30}" ry="${w*.40}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f6d9bd" stroke="${shade}" stroke-width="2"/>`;};
+ const fingers=fing(-40,-46,-24,104,25,-16)+fing(-14,-56,-8,122,26,-10)+fing(14,-56,8,116,26,10)+fing(40,-46,24,96,23,16);
+ const thumb=fing(flip*-48,26,flip*-58,92,27,flip*20);
+ const palm=`<path d="M-52 58 Q-62 -6 -40 -44 Q-18 -66 8 -62 Q44 -56 54 -18 Q60 30 40 62 Q14 84 -16 78 Q-44 74 -52 58Z" fill="${skin}" stroke="${shade}" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -18Q2 -2 36 -20M-30 24Q4 38 32 20" fill="none" stroke="#c98f63" stroke-width="3.5" opacity=".6"/>`;
+ return `<g transform="translate(${x} ${y+pat}) rotate(${flip*38}) scale(${flip} 1)">${fingers}${thumb}${palm}</g>`;
 }
 function povFoot(x,y,rot,flip,lift,wiggle){
  // Foot + sandal peeking out from under the belly: sole, strap, toes that wiggle.
