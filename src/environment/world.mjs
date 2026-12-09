@@ -6,7 +6,7 @@ export function worldState(t,f){const s=frameState(t,f);if(!SETS[s.shot.location
 // Compositing in explicit layers: background, furniture, actor-depth order, attached props, held baby, foreground detail.
 export function worldSVG(s,{debug=false}={}){
  const loc=s.shot.location,night=loc==='kamar-tengah-malam';
- const props=s.actors.map(a=>a.prop?`<g transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${propMarkup(a.prop.type,a.arms[a.prop.hand].end,-12)}</g>`:'').join('');
+ const props=s.actors.map(a=>a.prop?`<g transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${propMarkup(a.prop.type,a.arms[a.prop.hand].end,-12,{skin:a.p.skin,shade:a.p.shade})}</g>`:'').join('');
  const baby=s.baby?`<g transform="translate(${s.baby.center.join(' ')}) scale(${s.baby.scale})">${babyMarkup([0,0],0)}</g>`:'';
  const contacts=s.baby?s.actors[s.baby.actor].arms.map((arm,i)=>{const a=s.actors[s.baby.actor],p=handWorld(a,i);return E(p[0],p[1]+7*a.scale,15*a.scale,20*a.scale,a.p.skin,`stroke="${a.p.shade}" stroke-width="${2*a.scale}"`)}).join(''):'';
  // This is an environment rehearsal framing, deliberately not final P05 camera.
