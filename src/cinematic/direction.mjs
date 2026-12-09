@@ -17,7 +17,7 @@ const D={
  S15:['garage two shot',1.18,1.35,0,0,'pair',0],S16:['chat two shot',1.25,1.40,0,0,'pair',0],
  S17:['phone reaction',2.05,2.20,0,0,'lead',1.2],S18:['arena action close',2.48,2.62,.35,.30,'action',0],
  S19:['exercise medium wide',1.02,1.13,-.35,.08,'action',0],S20:['contraction medium',1.35,1.60,0,0,'pair',-1],
- S21:['corridor tracking',1.34,1.24,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
+ S21:['corridor tracking',1.58,1.48,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
  S23:['baby reveal close',1.58,1.78,0,0,'pair',0],S24:['cradle intimacy',1.40,1.65,0,0,'lead',0],
  S25:['sunset family',1.20,1.35,0,0,'pair',0],S26:['quiet two shot',1.32,1.52,0,0,'pair',0],
  S27:['audience address',1.25,1.45,.42,-.05,'pair',0],S28:['final pullback',1.40,1.18,-.28,.05,'pair',0]
@@ -65,7 +65,6 @@ const TIGHT={
  // subtitle panel while cues run) without cutting heads/feet at the sides.
  S21:{spread:1320,head:.74,yShift:145,xShift:4},
  S22:{spread:1180,head:.75,yShift:-67},
- S21:{spread:1180,head:.70,yShift:55},
  S23:{spread:1210,head:.72,yShift:125}
 };
 export function framing(s,b){let [mode,a,z,dx,dy,focus,tilt]=D[s.shot.id],p=ease(s.phase),zoom=lerp(a,z,p),es=b.entries;let x=540,y=960;const tight=TIGHT[s.shot.id]||{};

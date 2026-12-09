@@ -121,12 +121,12 @@ export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
 }
 function hand(pt,angle,p,gesture='relaxed',side=1){return handMarkup(pt,angle,p,gesture,side);}
 function shoe(pt,p,side,sock=false){if(sock)return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-22 -17 Q-4 -20 17 -10 Q32 -3 33 11 Q31 23 17 24 H-21 Q-30 20 -28 5Z" fill="#ded7c8" stroke="#a39c93" stroke-width="2"/></g>`;return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-24 -17 Q-3 -22 20 -11 L36 5 Q46 14 36 24 L-28 24 Q-39 20 -33 4Z" fill="${p.shoe}" stroke="#686c70" stroke-width="3"/><path d="M-32 20 H36" stroke="#49515a" stroke-width="5" stroke-linecap="round"/><path d="M6 -4 H21 M10 4 H25" stroke="#a1a7ac" stroke-width="3" stroke-linecap="round"/></g>`;}
-function trouserLeg(l,p){const d=`M${fmt(l.root)} L${fmt(l.joint)} L${fmt(l.end)}`;return `<path d="${d}" fill="none" stroke="#292d36" stroke-width="61" stroke-linecap="butt" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${p.pants}" stroke-width="56" stroke-linecap="butt" stroke-linejoin="round"/>`;}
+function trouserLeg(l,p){const d=`M${fmt(l.root)} L${fmt(l.joint)} L${fmt(l.end)}`;return `<path d="${d}" fill="none" stroke="#292d36" stroke-width="49" stroke-linecap="butt" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${p.pants}" stroke-width="44" stroke-linecap="butt" stroke-linejoin="round"/>`;}
 
 export function actorState(input){
  const p=CAST[input.cast];if(!p)throw Error('Unknown cast'); const s={view:'front',facing:1,month:0,hip:[0,-217],lean:0,headTilt:0,expression:'neutral',blink:0,look:[0,0],hands:[[-105,-235],[105,-235]],feet:[[-46,-24],[46,-24]],gestures:['relaxed','relaxed'],outfit:'home',...input};
  if(!expressions.has(s.expression)||!['front','threequarter','side'].includes(s.view)||![-1,1].includes(s.facing)||!Number.isFinite(s.month)||s.month<0||s.month>9)throw Error('Invalid pose');
- const belly=s.month===0?0:smooth(s.month/9),front=s.view==='front',side=s.view==='side',half=front?77:side?33:58,hipHalf=front?47:side?19:36;
+ const belly=s.month===0?0:smooth(s.month/9),front=s.view==='front',side=s.view==='side',half=front?70:side?32:54,hipHalf=front?42:side?18:34;
  const torso=v=>add(s.hip,rotate(v,s.lean));
  const shoulders=[torso([-half,-188]),torso([half,-188])],hips=[add(s.hip,[-hipHalf,0]),add(s.hip,[hipHalf,0])];
  const neck=torso([side?8:0,-237]);
@@ -142,16 +142,26 @@ export function renderActor(a,id='actor'){
  const torsoPath=`M${-half} -205 Q${-half-22} -180 ${-half-15} -133 Q${-backWidth} -78 ${-backWidth} -25 Q${-backWidth+6} 16 0 17 Q${front-6} 17 ${front} -36 Q${front+4} -103 ${half+11} -158 Q${half+14} -192 ${half} -205 Q0 -222 ${-half} -205Z`;
  const torso=`<g transform="translate(${fmt(a.hip)}) rotate(${a.lean})"><defs><linearGradient id="${id}-shirt" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="${p.shirtLight}"/><stop offset=".65" stop-color="${p.shirt}"/><stop offset="1" stop-color="${p.shirt}"/></linearGradient></defs><path d="M-29 -241 Q0 -253 29 -241 L31 -193 Q0 -174 -31 -193Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="3"/><path d="${torsoPath}" fill="url(#${id}-shirt)" stroke="#37414b" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -205 Q0 -177 34 -205" fill="none" stroke="#e9e2d2" stroke-width="5" opacity=".65"/><path d="M${-backWidth+13} -8 Q0 ${12+b*3} ${front-12} -10" stroke="#26384a" stroke-width="4" opacity=".32" fill="none"/>${b>.05?`<path d="M${-backWidth*.55} -111 Q${front*.4} -151 ${front-11} -69" fill="none" stroke="#fff" stroke-width="5" opacity=".16"/><path d="M${front-19} -47 Q${front-28} -18 ${front-48} -12" fill="none" stroke="#263746" stroke-width="3" opacity=".24"/>`:''}${a.cast==='adam'?'<path d="M-47 -165 L-34 -187 L-21 -165 M-42 -173 H-26" stroke="#d2ae64" stroke-width="4" fill="none" stroke-linejoin="round"/>':''}${a.cast==='clinician'?'<path d="M28 -176 H57 V-149 H28Z" fill="#eef5ee"/><path d="M36 -163 H49 M42 -169 V-157" stroke="#4a929a" stroke-width="3"/>':''}</g>`;
  const h=a.cast==='adam'?adamHead(a.view,a.expression,a.blink,a.look,id+'-head'):newHead(p,a.expression,a.blink,a.look,a.view,id+'-head');
- const head=`<g data-part="head" transform="translate(${fmt(a.neck)}) rotate(${a.lean+a.headTilt}) scale(${a.cast==='adam'?1:0.96})">${h}</g>`;
- const leg=a.legs.map((l,i)=>`<g data-part="leg-${i}">${trouserLeg(l,p)}${shoe(l.end,p,a.view==='front'?(i===0?-1:1):1,a.footwear==='sock')}</g>`).join('');
- const arm=(i)=>{const l=a.arms[i];const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.gestures[i];
+ const head=`<g data-part="head" transform="translate(${a.neck[0]} ${a.neck[1]+18}) rotate(${a.lean+a.headTilt}) scale(${a.cast==='adam'?0.80:0.77})">${h}</g>`;
+ const leg=a.legs.map((l,i)=>{
+  // Seated (chair/bed edge): IK bend throws knees wide = frog squat. Draw
+  // knees forward under the hips with near-vertical shins instead; IK state
+  // (segment lengths/contacts) is unchanged, only the drawn joint moves.
+  const seated=a.view!=='side'&&a.hip[1]>-175&&l.end[1]>-62;
+  const drawn=seated?{...l,joint:[l.end[0]*.82,a.hip[1]+26]}:l;
+  return `<g data-part="leg-${i}">${trouserLeg(drawn,p)}${shoe(l.end,p,a.view==='front'?(i===0?-.82:.82):.9,a.footwear==='sock')}</g>`;}).join('');
+ const arm=(i)=>{const l0=a.arms[i];
+  // Visual elbow pulled toward the shoulder-hand line: raw IK with 96+96
+  // segments flares elbows into wide akimbo triangles (reversed/scary).
+  const mid=mul(add(l0.root,l0.end),.5),joint=add(l0.joint,mul(sub(mid,l0.joint),a.view==='side'?.15:.40));
+  const l={...l0,joint};const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.gestures[i];
   const cuff=add(l.joint,mul(v,.52)),skinStart=add(l.joint,mul(v,.58));
   // ONE hand per arm (Adam 2026-12-09: "tangan sebelahnya double jadi
   // serem"): when a prop overlay draws the gripping hand (test/cup/phone/
   // mango), or the caller draws hands over a baby bundle (hideHands), the
   // rig hand for that arm must NOT also render underneath.
   const overlayHand=(a.prop&&a.prop.hand===i&&['test','cup','phone','mango'].includes(a.prop.type))||a.hideHands?.includes(i);
-  return `<g data-part="arm-${i}">${line([l.root,l.joint,cuff],'#39434b',50)}${line([l.root,l.joint,cuff],p.shirt,45)}${line([add(l.joint,mul(v,.40)),cuff],p.shirtLight,47)}${line([skinStart,l.end],p.shade,27)}${line([skinStart,l.end],p.skin,24)}${overlayHand?'':hand(l.end,ang,p,gesture,i===0?-1:1)}</g>`;};
+  return `<g data-part="arm-${i}">${line([l.root,l.joint,cuff],'#39434b',41)}${line([l.root,l.joint,cuff],p.shirt,36)}${line([add(l.joint,mul(v,.40)),cuff],p.shirtLight,38)}${line([skinStart,l.end],p.shade,23)}${line([skinStart,l.end],p.skin,20)}${overlayHand?'':hand(l.end,ang,p,gesture,a.view==='side'?(i===0?-1:1):(i===0?1:-1))}</g>`;};
  // Far arm behind torso for profile; foreground hands can overlap costume. No detached parts.
  const shadow=a.hideLocalShadow?'':`<ellipse cx="${(a.feet[0][0]+a.feet[1][0])/2}" cy="4" rx="104" ry="13" fill="#34424b" opacity=".15"/>`;
  return `<g data-cast="${a.cast}" transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${shadow}${leg}${a.view!=='front'?arm(0):''}<g data-part="torso">${torso}</g>${head}${a.view==='front'?arm(0):''}${arm(1)}</g>`;

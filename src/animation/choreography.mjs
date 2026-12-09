@@ -413,7 +413,7 @@ export function animationState(t,f){
    [mix(adamX+55,center[0]-2,reachQ),mix(1345,center[1]+60,reachQ)+rock],
   ]);
   const aside=step(p,.08,.4),approach=step(p,.62,.92);
-  const wifeX=405+25*aside+30*approach;
+  const wifeX=345+18*aside+62*approach;
   const wifeEnv=bump(p,.06,.14,.34,.46)+bump(p,.6,.68,.86,.97);
   as[1]=reach(as[1],{
    x:wifeX,lean:4*aside+9*approach+1.5*drift(p,.8),

@@ -52,14 +52,14 @@ function make(config,f,phase,action,i){
  // Cycle provides local stance/lift phases; in-place preview, actual world root travel is P04.
  const cyc=f*(mode==='run'?.27:.17)+i*1.5;const step=mode==='run'?58:35;hip[1]=-199+5*Math.sin(cyc*2);foot=[[-43+step*Math.sin(cyc),-24-Math.max(0,Math.cos(cyc))*32],[43-step*Math.sin(cyc),-24-Math.max(0,-Math.cos(cyc))*32]];armOffsets=[[-20+36*Math.sin(cyc+Math.PI),145],[20+36*Math.sin(cyc),145]];
  }
- if(seat){foot=[[-69,-24],[69,-24]];}
- const half=view==='front'?77:view==='side'?33:58;const shoulders=[add(hip,rotate([-half,-188],lean)),add(hip,rotate([half,-188],lean))];
+ if(seat){foot=[[-56,-24],[56,-24]];}
+ const half=view==='front'?70:view==='side'?32:54;const shoulders=[add(hip,rotate([-half,-188],lean)),add(hip,rotate([half,-188],lean))];
  const hands=shoulders.map((q,j)=>add(q,rotate(add(armOffsets[j],[1.5*b,2*b]),lean*.35)));
  return {...actorState({...a,hip,lean,headTilt,expression,view,gestures,hands,feet:foot,blink:blink(f,i),look:[2*Math.sin(f*.04+i),1],outfit}),prop,seat,mode};
 }
 export function frameState(timeline,f){
  if(!Number.isInteger(f)||f<0||f>=timeline.durationInFrames)throw Error('Invalid frame');const idx=timeline.shots.findIndex(s=>f>=s.startFrame&&f<s.endFrame);const shot=timeline.shots[idx];const [action,...ids]=SHOT_POSES[idx],phase=(f-shot.startFrame)/Math.max(1,shot.endFrame-shot.startFrame-1);const size=ids.length===1?1.05:ids.length===2?.79:.58;let xs=ids.length===1?[540]:ids.length===2?[310,765]:[218,540,865];
- if(action==='hand hold'||action==='contraction'||action==='gratitude')xs=[370,710];
+ if(action==='hand hold'||action==='contraction'||action==='gratitude')xs=[384,696];
  const actors=ids.map((cast,i)=>{let month=cast==='adam'?(idx<8?1:idx<22?7:0):['mechanic','father'].includes(cast)?(idx===7?0:5+i):0; if(idx>=19&&idx<=21&&cast==='adam')month=9;const view=cast==='adam'&&[3,4,11,12,20].includes(idx)?'threequarter':'front';let facing=1;if(cast==='wife'&&view!=='front')facing=-1;return make(base(cast,xs[i],1420,size*CAST[cast].scale,{month,view,facing}),f,phase,action,i);});
  let shared=null;let baby=null;
  if(['hand hold','contraction','gratitude'].includes(action)){
