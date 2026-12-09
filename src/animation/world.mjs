@@ -34,7 +34,7 @@ export function blocking(s,c=shotCamera(s)){
  return {entries,base,shared:false,night:false};
 }
 function crowd(s,c){let out=[],sec=s.f/30;let id=s.shot.id;
- const addActor=(p,i,active,cast,month=0,kScale=1)=>{let q=screen(c,p);if(q[2]<.5||q[0]<-220||q[0]>1300||q[1]<-100||q[1]>2120)return;let a=extraActor(cast,i,sec,{active,month}),k=c.focal/q[2]*1.77/720*kScale;out.push(projected(a,c,p,k,'p04-extra-'+i));};
+ const addActor=(p,i,active,cast,month=0,kScale=1,direction)=>{let q=screen(c,p);if(q[2]<.5||q[0]<-220||q[0]>1300||q[1]<-100||q[1]>2120)return;let a=extraActor(cast,i,sec,{active,month,direction}),k=c.focal/q[2]*1.77/720*kScale;out.push(projected(a,c,p,k,'p04-extra-'+i));};
  if(id==='S18'||id==='S19'){
   // S18 futsal crowd pulled nearer/tighter (was z 9-15.3, figures ~5% of frame):
   // with the closer S18 crop the front rows read as people, not miniatures.
@@ -44,8 +44,8 @@ function crowd(s,c){let out=[],sec=s.f/30;let id=s.shot.id;
   // Spectators on authored bleacher top surfaces, distributed by row and side.
   for(let side of [-1,1])for(let i=0;i<8;i++){let row=i%3,p=[side*(11.2+row*.8),.48+row*.42,2+Math.floor(i/3)*6+i%3*1.45];addActor(p,40+(side===1?16:0)+i,'cheer',i%3===0?'wife':i%2?'father':'mechanic',0,.83);}
  }
- if(id==='S08'){for(let i=0;i<4;i++)addActor([-3.3+i*2.1+.30*Math.sin(sec+i),0,3.4+i%2*.4],70+i,'walk',i%2?'wife':'father',0,.92);}
- if(id==='S14'){for(let i=0;i<3;i++)addActor([-2.8+i*2.8+.45*Math.sin(sec*.8+i),0,4+i*1.3],80+i,'walk',i%2?'mechanic':'wife',i===1?5:0,.94);}
+ if(id==='S08'){for(let i=0;i<4;i++)addActor([-3.3+i*2.1+.30*Math.sin(sec+i),0,3.4+i%2*.4],70+i,'walk',i%2?'wife':'father',0,.92,Math.cos(sec+i)>=0?1:-1);}
+ if(id==='S14'){for(let i=0;i<3;i++)addActor([-2.8+i*2.8+.45*Math.sin(sec*.8+i),0,4+i*1.3],80+i,'walk',i%2?'mechanic':'wife',i===1?5:0,.94,Math.cos(sec*.8+i)>=0?1:-1);}
  if(id==='S15'){addActor([-2.2,0,3.6],90,'idle','mechanic',0,.95);}
  if(id==='S16'||id==='S17'){addActor([2.5,0,3.75],92,'idle','wife',0,.93);}
  return out;
