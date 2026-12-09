@@ -122,16 +122,18 @@ export function renderActor(a,id='actor'){
 export function babyMarkup(center,angle=0){return `<g transform="translate(${fmt(center)}) rotate(${angle})"><path d="M-87 -29 Q-72 -85 -15 -78 Q43 -63 90 -25 Q102 8 77 46 Q16 74 -58 43 Q-96 26 -87 -29Z" fill="#e9dfc8" stroke="#a98f76" stroke-width="4"/><path d="M-69 -25 L61 37 M-55 39 L53 -40" stroke="#c7b79d" stroke-width="6" opacity=".8"/><ellipse cx="-56" cy="-33" rx="38" ry="39" fill="#f4c2a1" stroke="#bc8b75" stroke-width="3"/><path d="M-75 -37 Q-68 -31 -61 -37 M-52 -37 Q-45 -31 -38 -37 M-63 -15 Q-56 -9 -49 -15" fill="none" stroke="#925d52" stroke-width="3" stroke-linecap="round"/><path d="M-91 -45 Q-79 -83 -47 -72 Q-24 -67 -18 -44" fill="none" stroke="#dfd3bd" stroke-width="9"/></g>`;}
 // Testpack geometry, local frame: origin = holding hand's end point, caller
 // rotates (world passes -12deg). Body 36 wide x 156 long (hand fist ~52 wide).
-// Contact contract: palm mass right edge x=-8 is hidden behind body (edge
-// x=-18); each finger band spans base x=-28 (inside palm) across the front to
-// fingertip x>18 curling around the right edge; thumb pad tip x=10..12 presses
-// the front-right over the cap seam, opposite the palm/knuckles on the left.
-// Fingers/thumb are overlay in this markup because props render AFTER the
-// actor, so contact stays exact whatever the forearm angle is.
-export const TESTPACK={body:{x:[-18,18],y:[-124,32]},window:{x:[-11,11],y:[-98,-60]},resultLinesY:[-88,-74],gripBand:{y:[-42,8]},cap:{x:[-19,19],y:[8,32]},fingerCentersY:[-35,-23.5,-12,-0.5],fingerBaseX:-28,fingertipX:[24,25,23,21],thumbTip:[11,8],palm:{x:[-50,-8],y:[-46,27]}};
+// Adam 2026-12-09: "kebalik gitu tangannya" — the grip was mirrored against
+// the wrist. The forearm (prop hand 1) enters from screen-right/below, so the
+// wrist, palm mass and finger bases MUST sit on the +x side: back of hand
+// facing camera, fingers wrap across the front right->left with fingertips
+// curling around the left edge, thumb presses the front-left over the cap
+// seam, opposite the finger bases. Palm mass left edge x=8 hides behind body
+// (edge x=18). Fingers/thumb are overlay in this markup because props render
+// AFTER the actor, so contact stays exact whatever the forearm angle is.
+export const TESTPACK={body:{x:[-18,18],y:[-124,32]},window:{x:[-11,11],y:[-98,-60]},resultLinesY:[-88,-74],gripBand:{y:[-42,8]},cap:{x:[-19,19],y:[8,32]},fingerCentersY:[-35,-23.5,-12,-0.5],fingerBaseX:28,fingertipX:[-24,-25,-23,-21],thumbTip:[-11,8],palm:{x:[8,50],y:[-46,27]}};
 function testpackMarkup(opts={}){
  const skin=opts.skin||CAST.adam.skin,shade=opts.shade||CAST.adam.shade,grip=opts.grip!==false;
- const palm=grip?`<path d="M-14 -42 Q-38 -46 -45 -30 Q-50 -8 -44 10 Q-39 26 -22 27 Q-10 27 -8 14 L-8 -30 Q-8 -40 -14 -42Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-44 -24 Q-40 -2 -42 14" fill="none" stroke="${shade}" stroke-width="2" opacity=".5"/>`:'';
+ const palm=grip?`<path d="M14 -42 Q38 -46 45 -30 Q50 -8 44 10 Q39 26 22 27 Q10 27 8 14 L8 -30 Q8 -40 14 -42Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 -24 Q40 -2 42 14" fill="none" stroke="${shade}" stroke-width="2" opacity=".5"/>`:'';
  const body=`<rect x="-18" y="-124" width="36" height="132" rx="9" fill="#fbf7ee" stroke="#637985" stroke-width="3"/><path d="M-12 -116 V0" stroke="#e3dcc9" stroke-width="4" stroke-linecap="round"/>`
   +`<text x="0" y="-107" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#52707e">hCG</text>`
   +`<rect x="-11" y="-98" width="22" height="38" rx="5" fill="#e8f0ec" stroke="#8aa39b" stroke-width="2.5"/><path d="M-8 -88 H8 M-8 -74 H8" stroke="#d81f3e" stroke-width="6.5" stroke-linecap="round"/>`
@@ -139,10 +141,10 @@ function testpackMarkup(opts={}){
   +`<rect x="-19" y="8" width="38" height="24" rx="7" fill="#2470b8" stroke="#174f82" stroke-width="3"/><path d="M-12 13 V27 M-6 13 V27 M0 13 V27 M6 13 V27 M12 13 V27" stroke="#174f82" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M-19 11 H19" stroke="#7db4e2" stroke-width="2.5"/>`;
  if(!grip)return palm+body;
  const fingers=TESTPACK.fingerCentersY.map((cy,i)=>{const tip=TESTPACK.fingertipX[i];
-  return `<path d="M-28 ${cy-5} Q-18 ${cy-6.5} -2 ${cy-6} Q12 ${cy-5.5} 18 ${cy-4} Q${tip} ${cy-1} ${tip-1} ${cy+3} Q${tip-3} ${cy+6} 18 ${cy+5} Q0 ${cy+6.5} -18 ${cy+5.5} Q-28 ${cy+5} -28 ${cy} Q-28 ${cy-5} -28 ${cy-5}Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/>`
-  +`<path d="M-3 ${cy-5.4} Q-1 ${cy} -3 ${cy+5.4} M10 ${cy-5} Q12 ${cy} 10 ${cy+5}" fill="none" stroke="${shade}" stroke-width="2" opacity=".55"/>`
-  +`<ellipse cx="${tip-4}" cy="${cy+1}" rx="3.4" ry="2.6" transform="rotate(28 ${tip-4} ${cy+1})" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;}).join('');
- const thumb=`<path d="M31 30 Q36 16 27 7 Q19 -1 12 3 Q6 7 10 14 Q15 22 22 27 Q27 31 31 30Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="17" cy="8" rx="5" ry="3.5" transform="rotate(-35 17 8)" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;
+  return `<path d="M28 ${cy-5} Q18 ${cy-6.5} 2 ${cy-6} Q-12 ${cy-5.5} -18 ${cy-4} Q${tip} ${cy-1} ${tip+1} ${cy+3} Q${tip+3} ${cy+6} -18 ${cy+5} Q0 ${cy+6.5} 18 ${cy+5.5} Q28 ${cy+5} 28 ${cy} Q28 ${cy-5} 28 ${cy-5}Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/>`
+  +`<path d="M3 ${cy-5.4} Q1 ${cy} 3 ${cy+5.4} M-10 ${cy-5} Q-12 ${cy} -10 ${cy+5}" fill="none" stroke="${shade}" stroke-width="2" opacity=".55"/>`
+  +`<ellipse cx="${tip+4}" cy="${cy+1}" rx="3.4" ry="2.6" transform="rotate(-28 ${tip+4} ${cy+1})" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;}).join('');
+ const thumb=`<path d="M-31 30 Q-36 16 -27 7 Q-19 -1 -12 3 Q-6 7 -10 14 Q-15 22 -22 27 Q-27 31 -31 30Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="-17" cy="8" rx="5" ry="3.5" transform="rotate(35 -17 8)" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;
  return palm+body+fingers+thumb;
 }
 // opts (test only): {skin,shade} for a non-Adam holder, {grip:false} bare pack.
