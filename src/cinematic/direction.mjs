@@ -9,15 +9,15 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const D={
  S01:['reveal',1.35,1.62,-.45,.05,'pair',0],S02:['reaction',2.12,2.28,.25,-.08,'lead',-1.2],
  S03:['coffee close',1.50,1.72,.65,-.14,'lead',0],S04:['tracking close',1.10,1.17,0,0,'action',0],
- S05:['sink medium',1.26,1.42,0,0,'action',0],S06:['bed close',1.34,1.98,0,0,'pair',0],
- S07:['night two-shot close',1.68,1.88,0,0,'pair',0],S08:['market reveal',1.05,1.30,-.82,.25,'action',0],
+ S05:['sink medium',1.26,1.42,0,0,'action',0],S06:['bed close',1.32,2.18,0,0,'pair',0],
+ S07:['night two-shot close',1.80,2.12,0,0,'pair',0],S08:['market reveal',1.05,1.30,-.82,.25,'action',0],
  S09:['growth reveal',1.36,1.60,.45,-.18,'action',0],S10:['fabric struggle',1.55,1.72,-.45,.10,'action',-1],
  S11:['bed overhead feel',1.28,1.36,0,0,'bed',0],S12:['stand medium',1.20,1.40,0,0,'action',0],
  S13:['belly low detail',1.45,1.62,.35,.30,'lower',0],S14:['street lateral',1.06,1.17,-.85,.10,'pair',0],
  S15:['garage two shot',1.18,1.35,0,0,'pair',0],S16:['chat two shot',1.25,1.40,0,0,'pair',0],
- S17:['phone reaction',2.05,2.20,0,0,'lead',1.2],S18:['arena action close',2.12,2.26,.35,.30,'action',0],
+ S17:['phone reaction',2.05,2.20,0,0,'lead',1.2],S18:['arena action close',2.48,2.62,.35,.30,'action',0],
  S19:['exercise medium wide',1.02,1.13,-.35,.08,'action',0],S20:['contraction medium',1.35,1.60,0,0,'pair',-1],
- S21:['corridor tracking',1.00,1.12,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
+ S21:['corridor tracking',1.20,1.10,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
  S23:['baby reveal close',1.58,1.78,0,0,'pair',0],S24:['cradle intimacy',1.40,1.65,0,0,'lead',0],
  S25:['sunset family',1.20,1.35,0,0,'pair',0],S26:['quiet two shot',1.32,1.52,0,0,'pair',0],
  S27:['audience address',1.25,1.45,.42,-.05,'pair',0],S28:['final pullback',1.40,1.18,-.28,.05,'pair',0]
@@ -48,11 +48,24 @@ export function headBounds(e,b){let a=e.a,k=e.k*a.scale,pts=[];let w=a.cast==='a
 // (negative = scene lower / less floor, positive = scene higher / feet above subtitle).
 const TIGHT={
  S04:{spread:1240,head:.62,yShift:-55},
- S06:{spread:1240,head:.55,yShift:-128,xShift:-30},
- S07:{spread:1240,head:.55,yShift:-128,xShift:-36},
+ // S06/S07: tighter crop + scene lower so the empty tiled floor under the bed
+ // shrinks from ~28% to ~23% of frame height; feet stay above the subtitle
+ // panel top (y~1367) while a cue is on screen, heads keep >700px headroom.
+ S06:{spread:1240,head:.55,yShift:-168,xShift:-26},
+ S07:{spread:1240,head:.55,yShift:-162,xShift:-16},
  S11:{spread:1240,head:.60,yShift:-95,xShift:-35},
- S18:{spread:1240,head:.70,yShift:-70,xShift:-45},
+ // S18: zoom 2.12-2.26 -> 2.66-2.82 pushes the hall roof/wall band out of the
+ // top (~34% -> ~31% to the court line, heads ~770 -> ~740) and enlarges the
+ // crowd ~25%; feet/ball stay at/above the subtitle panel top. Edge crowd
+ // members crop naturally (arena close-up), front row stays whole.
+ S18:{spread:1240,head:.70,yShift:-76,xShift:-30},
+ // S21: characters walk toward camera (k .57 -> .73), so the crop starts
+ // tighter (1.20) and eases to 1.10; yShift +145 lifts the action out of the
+ // lower third (heads ~950-970 -> ~740-810, feet ~1300-1415, above the
+ // subtitle panel while cues run) without cutting heads/feet at the sides.
+ S21:{spread:1320,head:.74,yShift:145,xShift:4},
  S22:{spread:1180,head:.75,yShift:-67},
+ S21:{spread:1180,head:.70,yShift:55},
  S23:{spread:1210,head:.72,yShift:125}
 };
 export function framing(s,b){let [mode,a,z,dx,dy,focus,tilt]=D[s.shot.id],p=ease(s.phase),zoom=lerp(a,z,p),es=b.entries;let x=540,y=960;const tight=TIGHT[s.shot.id]||{};

@@ -24,27 +24,32 @@ function pack(p){let progress=ease(p*2.8),a=reveal(p,0,1);let content=`<g transf
 function calendar(p){let month=Math.min(7,1+Math.floor(ease(p)*7)),q=pop((p*7)%1);let body=rect(-130,-130,260,225,24,'#f8efde')+rect(-130,-130,260,59,20,'#ca675b')+txt('BULAN',0,-88,35,ivory,'center')+group(0,40,q,txt(String(month),0,0,112,navy,'center'))+txt('KEHAMILAN',0,75,25,navy,'center');return group(205,215,.62,body,reveal(p,0,1));}
 function chat(p){let content=rect(-325,-200,650,385,36,'#e9e4d8','stroke="#173a35" stroke-width="6"')+rect(-325,-200,650,68,30,'#326d5d')+txt('GRUP BAPAK-BAPAK',-290,-157,35,ivory)+txt('Ilustrasi chat',290,-157,20,ivory,'right');const msgs=[['Pak Rudi','Jadwal futsal kapan?',0.03],['Pak Bimo','Besok kelas senam, Pak.',.30],['Pak Dedi','Ada yang bahas kontraksi?',.57]];msgs.forEach(([name,message,start],i)=>{let a=ease((p-start)/.14);let x=i%2?-235:-295,y=-111+i*90;content+=group(x+(1-a)*40,y,1,rect(0,0,530,77,16,i%2?'#d1efb8':'#fffdf4')+txt(name,18,26,23,'#3c806b')+txt(message,18,61,32,navy),a);});return group(430,350,.82,content,reveal(p,0,1));}
 function povHand(x,y,flip,pat){
- // Real hand resting on the side of the belly: palm, four fanned fingers, thumb, nails.
- let fingers=[[-42,-58,-18,72],[-15,-70,-6,86],[13,-70,6,82],[39,-58,17,68]].map(([fx,fy,rot,len])=>
-  `<g transform="translate(${fx} ${fy}) rotate(${rot})"><rect x="-13" y="${-len}" width="26" height="${len+18}" rx="13" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="${-len+13}" rx="7" ry="10" fill="#f6d9bd"/></g>`).join('');
- let thumb=`<g transform="translate(${flip*-56} 6) rotate(${flip*-52})"><rect x="-12" y="-72" width="24" height="82" rx="12" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="-60" rx="6" ry="9" fill="#f6d9bd"/></g>`;
- return `<g transform="translate(${x} ${y+pat}) rotate(${flip*108}) scale(${flip} 1)">${fingers}${thumb}<ellipse cx="0" cy="0" rx="50" ry="66" fill="#eebd97" stroke="#b9825c" stroke-width="4"/><path d="M-34 -18Q0 -4 34 -20M-30 16Q2 28 32 12" fill="none" stroke="#c98f63" stroke-width="3" opacity=".65"/></g>`;
+ // Real hand cupping the side of the belly: palm pressed onto the dome edge
+ // (palm centre sits inside the silhouette so contact reads, fingers wrap
+ // inward/down along the curve), four fanned fingers, thumb, nails.
+ let fingers=[[-44,-60,-20,78],[-16,-74,-7,92],[14,-74,7,88],[41,-60,19,74]].map(([fx,fy,rot,len])=>
+  `<g transform="translate(${fx} ${fy}) rotate(${rot})"><rect x="-14" y="${-len}" width="28" height="${len+20}" rx="14" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="${-len+14}" rx="8" ry="11" fill="#f6d9bd"/></g>`).join('');
+ let thumb=`<g transform="translate(${flip*-58} 8) rotate(${flip*-54})"><rect x="-13" y="-78" width="26" height="88" rx="13" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/><ellipse cx="0" cy="-65" rx="7" ry="10" fill="#f6d9bd"/></g>`;
+ return `<g transform="translate(${x} ${y+pat}) rotate(${flip*42}) scale(${flip*1.05} 1.05)">${fingers}${thumb}<ellipse cx="0" cy="0" rx="54" ry="70" fill="#eebd97" stroke="#b9825c" stroke-width="4"/><path d="M-36 -20Q0 -5 36 -22M-32 17Q2 30 34 13" fill="none" stroke="#c98f63" stroke-width="3" opacity=".65"/></g>`;
 }
 function povFoot(x,y,rot,flip,lift,wiggle){
  // Foot + sandal peeking out from under the belly: sole, strap, toes that wiggle.
- let toes=[[-44,126,20],[-19,138,17],[4,141,15],[25,137,13],[43,127,11]].map(([tx,ty,r],i)=>
-  `<circle cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4}" r="${r}" fill="#eebd97" stroke="#b9825c" stroke-width="3"/><ellipse cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4-r*.42}" rx="${r*.42}" ry="${r*.3}" fill="#f6d9bd"/>`).join('');
- return `<g transform="translate(${x} ${y-lift}) rotate(${rot}) scale(${flip*(1.22+lift/420)} ${1.22+lift/420})">
- <ellipse cx="6" cy="${168+lift*.7}" rx="96" ry="25" fill="#4a3b30" opacity="${.30-lift/300}"/>
- <path d="M-42 -218L42 -218L38 -142L-38 -142Z" fill="#33566b" stroke="#213d4e" stroke-width="4"/>
- <path d="M-37 -152L37 -152L34 -92Q0 -76 -34 -92Z" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/>
- <ellipse cx="0" cy="48" rx="84" ry="152" fill="#d96f4e" stroke="#8f3f2a" stroke-width="6"/>
- <ellipse cx="0" cy="48" rx="67" ry="134" fill="#e88a63"/>
- <path d="M-37 -96L37 -96C49 -28 53 48 45 106Q0 126 -45 106C-53 48 -49 -28 -37 -96Z" fill="#eebd97" stroke="#b9825c" stroke-width="3"/>
+ // Drawn large (base scale 1.5) so sandal, strap and individual toes read
+ // clearly on both lower sides of the dome; the belly occludes only the
+ // innermost toe/sandal edge.
+ let toes=[[-52,124,24],[-24,140,20],[2,146,18],[27,140,15],[49,128,13]].map(([tx,ty,r],i)=>
+  `<circle cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4}" r="${r}" fill="#eebd97" stroke="#b9825c" stroke-width="3"/><ellipse cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4-r*.42}" rx="${r*.44}" ry="${r*.32}" fill="#f6d9bd"/>`).join('');
+ return `<g transform="translate(${x} ${y-lift}) rotate(${rot}) scale(${flip*(1.08+lift/420)} ${1.08+lift/420})">
+ <ellipse cx="6" cy="${172+lift*.7}" rx="102" ry="26" fill="#4a3b30" opacity="${.30-lift/300}"/>
+ <path d="M-46 -218L46 -218L41 -142L-41 -142Z" fill="#33566b" stroke="#213d4e" stroke-width="4"/>
+ <path d="M-40 -152L40 -152L37 -92Q0 -74 -37 -92Z" fill="#e8b98f" stroke="#b9825c" stroke-width="3"/>
+ <ellipse cx="0" cy="48" rx="92" ry="160" fill="#d96f4e" stroke="#8f3f2a" stroke-width="6"/>
+ <ellipse cx="0" cy="48" rx="74" ry="141" fill="#e88a63"/>
+ <path d="M-40 -96L40 -96C53 -28 57 48 49 108Q0 130 -49 108C-57 48 -53 -28 -40 -96Z" fill="#eebd97" stroke="#b9825c" stroke-width="3"/>
  ${toes}
- <path d="M-60 58Q0 14 60 58L54 92Q0 50 -54 92Z" fill="#2e7f86" stroke="#1d565c" stroke-width="4"/>
- <path d="M-52 66Q0 30 52 66" fill="none" stroke="#7fc4c9" stroke-width="5" opacity=".8"/>
- <circle cx="0" cy="104" r="11" fill="#2e7f86" stroke="#1d565c" stroke-width="3"/></g>`;
+ <path d="M-72 50Q0 -2 72 50L64 98Q0 46 -64 98Z" fill="#2e7f86" stroke="#1d565c" stroke-width="4"/>
+ <path d="M-62 60Q0 16 62 60" fill="none" stroke="#7fc4c9" stroke-width="6" opacity=".8"/>
+ <circle cx="0" cy="110" r="12" fill="#2e7f86" stroke="#1d565c" stroke-width="3"/></g>`;
 }
 function shoePOV(p){
  // First-person insert with a HARD CUT in/out (opacity 0/1, no dissolve ghosting).
@@ -57,10 +62,12 @@ function shoePOV(p){
  let bob=Math.sin(q*Math.PI*6)*7*(0.4+0.6*Math.abs(look));
  let breath=1+Math.sin(q*Math.PI*5)*.012;
  let sway=track(q,[[0,0],[.34,-16],[.57,16],[.8,-7],[1,0]]);
- let lx=track(q,[[0,208],[.18,208],[.34,152],[.48,192],[.62,168],[.82,202],[1,206]]);
- let ly=track(q,[[0,1280],[.34,1316],[.48,1290],[.82,1302],[1,1296]]);
- let rx=track(q,[[0,872],[.44,872],[.60,930],[.74,896],[.88,882],[1,876]]);
- let ry=track(q,[[0,1280],[.60,1318],[.74,1292],[1,1296]]);
+ // Feet sit low and outboard (settle x=168/912, symmetric about 540) so the
+ // enlarged sandals + toes clear the round dome on both lower sides.
+ let lx=track(q,[[0,242],[.18,242],[.34,200],[.48,232],[.62,214],[.82,238],[1,242]]);
+ let ly=track(q,[[0,1425],[.34,1460],[.48,1434],[.82,1442],[1,1430]]);
+ let rx=track(q,[[0,838],[.44,838],[.60,880],[.74,848],[.88,842],[1,838]]);
+ let ry=track(q,[[0,1425],[.60,1462],[.74,1436],[1,1430]]);
  let liftL=Math.max(0,Math.sin(q*Math.PI*4.4))*22*(q>.14&&q<.72?1:.35);
  let liftR=Math.max(0,Math.sin(q*Math.PI*4.4+Math.PI))*22*(q>.4&&q<.9?1:.35);
  let pat=track(q,[[0,0],[.62,0],[.70,14],[.78,0],[.86,10],[.94,0],[1,0]]);
@@ -77,13 +84,15 @@ function shoePOV(p){
  // Forearms, then legs/feet: the belly dome drawn next occludes the inner
  // half of each foot, so each sandal is only partly visible at its lower sides.
  body+=`<path d="M70 1960L118 1560" stroke="#52788d" stroke-width="104" stroke-linecap="round"/><path d="M1010 1960L962 1560" stroke="#52788d" stroke-width="104" stroke-linecap="round"/>`;
- body+=`<path d="M118 1590L216 1218" stroke="#e8b98f" stroke-width="66" stroke-linecap="round"/><path d="M962 1590L864 1218" stroke="#e8b98f" stroke-width="66" stroke-linecap="round"/>`;
- // Forearms from the lower corners (sleeve then skin), hands land on the belly.
+ // Forearm skin runs to the wrist at the dome edge so hand contact is unbroken.
+ body+=`<path d="M118 1590L234 1298" stroke="#e8b98f" stroke-width="70" stroke-linecap="round"/><path d="M962 1590L846 1298" stroke="#e8b98f" stroke-width="70" stroke-linecap="round"/>`;
  body+=povFoot(lx+sx*.35,ly+bob,track(q,[[0,-7],[.34,-21],[.6,-12],[1,-10]]),1,liftL,q*34);
  body+=povFoot(rx+sx*.35,ry-bob,track(q,[[0,7],[.6,21],[.82,12],[1,10]]),-1,liftR,q*34+2.4);
- // Breathing, swaying belly dome.
- body+=`<g transform="translate(${540+sway} ${1180+bob}) scale(${breath} ${2-breath}) translate(-540 -1180)"><path d="M282 1920L252 1520C224 1196 338 902 540 902C742 902 856 1196 828 1520L798 1920Z" fill="url(#p06-belly)" stroke="#3b5768" stroke-width="7"/><path d="M196 1246Q540 966 884 1246" fill="none" stroke="#d7e4e9" stroke-width="8" opacity=".4"/><path d="M300 1420Q540 1280 780 1420" fill="none" stroke="#41667c" stroke-width="6" opacity=".35"/><path d="M252 1618Q540 1712 828 1618" fill="none" stroke="#41667c" stroke-width="7" opacity=".45"/><path d="M330 1470Q386 1526 372 1596M750 1470Q694 1526 708 1596" fill="none" stroke="#41667c" stroke-width="5" opacity=".35"/><ellipse cx="408" cy="1086" rx="150" ry="86" fill="#ffffff" opacity=".14" transform="rotate(-18 408 1086)"/></g>`;
- body+=povHand(262+sway,1172+bob,1,0)+povHand(818+sway,1172-bob,-1,pat);
+ // Breathing, swaying belly: round and symmetric about x=540 (widest ~720px
+ // at y~1200, top y=888) instead of the old tall oval; shirt tapers below.
+ body+=`<g transform="translate(${540+sway} ${1180+bob}) scale(${breath} ${2-breath}) translate(-540 -1180)"><path d="M238 1920L205 1560C140 1380 128 1240 168 1108C220 935 370 872 540 872C710 872 860 935 912 1108C952 1240 940 1380 875 1560L842 1920Z" fill="url(#p06-belly)" stroke="#3b5768" stroke-width="7"/><path d="M214 1226Q540 952 866 1226" fill="none" stroke="#d7e4e9" stroke-width="8" opacity=".4"/><path d="M240 1376Q540 1236 840 1376" fill="none" stroke="#41667c" stroke-width="6" opacity=".35"/><path d="M292 1624Q540 1718 788 1624" fill="none" stroke="#41667c" stroke-width="7" opacity=".45"/><path d="M338 1462Q392 1522 380 1596M742 1462Q688 1522 700 1596" fill="none" stroke="#41667c" stroke-width="5" opacity=".35"/><ellipse cx="398" cy="1046" rx="162" ry="88" fill="#ffffff" opacity=".14" transform="rotate(-18 398 1046)"/></g>`;
+ // Palms pressed onto both dome sides (centres inside the silhouette).
+ body+=povHand(300+sway,1252+bob,1,0)+povHand(780+sway,1252-bob,-1,pat);
  body+=headline('POV: cari sandal',540,300,58,gold);
  return `<g id="p06-pov-sandal">${body}</g>`;
 }
@@ -103,8 +112,18 @@ function foreground(id){
  const edge='#142c38';
  switch(id){
   case 'S04':return `<g id="fg-door"><rect x="1022" width="58" height="1920" fill="${edge}" opacity=".30"/><rect x="1014" width="8" height="1920" fill="${edge}" opacity=".45"/><path d="M0 470H66L58 1010Q28 1042 0 1014Z" fill="#2e7f86" opacity=".38"/><path d="M0 560H62M0 920H59" stroke="#bfe3e6" stroke-width="7" opacity=".35"/></g>`;
-  case 'S06':case 'S07':case 'S11':return `<g id="fg-night"><path d="M0 0H48C34 420 52 900 32 1320C24 1560 36 1760 26 1920H0Z" fill="#101d33" opacity=".42"/><path d="M16 0C8 500 24 1100 12 1920" fill="none" stroke="#2c4470" stroke-width="10" opacity=".5"/><g opacity=".34" fill="#0d1830"><path d="M28 1640L74 1508H168L214 1640Z"/><rect x="114" y="1640" width="14" height="180"/><rect x="0" y="1818" width="252" height="102"/></g></g>`;
-  case 'S18':return `<g id="fg-crowd" fill="#12333a"><g opacity=".52"><circle cx="66" cy="1852" r="92"/><path d="M-60 1920Q66 1796 192 1920Z"/><circle cx="1018" cy="1864" r="100"/><path d="M884 1920Q1018 1788 1152 1920Z"/></g><g opacity=".26"><circle cx="212" cy="1952" r="72"/><circle cx="866" cy="1960" r="66"/></g><rect x="1058" y="300" width="7" height="900" opacity=".35"/><path d="M1065 306L1002 344L1065 384Z" fill="#ed8065" opacity=".55"/></g>`;
+  case 'S11':return `<g id="fg-night"><path d="M0 0H48C34 420 52 900 32 1320C24 1560 36 1760 26 1920H0Z" fill="#101d33" opacity=".42"/><path d="M16 0C8 500 24 1100 12 1920" fill="none" stroke="#2c4470" stroke-width="10" opacity=".5"/><g opacity=".34" fill="#0d1830"><path d="M28 1640L74 1508H168L214 1640Z"/><rect x="114" y="1640" width="14" height="180"/><rect x="0" y="1818" width="252" height="102"/></g></g>`;
+  // S06/S07: curtains both edges, hanging lamp + picture frame fill the upper
+  // wall, bedside table/lamp and slippers fill the floor corners. Everything
+  // sits outside the subtitle panel (x~90..990, y~1367..1532) or below it.
+  case 'S06':case 'S07':return `<g id="fg-night"><path d="M0 0H52C38 420 56 900 36 1320C28 1560 40 1760 30 1920H0Z" fill="#101d33" opacity=".42"/><path d="M18 0C10 500 26 1100 14 1920" fill="none" stroke="#2c4470" stroke-width="10" opacity=".5"/><path d="M1080 0H1032C1044 420 1028 900 1046 1320C1052 1560 1042 1760 1050 1920H1080Z" fill="#101d33" opacity=".38"/><g opacity=".30"><rect x="884" y="196" width="150" height="196" rx="8" fill="#0d1830"/><rect x="900" y="212" width="118" height="164" rx="6" fill="#27406e"/><circle cx="959" cy="268" r="26" fill="#d9c9ae" opacity=".8"/><path d="M900 376L946 318L982 352L1004 330L1018 376Z" fill="#16294d"/></g><g opacity=".34" fill="#0d1830"><path d="M28 1640L74 1508H168L214 1640Z"/><rect x="114" y="1640" width="14" height="180"/><rect x="0" y="1818" width="252" height="102"/><rect x="896" y="1688" width="184" height="232"/><rect x="920" y="1720" width="136" height="64" rx="8" fill="#1b2c4f"/><circle cx="988" cy="1752" r="8" fill="#d8b878"/></g><g opacity=".5"><ellipse cx="330" cy="1846" rx="74" ry="24" fill="#7a4a5e"/><ellipse cx="462" cy="1872" rx="74" ry="24" fill="#7a4a5e"/><path d="M292 1838Q330 1806 368 1838M424 1864Q462 1832 500 1864" fill="none" stroke="#c98aa0" stroke-width="9"/></g></g>`;
+  // S18: bigger spectator silhouettes fill the lower court, bunting + banner
+  // edges fill the hall roof corners (below HUD, clear of the crowd/action).
+  case 'S18':return `<g id="fg-crowd" fill="#12333a"><g opacity=".55"><circle cx="58" cy="1826" r="112"/><path d="M-84 1920Q58 1772 200 1920Z"/><circle cx="1026" cy="1840" r="120"/><path d="M872 1920Q1026 1764 1180 1920Z"/></g><g opacity=".28"><circle cx="226" cy="1946" r="84"/><circle cx="848" cy="1956" r="76"/></g><g opacity=".5"><path d="M0 208Q180 292 360 224" fill="none" stroke="#12333a" stroke-width="6"/><path d="M42 232L84 246L58 292Z" fill="#ed8065"/><path d="M132 254L174 260L152 306Z" fill="#ffcf72"/><path d="M224 252L266 246L250 294Z" fill="#2e7f86"/><path d="M1080 208Q900 292 720 224" fill="none" stroke="#12333a" stroke-width="6"/><path d="M1038 232L996 246L1022 292Z" fill="#2e7f86"/><path d="M948 254L906 260L928 306Z" fill="#ed8065"/><path d="M856 252L814 246L830 294Z" fill="#ffcf72"/></g><rect x="1058" y="300" width="7" height="900" opacity=".35"/><path d="M1065 306L1002 344L1065 384Z" fill="#ed8065" opacity=".55"/></g>`;
+  // S21: near door frames/pillars at both edges + bench silhouettes in the
+  // lower corners give corridor depth; narrow/translucent so heads, feet and
+  // the subtitle panel stay clear.
+  case 'S21':return `<g id="fg-corridor"><g opacity=".34" fill="#1d4a52"><path d="M0 0H40L30 1920H0Z"/><path d="M1080 0H1040L1050 1920H1080Z"/></g><g opacity=".30" fill="#17323e"><rect x="40" y="560" width="10" height="760"/><rect x="1030" y="560" width="10" height="760"/><rect x="0" y="986" width="86" height="16" rx="8"/><rect x="994" y="986" width="86" height="16" rx="8"/></g><g opacity=".36" fill="#1d4a52"><rect x="0" y="1696" width="238" height="34" rx="10"/><rect x="18" y="1730" width="20" height="120"/><rect x="196" y="1730" width="20" height="120"/><rect x="842" y="1696" width="238" height="34" rx="10"/><rect x="862" y="1730" width="20" height="120"/><rect x="1042" y="1730" width="20" height="120"/></g></g>`;
   case 'S22':case 'S23':return `<g id="fg-ward"><path d="M0 0H52C38 480 58 1100 40 1920H0Z" fill="#1d4a52" opacity=".34"/><g opacity=".36" stroke="#17323e" fill="#17323e"><rect x="1058" y="330" width="7" height="1180" stroke="none"/><path d="M1028 330H1092" stroke-width="7"/><rect x="1016" y="344" width="46" height="118" rx="14" fill="#bfe0e4" stroke="none" opacity=".8"/></g></g>`;
   default:return '';
  }
