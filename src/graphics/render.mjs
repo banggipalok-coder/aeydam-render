@@ -33,7 +33,7 @@ function povHand(x,y,flip,pat){
   const d=`M${fx} ${fy} Q${(fx+jx)/2} ${(fy+jy)/2} ${jx.toFixed(1)} ${jy.toFixed(1)} Q${(jx+tx)/2} ${(jy+ty)/2} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
   return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/><ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${w*.30}" ry="${w*.40}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f6d9bd" stroke="${shade}" stroke-width="2"/>`;};
  const fingers=fing(-40,-46,-24,104,25,-16)+fing(-14,-56,-8,122,26,-10)+fing(14,-56,8,116,26,10)+fing(40,-46,24,96,23,16);
- const thumb=fing(flip*-48,26,flip*-58,92,27,flip*20);
+ const thumb=fing(flip*48,26,flip*58,92,27,-flip*20); // thumb medial, not mirrored
  const palm=`<path d="M-52 58 Q-62 -6 -40 -44 Q-18 -66 8 -62 Q44 -56 54 -18 Q60 30 40 62 Q14 84 -16 78 Q-44 74 -52 58Z" fill="${skin}" stroke="${shade}" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -18Q2 -2 36 -20M-30 24Q4 38 32 20" fill="none" stroke="#c98f63" stroke-width="3.5" opacity=".6"/>`;
  return `<g transform="translate(${x} ${y+pat}) rotate(${flip*38}) scale(${flip} 1)">${fingers}${thumb}${palm}</g>`;
 }
@@ -42,7 +42,7 @@ function povFoot(x,y,rot,flip,lift,wiggle){
  // Drawn large (base scale 1.5) so sandal, strap and individual toes read
  // clearly on both lower sides of the dome; the belly occludes only the
  // innermost toe/sandal edge.
- let toes=[[-52,124,24],[-24,140,20],[2,146,18],[27,140,15],[49,128,13]].map(([tx,ty,r],i)=>
+ let toes=[[52,124,24],[24,140,20],[-2,146,18],[-27,140,15],[-49,128,13]].map(([tx,ty,r],i)=>
   `<circle cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4}" r="${r}" fill="#eebd97" stroke="#b9825c" stroke-width="3"/><ellipse cx="${tx}" cy="${ty+Math.sin(wiggle+i*1.1)*4-r*.42}" rx="${r*.44}" ry="${r*.32}" fill="#f6d9bd"/>`).join('');
  return `<g transform="translate(${x} ${y-lift}) rotate(${rot}) scale(${flip*(1.08+lift/420)} ${1.08+lift/420})">
  <ellipse cx="6" cy="${172+lift*.7}" rx="102" ry="26" fill="#4a3b30" opacity="${.30-lift/300}"/>
