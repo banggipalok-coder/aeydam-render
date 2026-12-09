@@ -103,7 +103,7 @@ function finger(x,y,ang,len,w,p,curl=0,nail=true){
  +`<path d="${d1}" fill="none" stroke="${p.skin}" stroke-width="${w}" stroke-linecap="round"/>`
  +`<path d="${d2}" fill="none" stroke="${p.skin}" stroke-width="${(w*.82).toFixed(1)}" stroke-linecap="round"/>`
  +`<path d="M${(jx-w*.30).toFixed(1)} ${jy.toFixed(1)} Q${jx.toFixed(1)} ${(jy+1.4).toFixed(1)} ${(jx+w*.30).toFixed(1)} ${jy.toFixed(1)}" fill="none" stroke="${p.shade}" stroke-width="1.3" opacity=".4"/>`
- +(nail?`<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${(w*.26).toFixed(1)}" ry="${(w*.34).toFixed(1)}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f7dcc6" stroke="${p.shade}" stroke-width="1"/>`:'');
+ +(nail?`<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${(w*.21).toFixed(1)}" ry="${(w*.27).toFixed(1)}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f7dcc6" stroke="${p.shade}" stroke-width="1"/>`:'');
 }
 export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
  // Adam 2026-12-10: "tangan memegang kurang smooth, kelihatan nonhuman".
@@ -113,10 +113,13 @@ export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
  // tapered palm with thenar mound, wrist blends into forearm (no ring),
  // slight constant wrist bend per gesture so the hand is not a rigid
  // extension of the forearm line.
- const palm=`<path d="M-11 -8 Q-15 8 -12 22 Q-9 34 0 35 Q10 34 13 22 Q15 8 11 -8 Q5 -13 0 -13 Q-6 -13 -11 -8Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`
- +`<path d="M${side*10} -4 Q${side*4} 10 ${side*7} 24" fill="none" stroke="${p.shade}" stroke-width="1.8" opacity=".35"/>`
- +`<path d="M-8 14 Q0 20 8 14" fill="none" stroke="${p.shade}" stroke-width="1.5" opacity=".28"/>`;
- const wrist=`<path d="M-10 -16 Q0 -19 10 -16 L11 -4 Q0 -8 -11 -4Z" fill="${p.skin}"/>`;
+ // Palm wider/rounder and fingers thicker+shorter+closer than the previous
+ // pass: thin separated fingers on a long palm read as nonhuman claws,
+ // especially palm-up on the belly (S09/S10).
+ const palm=`<path d="M-12 -9 Q-17 6 -14 20 Q-11 33 0 34 Q11 33 14 20 Q17 6 12 -9 Q6 -14 0 -14 Q-6 -14 -12 -9Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`
+ +`<path d="M${side*11} -5 Q${side*5} 9 ${side*8} 23" fill="none" stroke="${p.shade}" stroke-width="1.8" opacity=".35"/>`
+ +`<path d="M-8 13 Q0 19 8 13" fill="none" stroke="${p.shade}" stroke-width="1.5" opacity=".25"/>`;
+ const wrist=`<path d="M-10 -16 Q0 -19 10 -16 L12 -4 Q0 -8 -12 -4Z" fill="${p.skin}"/>`;
  let body='',bend=0;
  if(gesture==='grip'){
   const bumps=[-10,-3.4,3.4,10].map((x,i)=>`<path d="M${x-4.2} 20 Q${x-4.6} ${31+(i%2)*2} ${x} ${33+(i%2)*2} Q${x+4.6} ${31+(i%2)*2} ${x+4.2} 20 Q${x} 15.5 ${x-4.2} 20Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2" stroke-linejoin="round"/>`).join('');
@@ -126,9 +129,9 @@ export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
  }else if(gesture==='open'){
   // Open/cradle palm: fingers together-ish, gently cupped (curl 20-30deg
   // toward palm centre), thumb diagonal and close, never splayed starfish.
-  body=finger(-10,27,-11,26,8.4,p,24)+finger(-3.4,30,-3,31,8.8,p,20)+finger(3.4,30,3,29,8.8,p,23)+finger(10,27,11,23,7.8,p,30)+palm+finger(side*11,0,side*42,27,10,p,-side*30);bend=10;
+  body=finger(-9.5,26,-8,23,9.4,p,26)+finger(-3.2,29,-2,27,9.8,p,21)+finger(3.2,29,2,25,9.8,p,24)+finger(9.5,26,8,20,8.8,p,32)+palm+finger(side*12,-1,side*40,27,11,p,-side*32);bend=10;
  }else{ // relaxed: soft natural curl, fingers resting together
-  body=finger(-10,27,-5,25,8.4,p,40)+finger(-3.4,30,-1,29,8.8,p,37)+finger(3.4,30,2,27,8.8,p,41)+finger(10,27,6,21,7.8,p,47)+palm+finger(side*11,0,side*40,26,9.8,p,-side*36);bend=7;
+  body=finger(-9.5,26,-4,22,9.4,p,42)+finger(-3.2,29,-1,26,9.8,p,38)+finger(3.2,29,2,24,9.8,p,42)+finger(9.5,26,5,19,8.8,p,49)+palm+finger(side*12,-1,side*38,26,10.8,p,-side*36);bend=7;
  }
  return `<g data-hand="rig" transform="translate(${fmt(pt)}) rotate(${(angle+bend).toFixed(1)}) scale(${(scale*.94).toFixed(3)})">${wrist}${body}</g>`;
 }
@@ -165,7 +168,20 @@ export function renderActor(a,id='actor'){
  // facing; side = full profile bulge (unchanged).
  const frontWidth=half+15+b*(a.view==='front'?38:side?53:34),bulge=b*(side?74:a.view==='front'?0:26),backWidth=half+15+b*(a.view==='front'?38:side?15:20),front=frontWidth+bulge;
  const torsoPath=`M${-half} -205 Q${-half-22} -180 ${-half-15} -133 Q${-backWidth} -78 ${-backWidth} -25 Q${-backWidth+6} 16 0 17 Q${front-6} 17 ${front} -36 Q${front+4} -103 ${half+11} -158 Q${half+14} -192 ${half} -205 Q0 -222 ${-half} -205Z`;
- const torso=`<g transform="translate(${fmt(a.hip)}) rotate(${a.lean})"><defs><linearGradient id="${id}-shirt" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="${p.shirtLight}"/><stop offset=".65" stop-color="${p.shirt}"/><stop offset="1" stop-color="${p.shirt}"/></linearGradient></defs><path d="M-29 -241 Q0 -253 29 -241 L31 -193 Q0 -174 -31 -193Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="3"/><path d="${torsoPath}" fill="url(#${id}-shirt)" stroke="#37414b" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -205 Q0 -177 34 -205" fill="none" stroke="#e9e2d2" stroke-width="5" opacity=".65"/><path d="M${-backWidth+13} -8 Q0 ${12+b*3} ${front-12} -10" stroke="#26384a" stroke-width="4" opacity=".32" fill="none"/>${b>.05?`<path d="M${-backWidth*.72} -96 Q0 ${-150-b*8} ${front*.72} -96" fill="none" stroke="#fff" stroke-width="5" opacity=".16"/><path d="M${front-19} -47 Q${front-28} -18 ${front-48} -12" fill="none" stroke="#263746" stroke-width="3" opacity=".24"/>`:''}${a.cast==='adam'?'<path d="M-47 -165 L-34 -187 L-21 -165 M-42 -173 H-26" stroke="#d2ae64" stroke-width="4" fill="none" stroke-linejoin="round"/>':''}${a.cast==='clinician'?'<path d="M28 -176 H57 V-149 H28Z" fill="#eef5ee"/><path d="M36 -163 H49 M42 -169 V-157" stroke="#4a929a" stroke-width="3"/>':''}</g>`;
+ // LOGO 'A' RULE (Adam 2026-12-10: "A nya di belakang atau di muka, ada yang
+ // di belakang ada yang di muka jadi aneh keliatan kebalik badannya"): the A
+ // lives ONLY on the front of Adam's chest. Root cause: it was drawn
+ // unconditionally at local x=-34; in side/profile view local -x is the BACK
+ // (belly/front bulges +x), so the logo sat on his back, and facing=-1
+ // mirrored it to the other chest. Now view state decides: front = chest,
+ // counter-mirrored so it always reads upright on the same (viewer-left)
+ // chest; threequarter = on the front (+x) chest, foreshortened; side /
+ // profile / back = NO logo at all (chest not visible). POV belly insert
+ // (graphics/render.mjs) likewise carries no logo.
+ const logoA=a.cast!=='adam'||a.view==='side'?'':a.view==='front'
+  ?`<g data-logo="A-front" transform="translate(${a.facing*-34} -176) scale(${a.facing} 1)"><path d="M-13 11 L0 -11 L13 11 M-7.5 3 H7.5" stroke="#d2ae64" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`
+  :`<g data-logo="A-threequarter" transform="translate(17 -176) scale(.62 1) skewY(-3)"><path d="M-13 11 L0 -11 L13 11 M-7.5 3 H7.5" stroke="#d2ae64" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`;
+ const torso=`<g transform="translate(${fmt(a.hip)}) rotate(${a.lean})"><defs><linearGradient id="${id}-shirt" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="${p.shirtLight}"/><stop offset=".65" stop-color="${p.shirt}"/><stop offset="1" stop-color="${p.shirt}"/></linearGradient></defs><path d="M-29 -241 Q0 -253 29 -241 L31 -193 Q0 -174 -31 -193Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="3"/><path d="${torsoPath}" fill="url(#${id}-shirt)" stroke="#37414b" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -205 Q0 -177 34 -205" fill="none" stroke="#e9e2d2" stroke-width="5" opacity=".65"/><path d="M${-backWidth+13} -8 Q0 ${12+b*3} ${front-12} -10" stroke="#26384a" stroke-width="4" opacity=".32" fill="none"/>${b>.05?`<path d="M${-backWidth*.72} -96 Q0 ${-150-b*8} ${front*.72} -96" fill="none" stroke="#fff" stroke-width="5" opacity=".16"/><path d="M${front-19} -47 Q${front-28} -18 ${front-48} -12" fill="none" stroke="#263746" stroke-width="3" opacity=".24"/>`:''}${logoA}${a.cast==='clinician'?'<path d="M28 -176 H57 V-149 H28Z" fill="#eef5ee"/><path d="M36 -163 H49 M42 -169 V-157" stroke="#4a929a" stroke-width="3"/>':''}</g>`;
  const h=a.cast==='adam'?adamHead(a.view,a.expression,a.blink,a.look,id+'-head'):newHead(p,a.expression,a.blink,a.look,a.view,id+'-head');
  const head=`<g data-part="head" transform="translate(${a.neck[0]} ${a.neck[1]+18}) rotate(${a.lean+a.headTilt}) scale(${a.cast==='adam'?0.80:0.77})">${h}</g>`;
  const leg=a.legs.map((l,i)=>{
@@ -182,7 +198,7 @@ export function renderActor(a,id='actor'){
   // segments flares elbows into wide akimbo triangles (reversed/scary).
   const mid=mul(add(l0.root,l0.end),.5),joint=add(l0.joint,mul(sub(mid,l0.joint),a.view==='side'?.15:.40));
   const l={...l0,joint};const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.gestures[i];
-  const cuff=add(l.joint,mul(v,.52)),skinStart=add(l.joint,mul(v,.58));
+  const cuff=add(l.joint,mul(v,.66)),skinStart=add(l.joint,mul(v,.71)); // longer sleeve: bare forearm was so long the hand read detached/nonhuman
   // ONE hand per arm (Adam 2026-12-09: "tangan sebelahnya double jadi
   // serem"): when a prop overlay draws the gripping hand (test/cup/phone/
   // mango), or the caller draws hands over a baby bundle (hideHands), the
