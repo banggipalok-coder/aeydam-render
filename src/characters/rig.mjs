@@ -93,31 +93,44 @@ function limb(ik,color,edge,w){return line([ik.root,ik.joint,ik.end],edge,w+5)+l
 // angled capsule on the anatomical side (side=-1 left hand, +1 right hand in
 // actor-local space). No mitten blobs, no stacked rectangles.
 function finger(x,y,ang,len,w,p,curl=0,nail=true){
- const a=ang*Math.PI/180,seg1=len*.58,seg2=len*.42;
+ const a=ang*Math.PI/180,seg1=len*.56,seg2=len*.44;
  const jx=x+Math.sin(a)*seg1,jy=y+Math.cos(a)*seg1;
  const a2=a+curl*Math.PI/180,tx=jx+Math.sin(a2)*seg2,ty=jy+Math.cos(a2)*seg2;
- const path=`M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+jx)/2).toFixed(1)} ${((y+jy)/2).toFixed(1)} ${jx.toFixed(1)} ${jy.toFixed(1)} Q${((jx+tx)/2).toFixed(1)} ${((jy+ty)/2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
- return `<path d="${path}" fill="none" stroke="${p.shade}" stroke-width="${w+2.6}" stroke-linecap="round"/>`
- +`<path d="${path}" fill="none" stroke="${p.skin}" stroke-width="${w}" stroke-linecap="round"/>`
- +`<path d="M${(jx-w*.32).toFixed(1)} ${jy.toFixed(1)} Q${jx.toFixed(1)} ${(jy+1.6).toFixed(1)} ${(jx+w*.32).toFixed(1)} ${jy.toFixed(1)}" fill="none" stroke="${p.shade}" stroke-width="1.6" opacity=".55"/>`
- +(nail?`<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${(w*.30).toFixed(1)}" ry="${(w*.40).toFixed(1)}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f7dcc6" stroke="${p.shade}" stroke-width="1.2"/>`:'');
+ const d1=`M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+jx)/2+Math.sin(a)*1.5).toFixed(1)} ${((y+jy)/2+Math.cos(a)*1.5).toFixed(1)} ${jx.toFixed(1)} ${jy.toFixed(1)}`;
+ const d2=`M${jx.toFixed(1)} ${jy.toFixed(1)} Q${((jx+tx)/2).toFixed(1)} ${((jy+ty)/2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+ return `<path d="${d1}" fill="none" stroke="${p.shade}" stroke-width="${w+2.4}" stroke-linecap="round"/>`
+ +`<path d="${d2}" fill="none" stroke="${p.shade}" stroke-width="${w*.82+2.2}" stroke-linecap="round"/>`
+ +`<path d="${d1}" fill="none" stroke="${p.skin}" stroke-width="${w}" stroke-linecap="round"/>`
+ +`<path d="${d2}" fill="none" stroke="${p.skin}" stroke-width="${(w*.82).toFixed(1)}" stroke-linecap="round"/>`
+ +`<path d="M${(jx-w*.30).toFixed(1)} ${jy.toFixed(1)} Q${jx.toFixed(1)} ${(jy+1.4).toFixed(1)} ${(jx+w*.30).toFixed(1)} ${jy.toFixed(1)}" fill="none" stroke="${p.shade}" stroke-width="1.3" opacity=".4"/>`
+ +(nail?`<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${(w*.26).toFixed(1)}" ry="${(w*.34).toFixed(1)}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f7dcc6" stroke="${p.shade}" stroke-width="1"/>`:'');
 }
 export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
- const palm=`<path d="M-13 -6 Q-17 12 -14 26 Q-11 38 0 39 Q12 38 15 25 Q17 10 13 -6 Q6 -11 0 -11 Q-7 -11 -13 -6Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.4" stroke-linejoin="round"/>`;
- const wrist=`<path d="M-11 -14 Q0 -18 11 -14 L12 -2 Q0 -6 -12 -2Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`;
- let body='';
+ // Adam 2026-12-10: "tangan memegang kurang smooth, kelihatan nonhuman".
+ // Root causes: straight splayed fingers, thumb sticking out at 57deg,
+ // flat rectangular palm, hard wrist ring. Now: fingers shorter with real
+ // curl toward the palm, thumb resting diagonally across the palm edge,
+ // tapered palm with thenar mound, wrist blends into forearm (no ring),
+ // slight constant wrist bend per gesture so the hand is not a rigid
+ // extension of the forearm line.
+ const palm=`<path d="M-11 -8 Q-15 8 -12 22 Q-9 34 0 35 Q10 34 13 22 Q15 8 11 -8 Q5 -13 0 -13 Q-6 -13 -11 -8Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`
+ +`<path d="M${side*10} -4 Q${side*4} 10 ${side*7} 24" fill="none" stroke="${p.shade}" stroke-width="1.8" opacity=".35"/>`
+ +`<path d="M-8 14 Q0 20 8 14" fill="none" stroke="${p.shade}" stroke-width="1.5" opacity=".28"/>`;
+ const wrist=`<path d="M-10 -16 Q0 -19 10 -16 L11 -4 Q0 -8 -11 -4Z" fill="${p.skin}"/>`;
+ let body='',bend=0;
  if(gesture==='grip'){
-  // Fist: four curled finger bumps across the front, thumb locked over them.
-  const bumps=[-11,-3.7,3.7,11].map((x,i)=>`<path d="M${x-4.6} 22 Q${x-5} ${34+(i%2)*2} ${x} ${36+(i%2)*2} Q${x+5} ${34+(i%2)*2} ${x+4.6} 22 Q${x} 17 ${x-4.6} 22Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`).join('');
-  body=palm+bumps+finger(side*13,6,side*58,30,10.5,p,-side*38);
+  const bumps=[-10,-3.4,3.4,10].map((x,i)=>`<path d="M${x-4.2} 20 Q${x-4.6} ${31+(i%2)*2} ${x} ${33+(i%2)*2} Q${x+4.6} ${31+(i%2)*2} ${x+4.2} 20 Q${x} 15.5 ${x-4.2} 20Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2" stroke-linejoin="round"/>`).join('');
+  body=palm+bumps+finger(side*11,4,side*46,27,10,p,-side*44);bend=-6;
  }else if(gesture==='point'){
-  body=palm+finger(-8,30,-7,20,8.6,p,118)+finger(0,32,0,34,9,p,4)+finger(8,30,8,19,8.6,p,122)+finger(14,24,20,15,7.6,p,126)+finger(side*13,4,side*52,26,10,p,-side*30);
+  body=palm+finger(-7,27,-6,18,8.2,p,128)+finger(0,29,0,31,8.6,p,10)+finger(7,27,7,17,8.2,p,132)+finger(12,21,16,13,7.2,p,136)+finger(side*11,2,side*44,24,9.6,p,-side*40);bend=4;
  }else if(gesture==='open'){
-  body=finger(-12,30,-19,30,8.8,p,7)+finger(-4,34,-6,37,9.2,p,5)+finger(4,34,6,35,9.2,p,6)+finger(12,30,19,27,8.2,p,9)+palm+finger(side*13,2,side*57,30,10.4,p,-side*14);
- }else{ // relaxed: fingers together, gentle natural curl, thumb resting
-  body=finger(-11,30,-6,29,8.8,p,26)+finger(-3.7,33,-2,34,9.2,p,24)+finger(3.7,33,2,32,9.2,p,27)+finger(11,30,7,25,8.2,p,32)+palm+finger(side*13,2,side*48,28,10.2,p,-side*24);
+  // Open/cradle palm: fingers together-ish, gently cupped (curl 20-30deg
+  // toward palm centre), thumb diagonal and close, never splayed starfish.
+  body=finger(-10,27,-11,26,8.4,p,24)+finger(-3.4,30,-3,31,8.8,p,20)+finger(3.4,30,3,29,8.8,p,23)+finger(10,27,11,23,7.8,p,30)+palm+finger(side*11,0,side*42,27,10,p,-side*30);bend=10;
+ }else{ // relaxed: soft natural curl, fingers resting together
+  body=finger(-10,27,-5,25,8.4,p,40)+finger(-3.4,30,-1,29,8.8,p,37)+finger(3.4,30,2,27,8.8,p,41)+finger(10,27,6,21,7.8,p,47)+palm+finger(side*11,0,side*40,26,9.8,p,-side*36);bend=7;
  }
- return `<g data-hand="rig" transform="translate(${fmt(pt)}) rotate(${angle}) scale(${scale})">${wrist}${body}</g>`;
+ return `<g data-hand="rig" transform="translate(${fmt(pt)}) rotate(${(angle+bend).toFixed(1)}) scale(${(scale*.94).toFixed(3)})">${wrist}${body}</g>`;
 }
 function hand(pt,angle,p,gesture='relaxed',side=1){return handMarkup(pt,angle,p,gesture,side);}
 function frontShoe(pt,p,dir,sock=false){
@@ -220,9 +233,18 @@ function testpackMarkup(opts={}){
 }
 // opts (test only): {skin,shade} for a non-Adam holder, {grip:false} bare pack.
 export function propMarkup(type,pt,angle=0,opts={}){const items={cup:'<path d="M-23 -39 H20 L15 5 Q0 13 -17 5Z" fill="#e8d7bf" stroke="#927d69" stroke-width="3"/><path d="M20 -31 Q45 -31 37 -12 Q31 -6 19 -9" fill="none" stroke="#927d69" stroke-width="5"/><ellipse cy="-39" rx="22" ry="7" fill="#72523c"/>',phone:'<rect x="-23" y="-57" width="46" height="72" rx="8" fill="#33444b" stroke="#9faaa9" stroke-width="3"/><rect x="-18" y="-50" width="36" height="54" rx="4" fill="#b9d9d3"/><path d="M-11 -37 H10 M-11 -24 H10 M-11 -11 H3" stroke="#64988f" stroke-width="4"/>',mango:'<path d="M-16 -38 Q18 -58 38 -26 Q43 13 0 23 Q-39 20 -32 -10Z" fill="#9daf59" stroke="#657e44" stroke-width="3"/><path d="M0 -38 Q6 -53 20 -56" stroke="#507044" stroke-width="4" fill="none"/>',fabric:'<path d="M-68 -12 Q0 -26 68 -12 L60 64 L18 64 L0 22 L-18 64 L-60 64Z" fill="#8092a5" stroke="#45586b" stroke-width="3"/>'};const skin=opts.skin||CAST.adam.skin,shade=opts.shade||CAST.adam.shade;
- const wrap=(ys,x0,x1)=>ys.map((y,i)=>{const d=`M${x0} ${y} Q${(x0+x1)/2} ${y+5} ${x1} ${y+2}`;return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="11.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><ellipse cx="${x1+1}" cy="${y+2}" rx="2.8" ry="3.8" transform="rotate(30 ${x1+1} ${y+2})" fill="#f7dcc6" stroke="${shade}" stroke-width="1.1"/>`;}).join('');
+ // Grip fingers wrap AROUND the prop: base knuckle high on the palm side,
+ // segment arcs across the front, fingertip curls down around the far edge
+ // (not straight parallel bands). Lengths/widths vary per finger.
+ const wrap=(ys,x0,x1)=>ys.map((y,i)=>{
+  const w=[10,10.6,10,8.8][i%4],tipY=y+7+i*1.5,midX=(x0+x1)/2;
+  const d=`M${x0} ${y-6} Q${midX+8} ${y-7} ${midX-4} ${y-2} Q${x1+7} ${y+2} ${x1} ${tipY}`;
+  return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${w+2.4}" stroke-linecap="round"/>`
+  +`<path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/>`
+  +`<path d="M${midX+2} ${y-6} Q${midX+4} ${y-2} ${midX+2} ${y+2}" fill="none" stroke="${shade}" stroke-width="1.5" opacity=".4"/>`
+  +`<ellipse cx="${x1+1}" cy="${tipY}" rx="2.6" ry="3.6" transform="rotate(42 ${x1+1} ${tipY})" fill="#f7dcc6" stroke="${shade}" stroke-width="1"/>`;}).join('');
  const grips={cup:wrap([-24,-13,-2],26,-16),phone:wrap([-34,-21,-8,5],25,-19),mango:wrap([-16,-4,8],34,-22)};
- const thumbD='M24 22 Q6 24 -6 16';const thumb=`<path d="${thumbD}" fill="none" stroke="${shade}" stroke-width="12.6" stroke-linecap="round"/><path d="${thumbD}" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+ const thumbD='M26 26 Q10 28 -2 21 Q-9 17 -10 11';const thumb=`<path d="${thumbD}" fill="none" stroke="${shade}" stroke-width="12.4" stroke-linecap="round"/><path d="${thumbD}" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><ellipse cx="-9" cy="13" rx="3" ry="4.2" transform="rotate(-38 -9 13)" fill="#f7dcc6" stroke="${shade}" stroke-width="1"/>`;
  // Palm mass behind the prop on the wrist side (+x, where the forearm
  // enters) so the single overlay hand connects to the forearm; the rig
  // hand for this arm is suppressed in renderActor (no double hand).
