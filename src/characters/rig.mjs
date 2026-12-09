@@ -86,10 +86,40 @@ function newHead(p,expression,blink,look,view,id){
 }
 const line=(pts,color,width)=>`<path d="M${pts.map(fmt).join(' L')}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 function limb(ik,color,edge,w){return line([ik.root,ik.joint,ik.end],edge,w+5)+line([ik.root,ik.joint,ik.end],color,w);}
-// 'grip': compact fist behind the prop (drawn before it). The readable wrap —
-// 4 fingers across the front + opposing thumb — is the overlay inside
-// propMarkup('test'), because props render after the actor; see TESTPACK.
-function hand(pt,angle,p,gesture='relaxed'){let fingers=gesture==='point'?'<path d="M-7 4 L-6 35 Q0 41 6 35 L7 12 Q19 18 19 3Z"/>':gesture==='open'?'<path d="M-18 0 Q-26 12 -20 24 L-14 39 Q-10 44 -5 39 L-4 25 L0 42 Q6 46 10 40 L10 24 L17 36 Q24 39 26 32 L20 10 Q14 -5 0 -7Z"/>':gesture==='grip'?'<path d="M-24 -12 Q-34 2 -30 20 Q-25 38 -6 42 Q16 44 24 28 Q29 12 20 -4 Q8 -16 -8 -15 Q-18 -15 -24 -12Z"/><path d="M-27 2 Q-14 7 -4 4 M-26 15 Q-13 20 -3 17 M-21 28 Q-10 32 0 29" fill="none" stroke-width="2"/>':'<path d="M-17 -6 Q-26 8 -19 26 Q-12 41 5 39 Q24 35 23 17 Q22 1 10 -6Z"/>';return `<g transform="translate(${fmt(pt)}) rotate(${angle})" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.5" stroke-linejoin="round">${fingers}${gesture==='grip'?'':'<path d="M-13 12 Q-3 17 5 13" fill="none" stroke-width="2"/>'}</g>`;}
+// Hand system (Adam audit 2026-12-09: "tangannya aneh, banyak yang aneh").
+// Local frame: wrist at origin, fingers extend +y (caller rotates along the
+// forearm). Palm is a rounded, tapered shape ~34 wide; fingers are tapered
+// two-segment capsules with knuckle creases and nails; thumb is a separate
+// angled capsule on the anatomical side (side=-1 left hand, +1 right hand in
+// actor-local space). No mitten blobs, no stacked rectangles.
+function finger(x,y,ang,len,w,p,curl=0,nail=true){
+ const a=ang*Math.PI/180,seg1=len*.58,seg2=len*.42;
+ const jx=x+Math.sin(a)*seg1,jy=y+Math.cos(a)*seg1;
+ const a2=a+curl*Math.PI/180,tx=jx+Math.sin(a2)*seg2,ty=jy+Math.cos(a2)*seg2;
+ const path=`M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+jx)/2).toFixed(1)} ${((y+jy)/2).toFixed(1)} ${jx.toFixed(1)} ${jy.toFixed(1)} Q${((jx+tx)/2).toFixed(1)} ${((jy+ty)/2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+ return `<path d="${path}" fill="none" stroke="${p.shade}" stroke-width="${w+2.6}" stroke-linecap="round"/>`
+ +`<path d="${path}" fill="none" stroke="${p.skin}" stroke-width="${w}" stroke-linecap="round"/>`
+ +`<path d="M${(jx-w*.32).toFixed(1)} ${jy.toFixed(1)} Q${jx.toFixed(1)} ${(jy+1.6).toFixed(1)} ${(jx+w*.32).toFixed(1)} ${jy.toFixed(1)}" fill="none" stroke="${p.shade}" stroke-width="1.6" opacity=".55"/>`
+ +(nail?`<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${(w*.30).toFixed(1)}" ry="${(w*.40).toFixed(1)}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f7dcc6" stroke="${p.shade}" stroke-width="1.2"/>`:'');
+}
+export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
+ const palm=`<path d="M-13 -6 Q-17 12 -14 26 Q-11 38 0 39 Q12 38 15 25 Q17 10 13 -6 Q6 -11 0 -11 Q-7 -11 -13 -6Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.4" stroke-linejoin="round"/>`;
+ const wrist=`<path d="M-11 -14 Q0 -18 11 -14 L12 -2 Q0 -6 -12 -2Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`;
+ let body='';
+ if(gesture==='grip'){
+  // Fist: four curled finger bumps across the front, thumb locked over them.
+  const bumps=[-11,-3.7,3.7,11].map((x,i)=>`<path d="M${x-4.6} 22 Q${x-5} ${34+(i%2)*2} ${x} ${36+(i%2)*2} Q${x+5} ${34+(i%2)*2} ${x+4.6} 22 Q${x} 17 ${x-4.6} 22Z" fill="${p.skin}" stroke="${p.shade}" stroke-width="2.2" stroke-linejoin="round"/>`).join('');
+  body=palm+bumps+finger(side*13,6,side*58,30,10.5,p,-side*38);
+ }else if(gesture==='point'){
+  body=palm+finger(-8,30,-7,20,8.6,p,118)+finger(0,32,0,34,9,p,4)+finger(8,30,8,19,8.6,p,122)+finger(14,24,20,15,7.6,p,126)+finger(side*13,4,side*52,26,10,p,-side*30);
+ }else if(gesture==='open'){
+  body=finger(-12,30,-19,30,8.8,p,7)+finger(-4,34,-6,37,9.2,p,5)+finger(4,34,6,35,9.2,p,6)+finger(12,30,19,27,8.2,p,9)+palm+finger(side*13,2,side*57,30,10.4,p,-side*14);
+ }else{ // relaxed: fingers together, gentle natural curl, thumb resting
+  body=finger(-11,30,-6,29,8.8,p,26)+finger(-3.7,33,-2,34,9.2,p,24)+finger(3.7,33,2,32,9.2,p,27)+finger(11,30,7,25,8.2,p,32)+palm+finger(side*13,2,side*48,28,10.2,p,-side*24);
+ }
+ return `<g transform="translate(${fmt(pt)}) rotate(${angle}) scale(${scale})">${wrist}${body}</g>`;
+}
+function hand(pt,angle,p,gesture='relaxed',side=1){return handMarkup(pt,angle,p,gesture,side);}
 function shoe(pt,p,side,sock=false){if(sock)return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-22 -17 Q-4 -20 17 -10 Q32 -3 33 11 Q31 23 17 24 H-21 Q-30 20 -28 5Z" fill="#ded7c8" stroke="#a39c93" stroke-width="2"/></g>`;return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-24 -17 Q-3 -22 20 -11 L36 5 Q46 14 36 24 L-28 24 Q-39 20 -33 4Z" fill="${p.shoe}" stroke="#686c70" stroke-width="3"/><path d="M-32 20 H36" stroke="#49515a" stroke-width="5" stroke-linecap="round"/><path d="M6 -4 H21 M10 4 H25" stroke="#a1a7ac" stroke-width="3" stroke-linecap="round"/></g>`;}
 function trouserLeg(l,p){const d=`M${fmt(l.root)} L${fmt(l.joint)} L${fmt(l.end)}`;return `<path d="${d}" fill="none" stroke="#292d36" stroke-width="61" stroke-linecap="butt" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${p.pants}" stroke-width="56" stroke-linecap="butt" stroke-linejoin="round"/>`;}
 
@@ -114,7 +144,9 @@ export function renderActor(a,id='actor'){
  const h=a.cast==='adam'?adamHead(a.view,a.expression,a.blink,a.look,id+'-head'):newHead(p,a.expression,a.blink,a.look,a.view,id+'-head');
  const head=`<g data-part="head" transform="translate(${fmt(a.neck)}) rotate(${a.lean+a.headTilt}) scale(${a.cast==='adam'?1:0.96})">${h}</g>`;
  const leg=a.legs.map((l,i)=>`<g data-part="leg-${i}">${trouserLeg(l,p)}${shoe(l.end,p,a.view==='front'?(i===0?-1:1):1,a.footwear==='sock')}</g>`).join('');
- const arm=(i)=>{const l=a.arms[i];const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.prop?.type==='test'&&a.prop.hand===i?'grip':a.gestures[i];return `<g data-part="arm-${i}">${limb(l,p.shirt,'#39434b',47)}${line([add(l.joint,mul(v,.73)),l.end],p.skin,29)}${hand(l.end,ang,p,gesture)}</g>`;};
+ const arm=(i)=>{const l=a.arms[i];const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.prop?.type==='test'&&a.prop.hand===i?'grip':a.gestures[i];
+  const cuff=add(l.joint,mul(v,.52)),skinStart=add(l.joint,mul(v,.58));
+  return `<g data-part="arm-${i}">${line([l.root,l.joint,cuff],'#39434b',50)}${line([l.root,l.joint,cuff],p.shirt,45)}${line([add(l.joint,mul(v,.40)),cuff],p.shirtLight,47)}${line([skinStart,l.end],p.shade,27)}${line([skinStart,l.end],p.skin,24)}${hand(l.end,ang,p,gesture,i===0?-1:1)}</g>`;};
  // Far arm behind torso for profile; foreground hands can overlap costume. No detached parts.
  const shadow=a.hideLocalShadow?'':`<ellipse cx="${(a.feet[0][0]+a.feet[1][0])/2}" cy="4" rx="104" ry="13" fill="#34424b" opacity=".15"/>`;
  return `<g data-cast="${a.cast}" transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${shadow}${leg}${a.view!=='front'?arm(0):''}<g data-part="torso">${torso}</g>${head}${a.view==='front'?arm(0):''}${arm(1)}</g>`;
@@ -133,19 +165,33 @@ export function babyMarkup(center,angle=0){return `<g transform="translate(${fmt
 export const TESTPACK={body:{x:[-18,18],y:[-124,32]},window:{x:[-11,11],y:[-98,-60]},resultLinesY:[-88,-74],gripBand:{y:[-42,8]},cap:{x:[-19,19],y:[8,32]},fingerCentersY:[-35,-23.5,-12,-0.5],fingerBaseX:28,fingertipX:[-24,-25,-23,-21],thumbTip:[-11,8],palm:{x:[8,50],y:[-46,27]}};
 function testpackMarkup(opts={}){
  const skin=opts.skin||CAST.adam.skin,shade=opts.shade||CAST.adam.shade,grip=opts.grip!==false;
- const palm=grip?`<path d="M14 -42 Q38 -46 45 -30 Q50 -8 44 10 Q39 26 22 27 Q10 27 8 14 L8 -30 Q8 -40 14 -42Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 -24 Q40 -2 42 14" fill="none" stroke="${shade}" stroke-width="2" opacity=".5"/>`:'';
+ const pp={skin,shade};
+ // Rounded palm mass behind/right of the pack, wrist flowing to lower-right
+ // where the forearm enters. Fingers are tapered curved capsules wrapping
+ // diagonally across the front, fingertips curling round the left edge;
+ // thumb rises from the palm heel and presses diagonally over the cap.
+ const palm=grip?`<path d="M6 -38 Q26 -48 40 -34 Q52 -20 50 2 Q48 24 34 33 Q20 41 9 32 Q2 26 3 8 L4 -24 Q4 -34 6 -38Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 -28 Q46 -4 40 20" fill="none" stroke="${shade}" stroke-width="2" opacity=".45"/>`:'';
  const body=`<rect x="-18" y="-124" width="36" height="132" rx="9" fill="#fbf7ee" stroke="#637985" stroke-width="3"/><path d="M-12 -116 V0" stroke="#e3dcc9" stroke-width="4" stroke-linecap="round"/>`
   +`<text x="0" y="-107" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#52707e">hCG</text>`
   +`<rect x="-11" y="-98" width="22" height="38" rx="5" fill="#e8f0ec" stroke="#8aa39b" stroke-width="2.5"/><path d="M-8 -88 H8 M-8 -74 H8" stroke="#d81f3e" stroke-width="6.5" stroke-linecap="round"/>`
   +`<rect x="-18" y="-42" width="36" height="50" fill="#d7e6ea"/><path d="M-16 -38 L-6 -30 M-2 -38 L8 -30 M-16 -24 L-6 -16 M-2 -24 L8 -16 M-16 -10 L-6 -2 M-2 -10 L8 -2 M-16 2 L-6 7 M-2 2 L8 7" stroke="#9db8c0" stroke-width="2.5" stroke-linecap="round"/><path d="M-4 -50 L0 -44 L4 -50" fill="none" stroke="#52707e" stroke-width="2.5" stroke-linecap="round"/>`
   +`<rect x="-19" y="8" width="38" height="24" rx="7" fill="#2470b8" stroke="#174f82" stroke-width="3"/><path d="M-12 13 V27 M-6 13 V27 M0 13 V27 M6 13 V27 M12 13 V27" stroke="#174f82" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M-19 11 H19" stroke="#7db4e2" stroke-width="2.5"/>`;
  if(!grip)return palm+body;
- const fingers=TESTPACK.fingerCentersY.map((cy,i)=>{const tip=TESTPACK.fingertipX[i];
-  return `<path d="M28 ${cy-5} Q18 ${cy-6.5} 2 ${cy-6} Q-12 ${cy-5.5} -18 ${cy-4} Q${tip} ${cy-1} ${tip+1} ${cy+3} Q${tip+3} ${cy+6} -18 ${cy+5} Q0 ${cy+6.5} 18 ${cy+5.5} Q28 ${cy+5} 28 ${cy} Q28 ${cy-5} 28 ${cy-5}Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/>`
-  +`<path d="M3 ${cy-5.4} Q1 ${cy} 3 ${cy+5.4} M-10 ${cy-5} Q-12 ${cy} -10 ${cy+5}" fill="none" stroke="${shade}" stroke-width="2" opacity=".55"/>`
-  +`<ellipse cx="${tip+4}" cy="${cy+1}" rx="3.4" ry="2.6" transform="rotate(-28 ${tip+4} ${cy+1})" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;}).join('');
- const thumb=`<path d="M-31 30 Q-36 16 -27 7 Q-19 -1 -12 3 Q-6 7 -10 14 Q-15 22 -22 27 Q-27 31 -31 30Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="-17" cy="8" rx="5" ry="3.5" transform="rotate(35 -17 8)" fill="#f7d9c4" stroke="${shade}" stroke-width="1.5"/>`;
+ // Each finger: base knuckle on palm (right), two joints, tip curling left.
+ const fingers=TESTPACK.fingerCentersY.map((cy,i)=>{
+  const w=[10.5,11,10.5,9.5][i],tipX=TESTPACK.fingertipX[i];
+  const d=`M30 ${cy-11} Q14 ${cy-12} 0 ${cy-8} Q-14 ${cy-4} ${tipX+4} ${cy+3} Q${tipX} ${cy+7} ${tipX+5} ${cy+8}`;
+  return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${w+2.6}" stroke-linecap="round"/>`
+  +`<path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/>`
+  +`<path d="M12 ${cy-10} Q13 ${cy-6} 12 ${cy-2} M-4 ${cy-9} Q-3 ${cy-5} -4 ${cy-1}" fill="none" stroke="${shade}" stroke-width="1.7" opacity=".5"/>`
+  +`<ellipse cx="${tipX+5}" cy="${cy+4}" rx="3.2" ry="4.2" transform="rotate(38 ${tipX+5} ${cy+4})" fill="#f7dcc6" stroke="${shade}" stroke-width="1.2"/>`;}).join('');
+ const thumbD=`M26 34 Q8 34 -4 26 Q-14 19 -15 11`;
+ const thumb=`<path d="${thumbD}" fill="none" stroke="${shade}" stroke-width="13.6" stroke-linecap="round"/><path d="${thumbD}" fill="none" stroke="${skin}" stroke-width="11" stroke-linecap="round"/><ellipse cx="-14" cy="12" rx="3.6" ry="4.8" transform="rotate(-32 -14 12)" fill="#f7dcc6" stroke="${shade}" stroke-width="1.2"/>`;
  return palm+body+fingers+thumb;
 }
 // opts (test only): {skin,shade} for a non-Adam holder, {grip:false} bare pack.
-export function propMarkup(type,pt,angle=0,opts={}){const items={cup:'<path d="M-23 -39 H20 L15 5 Q0 13 -17 5Z" fill="#e8d7bf" stroke="#927d69" stroke-width="3"/><path d="M20 -31 Q45 -31 37 -12 Q31 -6 19 -9" fill="none" stroke="#927d69" stroke-width="5"/><ellipse cy="-39" rx="22" ry="7" fill="#72523c"/>',phone:'<rect x="-23" y="-57" width="46" height="72" rx="8" fill="#33444b" stroke="#9faaa9" stroke-width="3"/><rect x="-18" y="-50" width="36" height="54" rx="4" fill="#b9d9d3"/><path d="M-11 -37 H10 M-11 -24 H10 M-11 -11 H3" stroke="#64988f" stroke-width="4"/>',mango:'<path d="M-16 -38 Q18 -58 38 -26 Q43 13 0 23 Q-39 20 -32 -10Z" fill="#9daf59" stroke="#657e44" stroke-width="3"/><path d="M0 -38 Q6 -53 20 -56" stroke="#507044" stroke-width="4" fill="none"/>',fabric:'<path d="M-68 -12 Q0 -26 68 -12 L60 64 L18 64 L0 22 L-18 64 L-60 64Z" fill="#8092a5" stroke="#45586b" stroke-width="3"/>'};return `<g data-prop="${esc(type)}" transform="translate(${fmt(pt)}) rotate(${angle})">${type==='test'?testpackMarkup(opts):items[type]||''}</g>`;}
+export function propMarkup(type,pt,angle=0,opts={}){const items={cup:'<path d="M-23 -39 H20 L15 5 Q0 13 -17 5Z" fill="#e8d7bf" stroke="#927d69" stroke-width="3"/><path d="M20 -31 Q45 -31 37 -12 Q31 -6 19 -9" fill="none" stroke="#927d69" stroke-width="5"/><ellipse cy="-39" rx="22" ry="7" fill="#72523c"/>',phone:'<rect x="-23" y="-57" width="46" height="72" rx="8" fill="#33444b" stroke="#9faaa9" stroke-width="3"/><rect x="-18" y="-50" width="36" height="54" rx="4" fill="#b9d9d3"/><path d="M-11 -37 H10 M-11 -24 H10 M-11 -11 H3" stroke="#64988f" stroke-width="4"/>',mango:'<path d="M-16 -38 Q18 -58 38 -26 Q43 13 0 23 Q-39 20 -32 -10Z" fill="#9daf59" stroke="#657e44" stroke-width="3"/><path d="M0 -38 Q6 -53 20 -56" stroke="#507044" stroke-width="4" fill="none"/>',fabric:'<path d="M-68 -12 Q0 -26 68 -12 L60 64 L18 64 L0 22 L-18 64 L-60 64Z" fill="#8092a5" stroke="#45586b" stroke-width="3"/>'};const skin=opts.skin||CAST.adam.skin,shade=opts.shade||CAST.adam.shade;
+ const wrap=(ys,x0,x1)=>ys.map((y,i)=>{const d=`M${x0} ${y} Q${(x0+x1)/2} ${y+5} ${x1} ${y+2}`;return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="11.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><ellipse cx="${x1+1}" cy="${y+2}" rx="2.8" ry="3.8" transform="rotate(30 ${x1+1} ${y+2})" fill="#f7dcc6" stroke="${shade}" stroke-width="1.1"/>`;}).join('');
+ const grips={cup:wrap([-24,-13,-2],26,-16),phone:wrap([-34,-21,-8,5],25,-19),mango:wrap([-16,-4,8],34,-22)};
+ const thumbD='M24 22 Q6 24 -6 16';const thumb=`<path d="${thumbD}" fill="none" stroke="${shade}" stroke-width="12.6" stroke-linecap="round"/><path d="${thumbD}" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+ return `<g data-prop="${esc(type)}" transform="translate(${fmt(pt)}) rotate(${angle})">${type==='test'?testpackMarkup(opts):(items[type]||'')+(grips[type]?grips[type]+thumb:'')}</g>`;}
