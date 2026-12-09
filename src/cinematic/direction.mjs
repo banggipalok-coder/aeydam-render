@@ -17,7 +17,7 @@ const D={
  S15:['garage two shot',1.18,1.35,0,0,'pair',0],S16:['chat two shot',1.25,1.40,0,0,'pair',0],
  S17:['phone reaction',2.05,2.20,0,0,'lead',1.2],S18:['arena action close',2.48,2.62,.35,.30,'action',0],
  S19:['exercise medium wide',1.02,1.13,-.35,.08,'action',0],S20:['contraction medium',1.35,1.60,0,0,'pair',-1],
- S21:['corridor tracking',1.20,1.10,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
+ S21:['corridor tracking',1.34,1.24,0,0,'pair',0],S22:['hand and face',1.10,1.18,0,0,'pair',0],
  S23:['baby reveal close',1.58,1.78,0,0,'pair',0],S24:['cradle intimacy',1.40,1.65,0,0,'lead',0],
  S25:['sunset family',1.20,1.35,0,0,'pair',0],S26:['quiet two shot',1.32,1.52,0,0,'pair',0],
  S27:['audience address',1.25,1.45,.42,-.05,'pair',0],S28:['final pullback',1.40,1.18,-.28,.05,'pair',0]
@@ -58,7 +58,7 @@ const TIGHT={
  // top (~34% -> ~31% to the court line, heads ~770 -> ~740) and enlarges the
  // crowd ~25%; feet/ball stay at/above the subtitle panel top. Edge crowd
  // members crop naturally (arena close-up), front row stays whole.
- S18:{spread:1240,head:.70,yShift:-76,xShift:-30},
+ S18:{spread:1240,head:.70,yShift:-30,xShift:-30},
  // S21: characters walk toward camera (k .57 -> .73), so the crop starts
  // tighter (1.20) and eases to 1.10; yShift +145 lifts the action out of the
  // lower third (heads ~950-970 -> ~740-810, feet ~1300-1415, above the

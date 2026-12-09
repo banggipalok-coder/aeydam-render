@@ -111,7 +111,7 @@ function arena(p){
 function foreground(id){
  const edge='#142c38';
  switch(id){
-  case 'S04':return `<g id="fg-door"><rect x="1022" width="58" height="1920" fill="${edge}" opacity=".30"/><rect x="1014" width="8" height="1920" fill="${edge}" opacity=".45"/><path d="M0 470H66L58 1010Q28 1042 0 1014Z" fill="#2e7f86" opacity=".38"/><path d="M0 560H62M0 920H59" stroke="#bfe3e6" stroke-width="7" opacity=".35"/></g>`;
+  case 'S04':return `<g id="fg-speed" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".35"><path d="M60 620H300M20 760H240M90 920H330M640 560H900M700 700H980"/></g><g id="fg-door"><rect x="1022" width="58" height="1920" fill="${edge}" opacity=".30"/><rect x="1014" width="8" height="1920" fill="${edge}" opacity=".45"/><path d="M0 470H66L58 1010Q28 1042 0 1014Z" fill="#2e7f86" opacity=".38"/><path d="M0 560H62M0 920H59" stroke="#bfe3e6" stroke-width="7" opacity=".35"/></g>`;
   case 'S11':return `<g id="fg-night"><path d="M0 0H48C34 420 52 900 32 1320C24 1560 36 1760 26 1920H0Z" fill="#101d33" opacity=".42"/><path d="M16 0C8 500 24 1100 12 1920" fill="none" stroke="#2c4470" stroke-width="10" opacity=".5"/><g opacity=".34" fill="#0d1830"><path d="M28 1640L74 1508H168L214 1640Z"/><rect x="114" y="1640" width="14" height="180"/><rect x="0" y="1818" width="252" height="102"/></g></g>`;
   // S06/S07: curtains both edges, hanging lamp + picture frame fill the upper
   // wall, bedside table/lamp and slippers fill the floor corners. Everything

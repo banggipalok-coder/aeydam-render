@@ -39,7 +39,7 @@ function crowd(s,c){let out=[],sec=s.f/30;let id=s.shot.id;
   // S18 futsal crowd pulled nearer/tighter (was z 9-15.3, figures ~5% of frame):
   // with the closer S18 crop the front rows read as people, not miniatures.
   let pts=id==='S18'?Array.from({length:18},(_,i)=>[(-2.5+(i%6))*2.05,0,7.4+Math.floor(i/6)*2.7]):Array.from({length:12},(_,i)=>[(-1.5+i%4)*2.1,0,5.8+Math.floor(i/4)*2.7]);
-  pts.forEach((p,i)=>addActor(p,i,'exercise',i%2?'mechanic':'father',4+i%5,.97+(i%3)*.035));
+  pts.forEach((p,i)=>addActor(p,i,'exercise',['mechanic','father','wife','clinician'][i%4],4+i%5,.97+(i%3)*.035));
   addActor([id==='S18'?-1.7:0,0,id==='S18'?5.4:4.4],30,'exercise','wife',0,1.0);
   // Spectators on authored bleacher top surfaces, distributed by row and side.
   for(let side of [-1,1])for(let i=0;i<8;i++){let row=i%3,p=[side*(11.2+row*.8),.48+row*.42,2+Math.floor(i/3)*6+i%3*1.45];addActor(p,40+(side===1?16:0)+i,'cheer',i%3===0?'wife':i%2?'father':'mechanic',0,.83);}
