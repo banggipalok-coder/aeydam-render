@@ -117,7 +117,7 @@ export function handMarkup(pt,angle,p,gesture='relaxed',side=1,scale=1){
  }else{ // relaxed: fingers together, gentle natural curl, thumb resting
   body=finger(-11,30,-6,29,8.8,p,26)+finger(-3.7,33,-2,34,9.2,p,24)+finger(3.7,33,2,32,9.2,p,27)+finger(11,30,7,25,8.2,p,32)+palm+finger(side*13,2,side*48,28,10.2,p,-side*24);
  }
- return `<g transform="translate(${fmt(pt)}) rotate(${angle}) scale(${scale})">${wrist}${body}</g>`;
+ return `<g data-hand="rig" transform="translate(${fmt(pt)}) rotate(${angle}) scale(${scale})">${wrist}${body}</g>`;
 }
 function hand(pt,angle,p,gesture='relaxed',side=1){return handMarkup(pt,angle,p,gesture,side);}
 function shoe(pt,p,side,sock=false){if(sock)return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-22 -17 Q-4 -20 17 -10 Q32 -3 33 11 Q31 23 17 24 H-21 Q-30 20 -28 5Z" fill="#ded7c8" stroke="#a39c93" stroke-width="2"/></g>`;return `<g transform="translate(${fmt(pt)}) scale(${side} 1)"><path d="M-24 -17 Q-3 -22 20 -11 L36 5 Q46 14 36 24 L-28 24 Q-39 20 -33 4Z" fill="${p.shoe}" stroke="#686c70" stroke-width="3"/><path d="M-32 20 H36" stroke="#49515a" stroke-width="5" stroke-linecap="round"/><path d="M6 -4 H21 M10 4 H25" stroke="#a1a7ac" stroke-width="3" stroke-linecap="round"/></g>`;}
@@ -144,9 +144,14 @@ export function renderActor(a,id='actor'){
  const h=a.cast==='adam'?adamHead(a.view,a.expression,a.blink,a.look,id+'-head'):newHead(p,a.expression,a.blink,a.look,a.view,id+'-head');
  const head=`<g data-part="head" transform="translate(${fmt(a.neck)}) rotate(${a.lean+a.headTilt}) scale(${a.cast==='adam'?1:0.96})">${h}</g>`;
  const leg=a.legs.map((l,i)=>`<g data-part="leg-${i}">${trouserLeg(l,p)}${shoe(l.end,p,a.view==='front'?(i===0?-1:1):1,a.footwear==='sock')}</g>`).join('');
- const arm=(i)=>{const l=a.arms[i];const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.prop?.type==='test'&&a.prop.hand===i?'grip':a.gestures[i];
+ const arm=(i)=>{const l=a.arms[i];const v=sub(l.end,l.joint);const ang=Math.atan2(v[1],v[0])*180/Math.PI-90;const gesture=a.gestures[i];
   const cuff=add(l.joint,mul(v,.52)),skinStart=add(l.joint,mul(v,.58));
-  return `<g data-part="arm-${i}">${line([l.root,l.joint,cuff],'#39434b',50)}${line([l.root,l.joint,cuff],p.shirt,45)}${line([add(l.joint,mul(v,.40)),cuff],p.shirtLight,47)}${line([skinStart,l.end],p.shade,27)}${line([skinStart,l.end],p.skin,24)}${hand(l.end,ang,p,gesture,i===0?-1:1)}</g>`;};
+  // ONE hand per arm (Adam 2026-12-09: "tangan sebelahnya double jadi
+  // serem"): when a prop overlay draws the gripping hand (test/cup/phone/
+  // mango), or the caller draws hands over a baby bundle (hideHands), the
+  // rig hand for that arm must NOT also render underneath.
+  const overlayHand=(a.prop&&a.prop.hand===i&&['test','cup','phone','mango'].includes(a.prop.type))||a.hideHands?.includes(i);
+  return `<g data-part="arm-${i}">${line([l.root,l.joint,cuff],'#39434b',50)}${line([l.root,l.joint,cuff],p.shirt,45)}${line([add(l.joint,mul(v,.40)),cuff],p.shirtLight,47)}${line([skinStart,l.end],p.shade,27)}${line([skinStart,l.end],p.skin,24)}${overlayHand?'':hand(l.end,ang,p,gesture,i===0?-1:1)}</g>`;};
  // Far arm behind torso for profile; foreground hands can overlap costume. No detached parts.
  const shadow=a.hideLocalShadow?'':`<ellipse cx="${(a.feet[0][0]+a.feet[1][0])/2}" cy="4" rx="104" ry="13" fill="#34424b" opacity=".15"/>`;
  return `<g data-cast="${a.cast}" transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${shadow}${leg}${a.view!=='front'?arm(0):''}<g data-part="torso">${torso}</g>${head}${a.view==='front'?arm(0):''}${arm(1)}</g>`;
@@ -194,4 +199,9 @@ export function propMarkup(type,pt,angle=0,opts={}){const items={cup:'<path d="M
  const wrap=(ys,x0,x1)=>ys.map((y,i)=>{const d=`M${x0} ${y} Q${(x0+x1)/2} ${y+5} ${x1} ${y+2}`;return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="11.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><ellipse cx="${x1+1}" cy="${y+2}" rx="2.8" ry="3.8" transform="rotate(30 ${x1+1} ${y+2})" fill="#f7dcc6" stroke="${shade}" stroke-width="1.1"/>`;}).join('');
  const grips={cup:wrap([-24,-13,-2],26,-16),phone:wrap([-34,-21,-8,5],25,-19),mango:wrap([-16,-4,8],34,-22)};
  const thumbD='M24 22 Q6 24 -6 16';const thumb=`<path d="${thumbD}" fill="none" stroke="${shade}" stroke-width="12.6" stroke-linecap="round"/><path d="${thumbD}" fill="none" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
- return `<g data-prop="${esc(type)}" transform="translate(${fmt(pt)}) rotate(${angle})">${type==='test'?testpackMarkup(opts):(items[type]||'')+(grips[type]?grips[type]+thumb:'')}</g>`;}
+ // Palm mass behind the prop on the wrist side (+x, where the forearm
+ // enters) so the single overlay hand connects to the forearm; the rig
+ // hand for this arm is suppressed in renderActor (no double hand).
+ const palm=`<path d="M8 -34 Q28 -42 38 -26 Q46 -12 43 6 Q40 26 26 33 Q13 38 7 28 Q2 20 3 2 L4 -22 Q4 -31 8 -34Z" fill="${skin}" stroke="${shade}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const gripHand=grips[type]?`<g data-hand="prop">${grips[type]}${thumb}</g>`:'';
+ return `<g data-prop="${esc(type)}" transform="translate(${fmt(pt)}) rotate(${angle})">${type==='test'?`<g data-hand="prop">${testpackMarkup(opts)}</g>`:(grips[type]?palm:'')+(items[type]||'')+gripHand}</g>`;}
