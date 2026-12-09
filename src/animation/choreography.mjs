@@ -90,6 +90,27 @@ function gaitFeet(phase,{run=false,stride=44,lift=30}={}){
 // height in front, drops to the hip behind (never a straight pendulum).
 // Sprint drive is bigger: fist pumps to cheek/chest height in front and
 // drives well behind the hip, elbows locked near 90deg.
+// Front gait for walking toward/away from camera (street S14, corridor
+// S21, family S25): feet stay under their own hips, alternate lift with a
+// small lateral sway, shoes toe-to-camera. The old depthTravel walk reused
+// the PROFILE gait (feet crossing sideways, squat knees) under a 3/4 torso
+// and front head -- Adam: "masih agak menyamping apalagi bapak-bapak di
+// jalan". One consistent orientation: front head/torso/legs/arms.
+export function frontGaitFeet(phase,{wide=47,lift=34}={}){
+ return [0,.5].map((d,i)=>{
+  const q=frac(phase+d),swing=q>=.5;
+  const t=swing?(q-.5)/.5:q/.5;
+  const liftY=swing?lift*Math.sin(Math.PI*t):0;
+  const sway=(i?1:-1)*7*Math.sin(tau*phase)+(swing?5*Math.sin(Math.PI*t)*(i?1:-1):0);
+  return [(i?wide:-wide)+sway,-24-liftY];
+ });
+}
+function frontArmSwing(phase){
+ return [0,1].map(i=>{
+  const s=(i?1:-1)*Math.cos(tau*phase); // opposite same-side leg
+  return [(i?62:-62)+(i?1:-1)*6*s,148-26*Math.max(0,s)+8*Math.max(0,-s)];
+ });
+}
 function armSwing(phase,run){
  return [0,1].map(i=>{
   const s=(i?1:-1)*Math.cos(tau*phase); // leg0 fwd at phase 0 => arm0 back
@@ -106,6 +127,21 @@ function walk(a,f,p,{run=false,direction=1,travel=1.2,depthTravel=0,offset=0,dur
  // foot speed then equals root speed exactly (measurable anti-sliding).
  const stride=strideOverride??clamp(rootSpeed*UNITS_PER_M*stance/(2*cycles),run?30:24,run?72:52);
  const feet=gaitFeet(phase,{run,stride,lift:run?74:30});
+ const peakF=run?.40:.25,bobF=-(run?8:4.5)*Math.cos(2*tau*(phase-peakF));
+ if(depthTravel&&!run){
+  // Toward/away from camera: front orientation throughout (see above).
+  return arms(a,frontArmSwing(phase),{
+   view:'front',facing:1,
+   hip:[6*Math.sin(tau*phase),-214+bobF],
+   lean:2+1.2*Math.cos(2*tau*(phase-peakF)),
+   headTilt:-2*Math.sin(tau*phase),
+   feet:frontGaitFeet(phase,{wide:47,lift:36}),
+   look:[direction*1.5,0],
+   ...(expression?{expression}:{}),
+   rootOffset:[direction*travel*(p-.5),0,depthTravel*(p-.5)],
+   mode:'walk',
+  });
+ }
  // Vertical bob 2x per cycle. Walk: highest mid-stance (vault), lowest at
  // double support/contact. Sprint: lowest mid-stance, highest in flight
  // (flight spans phase .30-.50 and .80-1.00, peak ~.40/.90).
@@ -458,7 +494,7 @@ export function animationState(t,f){
   const gaitEnv=bump(p,.02,.12,.78,.95);
   as[0]=pose(a,{
    x:adamX,lean:5+2*drift(p,.3),hip:[3*Math.sin(tau*p*2.2),-206+6*Math.abs(Math.sin(tau*p*2.2))],
-   feet:gaitFeet(p*2.2,{stride:40,lift:28}),
+   feet:frontGaitFeet(p*2.2,{wide:48,lift:32}),
    headTilt:keys(p,[[0,10],[.4,12],[.65,2],[1,6]])+2*drift(p,.5),
    expression:'happy',look:[2,1],rootOffset:[.14*(p-.5),0,0],
   });
@@ -466,7 +502,7 @@ export function animationState(t,f){
   const wifeX=mix(765,648,approach)+26*step(p,.55,.9);
   const wifeBase=pose(as[1],{
    x:wifeX,lean:-6*touch+2*drift(p,.75),hip:[3*Math.sin(tau*(p*2.2+.5)),-208+6*Math.abs(Math.sin(tau*(p*2.2+.5)))],
-   feet:gaitFeet(p*2.2+.5,{stride:38,lift:26}),
+   feet:frontGaitFeet(p*2.2+.5,{wide:46,lift:30}),
    headTilt:6*touch+3*drift(p,.4),expression:p>.6?'laugh':'happy',look:[-3,1],
    gestures:['open','relaxed'],
   });
@@ -511,12 +547,12 @@ export function animationState(t,f){
  return {...s,actors:as,baby};
 }
 const colors=['#ad7564','#6c8e9b','#8c9567','#8a789d','#b28a57','#548989'];
-export function extraActor(cast,i,sec,{active='exercise',month=6}={}){
+export function extraActor(cast,i,sec,{active='exercise',month=6,direction}={}){
  const base=actorState({cast,x:0,y:0,scale:1,month,hip:[0,-218],hands:[[-89,-245],[89,-245]],expression:'happy',blink:Math.max(0,Math.cos(sec*2.2+i*1.3)-.97)*22,look:[2*Math.sin(sec+i),0]});
  // i=30 is the authored instructor in the crowd; everyone else rotates
  // through the three participant variants with golden-ratio phase offsets.
  let a=active==='exercise'?exercise(base,sec,i*.382,i===30?3:i%3)
-  :active==='walk'?walk(base,sec*30,.5,{travel:0,stride:44,offset:i*.27,direction:i%2?1:-1})
+  :active==='walk'?walk(base,sec*30,.5,{travel:0,stride:44,offset:i*.27,direction:direction??(i%2?1:-1)})
   :arms(base,active==='cheer'
     ?[[-35,63+16*drift(sec*.31,i*.43)],[35,63+16*drift(sec*.29,i*.61+.4)]]
     // Idle crowd: four rotating gesture families (belly cradle / open talk /
