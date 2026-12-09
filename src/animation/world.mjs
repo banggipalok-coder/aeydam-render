@@ -1,7 +1,7 @@
 // P04 uses unchanged P03B metric sets. Individual projected actor anchors and
 // authored contact groups are explicit; this is not rigid-body physics.
 import {animationState,extraActor} from './choreography.mjs';
-import {renderActor,propMarkup,babyMarkup,handWorld,actorState} from '../characters/rig.mjs';
+import {renderActor,propMarkup,babyMarkup,handWorld,handMarkup,actorState} from '../characters/rig.mjs';
 import {camera,screen,depth,facesSVG,groupSVG,Scene,add,mul} from '../spatial/geometry.mjs';
 import {shotCamera,staging} from '../spatial/world.mjs';
 import {createSet,ENVIRONMENTS,furniture} from '../spatial/sets.mjs';
@@ -14,7 +14,7 @@ function atHeight(c,x,y,h=0){const ray=add(c.f,add(mul(c.r,(x-540)/c.focal),mul(
 function actorMarkup(a,id){let m=renderActor({...a,hideLocalShadow:true},id);if(a.prop?.type==='fabric'){const [l,r]=a.arms.map(x=>x.end);m+=`<g transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})"><path d="M${l.join(' ')} Q${(l[0]+r[0])/2} ${Math.max(l[1],r[1])+15} ${r.join(' ')} L${r[0]-7} ${r[1]+68} L${(l[0]+r[0])/2+12} ${Math.max(l[1],r[1])+68} L${(l[0]+r[0])/2} ${Math.max(l[1],r[1])+33} L${(l[0]+r[0])/2-12} ${Math.max(l[1],r[1])+68} L${l[0]+7} ${l[1]+68}Z" fill="#8092a5" stroke="#45586b" stroke-width="3"/></g>`;}else if(a.prop)m+=`<g transform="translate(${a.x} ${a.y}) scale(${a.scale*a.facing} ${a.scale})">${propMarkup(a.prop.type,a.arms[a.prop.hand].end,-12)}</g>`;return m;}
 function projected(a,c,p,k,id,{hip=null,rotation=0}={}){let [x,y,z]=screen(c,p);let h=hip||[a.x,a.y];return {name:id,z,x,y,p,k,a,rotation,markup:()=>`<g data-blocking="${id}" transform="translate(${fmt(x)} ${fmt(y)}) rotate(${fmt(rotation)}) scale(${fmt(k)}) translate(${-h[0]} ${-h[1]})">${actorMarkup(a,id)}</g>`};}
 function shadow(c,p,k=.3){let pts=[];for(let i=0;i<20;i++){let q=i*2*Math.PI/20;pts.push(screen(c,[p[0]+k*Math.cos(q),.031,p[2]+.60*k*Math.sin(q)]).slice(0,2).map(fmt).join(','));}return `<polygon points="${pts.join(' ')}" fill="#24343c" opacity=".17"/>`;}
-function sharedMarkup(s,st){const order=s.shot.id==='S23'?[1,2,0]:s.actors.map((_,i)=>i);let actors=order.map(i=>actorMarkup(s.actors[i],'p04-main-'+i)).join('');if(s.baby){let b=s.baby,a=s.actors[b.actor];actors+=`<g transform="translate(${b.center.join(' ')}) scale(${b.scale})">${babyMarkup([0,0],0)}</g>`+a.arms.map((_,i)=>{let p=handWorld(a,i);return `<ellipse cx="${p[0]}" cy="${p[1]+7*a.scale}" rx="${15*a.scale}" ry="${20*a.scale}" fill="${a.p.skin}" stroke="${a.p.shade}" stroke-width="${2*a.scale}"/>`;}).join('');}return `<g transform="translate(${st.cx} ${st.cy}) scale(${st.k}) translate(-540 -1420)">${actors}</g>`;}
+function sharedMarkup(s,st){const order=s.shot.id==='S23'?[1,2,0]:s.actors.map((_,i)=>i);let actors=order.map(i=>actorMarkup(s.actors[i],'p04-main-'+i)).join('');if(s.baby){let b=s.baby,a=s.actors[b.actor];actors+=`<g transform="translate(${b.center.join(' ')}) scale(${b.scale})">${babyMarkup([0,0],0)}</g>`+a.arms.map((_,i)=>handMarkup(handWorld(a,i),i===0?-128:128,a.p,'open',i===0?-1:1,a.scale*.78)).join('');}return `<g transform="translate(${st.cx} ${st.cy}) scale(${st.k}) translate(-540 -1420)">${actors}</g>`;}
 // Fixed screen reference per shot is inverted into world anchors. During motion the
 // world point travels independently of the camera; scaling follows perspective.
 export function blocking(s,c=shotCamera(s)){
