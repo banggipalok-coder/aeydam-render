@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "gripDirectionSamples": 576,
+  "midShotRenderStateChecks": 28,
+  "framesWithActionFXLayer": 27,
+  "court": {
+    "width": 20,
+    "length": 40
+  },
+  "scope": "Finite and deterministic markup, single owner and contact mode; not visual anatomical correctness or physical prop collision."
+}

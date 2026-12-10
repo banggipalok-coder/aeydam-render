@@ -5,6 +5,6 @@
   "locations": 15,
   "distinctSetSignatures": 15,
   "deterministicSamples": 137,
-  "generatedSvgBytes": 60297943,
+  "generatedSvgBytes": 72960048,
   "scope": "numeric, presence and deterministic checks; not all-frame visual collision audit"
 }

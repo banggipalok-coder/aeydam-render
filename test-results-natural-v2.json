@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "bedFrames": 254,
+  "profileFrames": 179,
+  "dialogueFrames": 75,
+  "heldBabyFrames": 590,
+  "scope": "mattress anchor and consistent view, paired dialogue orientation, cradle arm-layer order. Not pixel-level collision or subjective naturalness certification."
+}

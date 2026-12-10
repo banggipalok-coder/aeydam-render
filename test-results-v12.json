@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "claspFrames": 114,
+  "wifeTouchFrames": 131,
+  "maxClaspError": 0,
+  "maxTouchError": 5.684341886080802e-14,
+  "frontGripSamples": 576,
+  "wifeVariants": 48,
+  "scope": "Numeric wrist targets and finite deterministic markup only; not physical collision or full visual validation."
+}

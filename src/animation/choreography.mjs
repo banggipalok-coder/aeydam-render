@@ -2,6 +2,7 @@
 // Iteration EP05 (Adam): natural gait, segmented wake/restless acting,
 // varied exercise, baby-reveal handover, anti-identical-loop gestures.
 import {frameState} from '../characters/choreography.mjs';
+import {carryBundle,cradleTargets,bundlePoint} from '../characters/cradle.mjs';
 import {actorState,clamp,smooth,mix,add,sub,mul,localPoint} from '../characters/rig.mjs';
 const tau=2*Math.PI;
 const wave=(x)=>Math.sin(tau*x);
@@ -179,26 +180,23 @@ function stepFeet(p,cycles,envelope,{wide=48,lift=30}={}){
    lean/feet/hands rather than screen translation. */
 function wake(a,p,{delay=0,support=0,finalLean=6,expr='worried',lookX=3}={}){
  const q=clamp((p-delay)/(1-delay));
- const head=step(q,.06,.26),prop=step(q,.22,.46),torso=step(q,.42,.68),release=step(q,.48,.68);
- const lean=-57+17*head+18*prop+(finalLean+22)*torso+2.5*Math.sin(Math.PI*step(q,.68,.92)); // settle overshoot
- const rotation=-11*(1-step(q,.24,.62));
- const headTilt=20+10*head-34*torso+2*drift(p,delay*3);
- const hipY=mix(-148,-132,torso)+1.6*Math.sin(p*22+delay*9)*(1-torso); // breathing while asleep
- const legA=step(q,.50,.70),legB=step(q,.63,.85);
- const foot=(t,from,to)=>[mix(from[0],to[0],t),mix(from[1],to[1],t)-38*Math.sin(Math.PI*t)];
- const feet=[foot(legA,[92,-116],[36,-34]),foot(legB,[124,-102],[76,-28])];
- // Absolute local hand targets: pillow/mattress -> planted support + belly -> lap.
- const supPlant=support===0?-118:-60,supLap=support===0?-52:52,belLap=support===0?48:-48;
- const sup=mix(mix(-200,supPlant,prop),supLap,release),supY=mix(mix(-126,-136,prop),-148,release);
- const bel=mix(mix(-102,-58,prop),belLap,release),belY=mix(mix(-134,-188,prop),-146,release);
- const hands=support===0?[[sup,supY],[bel,belY]]:[[bel,belY],[sup,supY]];
- return localHands(a,{
-  rotation,footwear:'sock',view:'threequarter',seat:true,
-  hip:[0,hipY],lean,headTilt,feet,
-  blink:mix(.92,a.blink,head),
-  expression:q<.10?'neutral':expr,
-  look:[lookX*torso,1-torso],
-  gestures:support===0?['open','relaxed']:['relaxed','open'],
+ const head=step(q,.06,.24),prop=step(q,.19,.44),rise=step(q,.38,.76),release=step(q,.55,.86);
+ // One orientation, one body axis, from left-side lying to seated. No
+ // front-facing torso hidden under a side-facing head; pelvis stays on bed.
+ const lean=-69+12*head+19*prop+(finalLean+38)*rise;
+ const headTilt=9+9*head-20*rise+1.1*drift(p,delay*3);
+ const hipY=mix(-145,-132,rise)+1.1*Math.sin(p*18+delay*9)*(1-rise);
+ const legA=step(q,.44,.78),legB=step(q,.58,.90);
+ const foot=(t,from,to)=>[mix(from[0],to[0],t),mix(from[1],to[1],t)-22*Math.sin(Math.PI*t)];
+ const feet=[foot(legA,[118,-115],[28,-34]),foot(legB,[150,-102],[65,-28])];
+ const supportX=mix(mix(-174,-100,prop),-25,release),supportY=mix(mix(-137,-145,prop),-90,release);
+ const bellyX=mix(-42,45,rise),bellyY=mix(-162,-105,rise);
+ const hands=support===0?[[supportX,supportY],[bellyX,bellyY]]:[[bellyX,bellyY],[supportX,supportY]];
+ return localHands(a,{rotation:0,footwear:'sock',view:'side',facing:1,seat:true,
+  hip:[0,hipY],lean,headTilt,feet,armBend:[1,1],
+  blink:mix(.94,a.blink,head),expression:q<.10?'neutral':expr,look:[lookX*rise,1-rise],
+  gestures:support===0?['support','relaxed']:['relaxed','support'],
+  handAngle:support===0?[mix(-12,4,release),null]:[null,mix(-12,4,release)],
  },hands);
 }
 
@@ -207,9 +205,9 @@ function wake(a,p,{delay=0,support=0,finalLean=6,expr='worried',lookX=3}={}){
    hips follow late (twist), knees bend alternately, hands trade pillow /
    belly, head turns against the roll, brief glance, then settle. */
 function restless(a,p){
- const lean=keys(p,[[0,-52],[.18,-52],[.34,-32],[.48,-34],[.62,-56],[.78,-54],[.92,-42],[1,-44]]);
- const rotation=keys(p,[[0,-10],[.24,-10],[.42,-3],[.56,-5],[.72,-13],[.86,-12],[1,-8]]);
- const headTilt=keys(p,[[0,20],[.2,22],[.36,6],[.5,8],[.66,26],[.82,24],[1,14]]);
+ const lean=keys(p,[[0,-72],[.18,-72],[.34,-51],[.48,-54],[.62,-72],[.78,-70],[.92,-61],[1,-64]]);
+ const rotation=0;
+ const headTilt=keys(p,[[0,9],[.2,11],[.36,4],[.5,6],[.66,12],[.82,10],[1,7]]);
  const feet=[
   [keys(p,[[0,80],[.3,52],[.55,88],[.8,58],[1,70]]),keys(p,[[0,-96],[.3,-128],[.55,-92],[.8,-122],[1,-108]])],
   [keys(p,[[0,128],[.3,132],[.55,96],[.8,126],[1,116]]),keys(p,[[0,-108],[.3,-100],[.55,-126],[.8,-104],[1,-112]])],
@@ -219,7 +217,7 @@ function restless(a,p){
   [keys(p,[[0,-96],[.3,-64],[.5,-80],[.68,-186],[.82,-92],[1,-120]]),keys(p,[[0,-136],[.3,-186],[.5,-170],[.68,-114],[.82,-140],[1,-146]])],
  ];
  return localHands(a,{
-  rotation,footwear:'sock',view:'threequarter',seat:true,
+  rotation,footwear:'sock',view:'side',facing:1,seat:true,
   hip:[0,-146+1.5*Math.sin(p*20)],lean:lean+1.2*drift(p,.7),headTilt,feet,
   blink:keys(p,[[0,.9],[.45,.9],[.55,.15],[.65,.85],[1,.8]]),
   expression:'worried',
@@ -268,7 +266,7 @@ export function exercise(a,sec,offset=0,variant=0){
  });
 }
 
-export function animationState(t,f){
+function rawAnimationState(t,f){
  let s=frameState(t,f),p=s.phase,id=s.shot.id;
  let as=s.actors.map(a=>({...a,rotation:0,rootOffset:[0,0,0]}));
  const a=as[0],u=f-s.shot.startFrame,dur=s.shot.endFrame-s.shot.startFrame;
@@ -290,7 +288,7 @@ export function animationState(t,f){
   as[1]=arms(as[1],[
    [mix(-14,54,shock)+4*mouth,mix(162,-34,shock)-72*mouth], // chest -> mouth, shocked
    [20+5*drift(p,.25),168+4*drift(p,.7)], // hangs down, slight sway
-  ],{headTilt:-8+3*drift(p,.5),lean:-3*shock,expression:p<.3?'happy':'surprised',
+  ],{view:'front',facing:-1,headTilt:6-2*drift(p,.5),lean:2*shock,expression:p<.3?'happy':'surprised',
      look:[-3,1],gestures:['open','relaxed']});
   break;}
  case 'S02':{
@@ -299,25 +297,25 @@ export function animationState(t,f){
   // reaches one open hand toward the pack, other hand clutched to chest.
   const lift=step(p,.08,.42),settle=step(p,.7,.95);
   as[0]=arms(a,[
-   [40+7*drift(p,.2),132+6*drift(p,.55)], // belly cradle, slow rub arc
-   [-50+9*lift-5*settle+2*drift(p*1.8,.8),52-16*lift+8*settle+2*drift(p*1.8,.1)], // grip, chest height
-  ],{view:'threequarter',lean:-5+3.5*drift(p,.35),headTilt:9*drift(p,.15),
+   [32+5*drift(p,.2),134+5*drift(p,.55)], // belly cradle, slow rub arc
+   [-28+5*lift-3*settle+1.5*drift(p*1.8,.8),60-12*lift+6*settle+1.5*drift(p*1.8,.1)], // frontal grip, chest height
+  ],{view:'front',lean:-2+2.2*drift(p,.35),headTilt:6*drift(p,.15),
      expression:p<.45?'confused':'worried',look:[p<.5?2:-3,1],
      gestures:['open','grip'],prop:{type:'test',hand:1}});
   const reachW=step(p,.18,.5);
   as[1]=arms(as[1],[
    [mix(-16,-52,reachW)+4*drift(p,.9),mix(150,92,reachW)+5*drift(p,.4)], // open hand toward pack
    [-54+4*drift(p,.25),-26+5*drift(p,.7)], // clutched to her chest
-  ],{headTilt:6*drift(p,.5),lean:2.5*drift(p,.85)-3*reachW,expression:'surprised',
+  ],{view:'front',facing:-1,headTilt:4*drift(p,.5),lean:1.5*drift(p,.85)+2*reachW,expression:'surprised',
      look:[-3+drift(p,.3),1],gestures:['open','relaxed']});
   break;}
- case 'S03':{let q=step(p,.12,.36),r=step(p,.48,.82);as[0]=arms(a,[[-24,mix(130,45,q)+95*r],[-40,130-85*r]],{view:'threequarter',lean:5+14*r,expression:p<.40?'happy':'worried',headTilt:8*r,prop:a.prop,gestures:['grip','open']});break;}
+ case 'S03':{let q=step(p,.12,.36),r=step(p,.48,.82);as[0]=arms(a,[[mix(-8,36,q),mix(132,10,q)+114*r],[-8,152-30*r]],{view:'front',lean:1+7*r,expression:p<.40?'happy':'worried',headTilt:5*r,prop:a.prop,gestures:['grip','open']});break;}
  case 'S04': // both SPRINT in profile toward +x; wife trails (slower root
   // speed + shorter stride) but with the same sprint mechanics, diff. phase
   as[0]=walk({...a,x:640},u,p,{run:true,direction:1,travel:4.4,duration:dur,offset:0,expression:'worried'});
   as[1]=walk({...as[1],x:350},u,p,{run:true,direction:1,travel:3.85,duration:dur,offset:.37,expression:'worried'});
   break;
- case 'S05':{let q=step(p,0,.23),b=wave(p*2.5);as[0]=arms(a,[[88,78],[70,84]],{view:'side',lean:mix(14,35,q)+2*b,headTilt:13+4*b,hip:[0,-223+3*b],expression:'worried',gestures:['open','open']});break;}
+ case 'S05':{let q=step(p,0,.23),b=wave(p*2.5);as[0]=arms(a,[[88,78],[70,84]],{view:'side',lean:mix(14,35,q)+2*b,headTilt:13+4*b,hip:[0,-223+3*b],expression:'worried',gestures:['support','support']});break;}
  case 'S06':
   as[0]=wake(a,p,{delay:0,support:0,finalLean:6,expr:'worried',lookX:3});
   as[1]=wake(as[1],p,{delay:.34,support:1,finalLean:2,expr:p<.72?'surprised':'worried',lookX:-3});
@@ -326,22 +324,22 @@ export function animationState(t,f){
   const point=step(p,.16,.48);
   as[0]=arms({...a,footwear:'sock'},
    [[28+4*drift(p,.3),140+3*drift(p,.6)],[mix(-20,67,point)+3*drift(p,.75),mix(130,7,point)+5*drift(p,.2)]],
-   {headTilt:-9+4*drift(p,.45),lean:3+2*drift(p,.1),gestures:['open','point'],look:[3,0]});
+   {view:'threequarter',facing:1,headTilt:-3+4*drift(p,.45),lean:3+2*drift(p,.1),gestures:['relaxed','point'],look:[3,0]});
   as[1]=arms({...as[1],footwear:'sock'},
    [[-23+5*drift(p,.85),128+6*drift(p,.5)],[40+4*drift(p,.15),145+3*drift(p,.65)]],
-   {headTilt:7*drift(p,.55),lean:-2+2.5*drift(p,.95),expression:p<.4?'confused':'worried',look:[-3,0]});
+   {view:'threequarter',facing:-1,headTilt:7*drift(p,.55),lean:2+2.5*drift(p,.95),expression:p<.4?'confused':'worried',look:[3,0]});
   break;}
  case 'S08':{ // vendor presents the mango: free hand open in a sales gesture, not on hip
   const present=step(p,.08,.4);
-  as[0]=arms(a,[[mix(-18,-58,present)+5*drift(p,.3),mix(152,100,present)+6*drift(p,.65)],[-20,mix(135,57,step(p,.1,.54))]],
-   {headTilt:5*wave(p),lean:3*present+2*drift(p,.5),expression:'happy',gestures:['open','grip']});break;}
+  as[0]=arms(a,[[mix(-12,-42,present)+4*drift(p,.3),mix(150,112,present)+5*drift(p,.65)],[-12,mix(132,72,step(p,.1,.54))]],
+   {view:'front',headTilt:4*wave(p),lean:2*present+1.5*drift(p,.5),expression:'happy',gestures:['open','grip']});break;}
  case 'S09':{ // month montage: one hand stays on the growing belly, the
   // other travels hip -> lower-back support -> belly side (never both parked)
   const back=step(p,.3,.55),side=step(p,.68,.9);
   as[0]=arms(a,[
    [35+5*drift(p,.25),136-10*p+4*drift(p,.6)],
    [mix(mix(-30,-2,back),-38,side),mix(mix(140,126,back),118,side)+4*drift(p,.85)],
-  ],{month:mix(1,7,step(p,.06,.92)),headTilt:7*wave(p),lean:-6*p,expression:p<.4?'happy':'surprised',gestures:['open','open']});break;}
+  ],{month:mix(1,7,step(p,.06,.92)),headTilt:7*wave(p),lean:-6*p,expression:p<.4?'happy':'surprised',gestures:['support','support']});break;}
  case 'S10':{let pull=.5+.5*wave(p*2.4);as[0]=arms(a,[[32,150-33*pull],[-32,150-33*pull]],{lean:8+10*pull,headTilt:12,expression:p<.5?'embarrassed':'worried',gestures:['grip','grip']});break;}
  case 'S11':as[0]=restless(a,p);break;
  case 'S12':{ // standing up: ONE hand braces the lower back (story beat),
@@ -351,7 +349,7 @@ export function animationState(t,f){
    [-58+4*drift(p,.4),128-8*q], // back support, stays planted
    [mix(mix(30,52,push),44,cradle),mix(mix(148,158,push),112,cradle)+3*drift(p,.75)], // thigh push -> belly
   ],{hip:[0,mix(-130,-218,q)],lean:mix(25,-5,q),view:'side',feet:[[-48,-24],[48,-24]],headTilt:mix(10,-4,q),seat:p<.68,rootOffset:[.22*q,0,-.2*q],gestures:['open','open']});break;}
- case 'S13':as[0]=arms(a,[[53,127],[-48,148]],{view:'threequarter',lean:8+7*wave(p*.5),headTilt:17,look:[0,2]});break;
+ case 'S13':as[0]=arms(a,[[48,129],[-40,144]],{view:'front',lean:6+5*wave(p*.5),headTilt:12,look:[0,2]});break;
  case 'S14':{ // street walk: actor 0 swings both arms; actor 1 keeps one
   // hand cradling his belly while walking (pregnant gait, not arm-to-hip)
   as=as.map((x,i)=>walk(x,u,p,{travel:.9-i*.18,depthTravel:-.35,offset:i*.37,duration:dur}));
@@ -364,7 +362,7 @@ export function animationState(t,f){
    {headTilt:6*drift(p,.4),lean:2.5*drift(p,.9),expression:p<.4?'worried':'happy',look:[2*drift(p,.7),1],gestures:['open','open']});
   as[1]=arms(as[1],[[-42+4*drift(p,.55),88+7*drift(p,.2)],
     [keys(p,[[0,28],[.45,28],[.62,-38],[.8,-38],[1,24]]),keys(p,[[0,140],[.45,140],[.62,-58],[.8,-58],[1,132]])+3*drift(p,.75)]],
-   {headTilt:-5+4*drift(p,.65),lean:-2*drift(p,.15),look:[-3,1],gestures:['open','open']});
+   {view:'side',facing:-1,headTilt:4*drift(p,.65),lean:2*drift(p,.15),look:[3,1],gestures:['relaxed','open']});
   break;
  case 'S16':case 'S17':
   // Phone in hand 1 (grip); free hand differs per man: belly cradle vs
@@ -372,7 +370,7 @@ export function animationState(t,f){
   as=as.map((x,i)=>arms(x,
    [i?[-52+8*drift(p,.57),102+14*drift(p,.89)]:[34+5*drift(p,.2),130+5*drift(p,.6)],
     [-12+3*drift(p,.45+i*.41),85-9*drift(p,.1+i*.53)]],
-   {headTilt:9+5*drift(p,.3+i*.47),lean:(i?-2:2)+2*drift(p,.8+i*.31),
+   {view:i? 'front':'front',headTilt:7+4*drift(p,.3+i*.47),lean:(i?-1.5:1.5)+1.7*drift(p,.8+i*.31),
     expression:id==='S17'?(i?'confused':'surprised'):'happy',look:[i?-3:3,2],
     gestures:['open','grip']}));
   break;
@@ -395,7 +393,8 @@ export function animationState(t,f){
       keys(p,[[0,-18],[.38,-18],[.56,108],[.8,108],[1,122]])+5*drift(p,.15)]
     :[42-6*squeeze,138-30*squeeze+4*drift(p,.55)]; // hand to his back/arm
   as[0]=freeHands(a,{
-   lean:(id==='S26'?5:8)+5*squeeze+1.8*drift(p,.25),
+   view:'front',
+   lean:(id==='S26'?4:6)+4*squeeze+1.4*drift(p,.25),
    hip:[3*drift(p,.5),(a.hip[1])+3*squeeze+1.5*drift(p,.8)],
    headTilt:a.headTilt+6*drift(p,.35)-4*squeeze,
    feet:[[-52+4*squeeze,-24],[52-4*squeeze,-24]],
@@ -403,7 +402,8 @@ export function animationState(t,f){
    look:[3,0],gestures:[id==='S26'&&p<.4?'point':'open',a.gestures[1]],
   },[adamFree,null]);
   as[1]=freeHands(as[1],{
-   lean:-(4+5*squeeze)+1.8*drift(p,.75),
+   view:'front',
+   lean:-(3+4*squeeze)+1.4*drift(p,.75),
    hip:[-3*drift(p,.15),as[1].hip[1]+2*squeeze],
    headTilt:as[1].headTilt+6*drift(p,.85)-3*squeeze,
    feet:[[-48,-24],[48+4*squeeze,-24]],
@@ -413,59 +413,27 @@ export function animationState(t,f){
   break;}
  case 'S21':as=as.map((x,i)=>walk(x,u,p,{travel:0,depthTravel:-1.25,offset:i*.22,duration:dur}));break;
  case 'S23':{
-  // Baby handover: clinician steps in carrying the bundle (baby.center
-  // follows the clinician exactly, hands keep authored local targets, so
-  // contact is preserved), Adam scoots/half-rises and reaches, wife steps
-  // aside then comes in to touch the blanket. Anticipation -> reach ->
-  // contact -> settle, in sequence.
-  const clinStep=.55*step(p,.04,.38)+.45*step(p,.42,.68);
-  const clinX=mix(850,705,clinStep);
-  const center=[s.baby.center[0]+(clinX-865),s.baby.center[1]];
-  baby={...s.baby,center};
-  const clinEnv=bump(p,.02,.1,.32,.44)+bump(p,.4,.48,.62,.74);
-  as[2]=pose(as[2],{
-   x:clinX,lean:9*step(p,.45,.7)-3*step(p,.78,.95),
-   headTilt:8*step(p,.3,.6)-4*step(p,.8,1)+2*drift(p,.4),
-   feet:stepFeet(p,3.2,clamp(clinEnv),{wide:46,lift:26}),
-   expression:'happy',look:[-3,1],
-  });
-  const scoot=.7*step(p,.12,.52)+.3*step(p,.5,.72);
-  const adamX=mix(260,548,scoot),rise=step(p,.18,.55),reachQ=step(p,.22,.62);
-  const adamEnv=bump(p,.1,.2,.46,.6)+bump(p,.48,.56,.68,.8);
-  // Cradle, not just reach: BOTH hands slide UNDER the bundle — far hand
-  // supports the far underside, near hand cups the near underside — so at
-  // contact the baby rests in both palms (targets stay on the bundle's
-  // lower edge, same reach distance as before, contact preserved).
-  const cradle=step(p,.55,.8),rock=2*drift(p,.35)*cradle;
-  as[0]=reach(a,{
-   x:adamX,seat:rise<.6,hip:[0,mix(-132,-166,rise)+2*Math.sin(Math.PI*step(p,.72,.95))],
-   lean:-3+17*step(p,.2,.6)-6*step(p,.75,.95)+1.5*drift(p,.3),
-   headTilt:6*reachQ+4*cradle+2.5*drift(p,.6),
-   feet:stepFeet(p,4,clamp(adamEnv),{wide:54,lift:30}),
-   expression:p<.42?'surprised':p<.68?'excited':'happy',
-   look:[3,1],gestures:['open','open'],
-  },[
-   [mix(adamX-55,center[0]-48,reachQ),mix(1345,center[1]+54,reachQ)+rock],
-   [mix(adamX+55,center[0]-2,reachQ),mix(1345,center[1]+60,reachQ)+rock],
-  ]);
-  const aside=step(p,.08,.4),approach=step(p,.62,.92);
-  const wifeX=345+18*aside+62*approach;
-  const wifeEnv=bump(p,.06,.14,.34,.46)+bump(p,.6,.68,.86,.97);
-  as[1]=reach(as[1],{
-   x:wifeX,lean:4*aside+9*approach+1.5*drift(p,.8),
-   headTilt:7*approach+3*drift(p,.5),
-   feet:stepFeet(p,3.6,clamp(wifeEnv),{wide:46,lift:28}),
-   expression:p<.5?'surprised':'happy',look:[3,1],gestures:['open','open'],
-  },[
-   [mix(wifeX-18,center[0]-96,approach),mix(1282,center[1]+16,approach)],
-   [mix(wifeX+24,adamX+78,approach),mix(1292,1268,approach)],
-  ]);
+  // Real handover: clinician presents infant, both adults support it during
+  // transfer, then Adam takes the weight. The same bundle path spans ownership.
+  const approach=step(p,.08,.48),transfer=step(p,.54,.88),release=step(p,.82,.98);
+  const meet=bump(p,.44,.63,.79,.98),adamX=mix(405,530,approach)+24*meet,clinX=mix(865,723,approach)-20*meet+65*release,wifeX=180+16*step(p,.12,.65);
+  as[0]=pose(a,{x:adamX,seat:false,hip:[0,mix(-213,-219,approach)],lean:mix(3,8,approach)-6*transfer,
+    feet:stepFeet(p,2.2,bump(p,.04,.13,.44,.54),{wide:47,lift:21}),headTilt:6+7*transfer,expression:p<.22?'surprised':'happy',look:[3,2],gestures:['support','support']});
+  as[2]=pose(as[2],{x:clinX,lean:-5*approach+4*release,feet:stepFeet(p,2.4,Math.max(bump(p,.04,.12,.44,.54),bump(p,.81,.86,.96,1)),{wide:45,lift:20}),headTilt:-6,expression:'happy',look:[-3,2],gestures:['support','support']});
+  as[1]=arms(as[1],[[20,148],[-24,112-34*approach]],{x:wifeX,lean:5,headTilt:8,expression:'happy',look:[3,2],gestures:['relaxed','relaxed']});
+  const c=carryBundle(as[2],p*.7),d=carryBundle(as[0],p*.7);
+  baby={actor:transfer<.5?2:0,center:[mix(c.center[0],d.center[0],transfer),mix(c.center[1],d.center[1],transfer)],scale:mix(c.scale,d.scale,transfer),angle:mix(c.angle,d.angle,transfer)};
+  const targets=cradleTargets(baby),r=step(p,.29,.65);
+  // Free hands approach the shared support points; only the active carrier's
+  // two exact contacts are solved below. The other adult withdraws smoothly.
+  as[0]=reach(as[0],{},targets.map((q,i)=>[mix(as[0].x+(i?44:-44),q[0],r),mix(1315,q[1],r)]));
+  as[2]=reach(as[2],{},targets.map((q,i)=>[mix(q[0],as[2].x+(i?44:-44),release),mix(q[1],1320,release)]));
   break;}
  case 'S24':{
   // Cradle: Adam (baby actor) rocks with authored cradle hands untouched,
   // baby.center follows his small scoot; wife steps in and touches blanket.
   const adamX=mix(310,352,step(p,.1,.5));
-  const center=[s.baby.center[0]+(adamX-310),s.baby.center[1]];
+  const center=[s.baby.center[0]+(adamX-310),s.baby.center[1]-6];
   baby={...s.baby,center};
   as[0]=pose(a,{
    x:adamX,lean:4.5*drift(p,.2)+3*step(p,.55,.85),
@@ -474,14 +442,14 @@ export function animationState(t,f){
    expression:p>.58&&p<.82?'laugh':'happy',look:[p>.6?3:1,2],
   });
   const approach=step(p,.08,.55);
-  const wifeX=mix(765,592,approach);
+  const wifeX=mix(685,606,approach);
   as[1]=reach(as[1],{
    x:wifeX,lean:-9*approach+1.8*drift(p,.7),
    headTilt:8*approach+3*drift(p,.35),
    feet:stepFeet(p,3,clamp(bump(p,.06,.16,.48,.62)),{wide:46,lift:28}),
-   expression:p>.5?'laugh':'happy',look:[-3,1],gestures:['open','open'],
+   view:'front',expression:p>.5?'laugh':'happy',look:[-3,1],gestures:['open','open'],
   },[
-   [mix(wifeX-30,center[0]+92,approach),mix(1290,center[1]+24,approach)],
+   [mix(wifeX-30,center[0]+104,approach),mix(1290,center[1]+30,approach)],
    [mix(wifeX+30,adamX+98,approach),mix(1300,1246,approach)],
   ]);
   break;}
@@ -503,7 +471,7 @@ export function animationState(t,f){
   const wifeBase=pose(as[1],{
    x:wifeX,lean:-6*touch+2*drift(p,.75),hip:[3*Math.sin(tau*(p*2.2+.5)),-208+6*Math.abs(Math.sin(tau*(p*2.2+.5)))],
    feet:frontGaitFeet(p*2.2+.5,{wide:46,lift:30}),
-   headTilt:6*touch+3*drift(p,.4),expression:p>.6?'laugh':'happy',look:[-3,1],
+   view:'front',headTilt:6*touch+3*drift(p,.4),expression:p>.6?'laugh':'happy',look:[-3,1],
    gestures:['open','relaxed'],
   });
   // Swinging arm gives way to a blanket touch as she arrives.
@@ -511,7 +479,7 @@ export function animationState(t,f){
   const swingWorld=[wifeX+(wifeBase.shoulders[0][0]+swing[0])*wifeBase.scale,
                     1420+(wifeBase.shoulders[0][1]+swing[1])*wifeBase.scale];
   as[1]=reach(wifeBase,{},[
-   [mix(swingWorld[0],center[0]+96,touch),mix(swingWorld[1],center[1]+20,touch)],
+   [mix(swingWorld[0],center[0]+108,touch),mix(swingWorld[1],center[1]+28,touch)],
    null,
   ]);
   break;}
@@ -521,11 +489,11 @@ export function animationState(t,f){
   as[0]=arms(a,[
    [mix(34,-44,pat)+4*drift(p,.35),mix(130,108,pat)+5*drift(p,.7)],
    [65+8*wave(p*2.2),mix(130,20,step(p,.1,.5))+6*wave(p*2.2+.25)],
-  ],{headTilt:5*wave(p),gestures:['open','open'],expression:'laugh',look:[0,0]});
+  ],{view:'front',headTilt:4*wave(p),lean:1.2*drift(p,.3),gestures:['open','open'],expression:'laugh',look:[0,0]});
   as[1]=arms(as[1],[
    [50+5*drift(p,.55),-14+6*drift(p,.2)], // hand to chest, laughing
    [52+6*drift(p,.85),112+10*drift(p,.4)], // open toward camera
-  ],{headTilt:-5*wave(p)+3*drift(p,.6),gestures:['open','open'],expression:'laugh',look:[0,0]});
+  ],{view:'front',headTilt:-4*wave(p)+2*drift(p,.6),lean:-1.2*drift(p,.45),gestures:['open','open'],expression:'laugh',look:[0,0]});
   break;}
  case 'S28':{ // audience question: asymmetric talking beats with pauses —
   // Adam points at camera, then shrugs both palms up; wife answers with
@@ -535,17 +503,54 @@ export function animationState(t,f){
     keys(p,[[0,112],[.34,112],[.52,148],[.78,148],[1,132]])+5*drift(p,.55)],
    [keys(p,[[0,6],[.3,6],[.48,68],[.74,68],[1,54]])+4*drift(p,.8),
     keys(p,[[0,58],[.3,58],[.48,146],[.74,146],[1,130]])+5*drift(p,.1)],
-  ],{headTilt:7*drift(p,.35),lean:3.5*drift(p,.65),
-     gestures:['open',p<.34?'point':'open'],expression:'happy',look:[2*drift(p,.45),0]});
+  ],{view:'front',headTilt:5*drift(p,.35),lean:2.2*drift(p,.65),
+     gestures:['open',p<.34?'point':'open'],expression:'happy',look:[1.5*drift(p,.45),0]});
   as[1]=arms(as[1],[
    [keys(p,[[0,-64],[.42,-64],[.6,48],[1,48]])+4*drift(p,.6),
     keys(p,[[0,96],[.42,96],[.6,-10],[1,-10]])+5*drift(p,.25)],
    [54+6*drift(p,.05),116+9*drift(p,.85)],
-  ],{headTilt:6*drift(p,.75),lean:-3*drift(p,.4),gestures:['open','open'],expression:'happy',look:[-2*drift(p,.3),0]});
+  ],{view:'front',headTilt:4.5*drift(p,.75),lean:-2*drift(p,.4),gestures:['open','open'],expression:'happy',look:[-1.5*drift(p,.3),0]});
   break;}
  }
- return {...s,actors:as,baby};
+ // Bundle and wrists now share one coordinate frame. Solve from the final
+ // animated pelvis (including gait bob and scoot), not the stale P02 pose.
+ if(id==='S26'){
+   as[0]=pose(as[0],{month:0,view:'front',facing:1,headTilt:8,look:[1,3],expression:'happy'});
+   as[1]=arms(as[1],[[8,170],[-9,160]],{view:'front',facing:-1,headTilt:5,look:[3,2],expression:'happy',gestures:['relaxed','relaxed']});
+   baby={...carryBundle(as[0],p*.85),actor:0};
+ }
+ if(baby){
+   const carrier=as[baby.actor];
+   if(id!=='S23')baby={...carryBundle(carrier,p*.85),actor:baby.actor};
+   const targets=cradleTargets(baby);
+   as[baby.actor]=reach(carrier,{gestures:['support','support'],armBend:[1,-1]},targets);
+   baby.targets=targets;
+   if(id==='S24'||id==='S25'||id==='S26'){
+     const touch=id==='S24'?step(p,.16,.70):id==='S25'?step(p,.55,.85):step(p,.15,.55),edge=bundlePoint(baby,[86,21]);
+     const w=arms(as[1],[[10,167],[-10,157]],{x:mix(as[1].x,Math.min(as[1].x,carrier.x+220),touch),view:'threequarter',facing:-1,headTilt:5+4*touch,look:[3,2],gestures:['relaxed','support'],handAngle:[null,mix(0,-90,touch)]});
+     // Wrist stays outside blanket, curled fingertips meet its edge.
+     const wrist=[edge[0]+21*w.scale,edge[1]];
+     as[1]=reach(w,{},[null,[mix(w.x-42,wrist[0],touch),mix(1305,wrist[1],touch)]]);
+     baby.wifeTouch={amount:touch,edge,wrist};
+   }
+ }
+ if(s.shared&&id!=='S26'){
+   // Authored wrists meet at a shared anchor. Separate the visual wrists by
+   // one hand radius so palms, rather than wrist centers, meet.
+   const m=s.shared.target,sep=17;
+   as[0]=reach(as[0],{gestures:[as[0].gestures[0],'grip'],handAngle:[null,-90]},[null,[m[0]-sep,m[1]]]);
+   as[1]=reach(as[1],{gestures:['grip',as[1].gestures[1]],handAngle:[90,null]},[[m[0]+sep,m[1]],null]);
+   s.shared={...s.shared,wristTargets:[[m[0]-sep,m[1]],[m[0]+sep,m[1]]]};
+ }
+ return {...s,actors:as,baby,shared:id==='S26'?null:s.shared};
 }
+// Frame-pure transition over four frames for discrete gesture switches.
+export function animationState(t,f){
+ const s=rawAnimationState(t,f),n=Math.min(5,f-s.shot.startFrame);if(!n)return s;
+ const old=rawAnimationState(t,f-n);
+ s.actors=s.actors.map((a,i)=>({...a,handBlend:a.gestures.map((g,j)=>{const prev=old.actors[i]?.gestures[j];if(!prev||prev===g)return undefined;let elapsed=n;for(let k=1;k<n;k++){if(rawAnimationState(t,f-k).actors[i]?.gestures[j]!==g){elapsed=k-1;break;}}return {from:prev,t:elapsed/5};})}));return s;
+}
+
 const colors=['#ad7564','#6c8e9b','#8c9567','#8a789d','#b28a57','#548989'];
 export function extraActor(cast,i,sec,{active='exercise',month=6,direction}={}){
  const base=actorState({cast,x:0,y:0,scale:1,month,hip:[0,-218],hands:[[-89,-245],[89,-245]],expression:'happy',blink:Math.max(0,Math.cos(sec*2.2+i*1.3)-.97)*22,look:[2*Math.sin(sec+i),0]});

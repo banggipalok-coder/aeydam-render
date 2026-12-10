@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "frames": 2598,
+  "actorFramesIncluding8Turnarounds": 9430,
+  "uniqueHandOwners": 18860,
+  "gripFrames": 750,
+  "gripKinds": [
+    "test",
+    "cup",
+    "mango",
+    "phone"
+  ],
+  "logoChecks": 9430,
+  "views": [
+    "front",
+    "side",
+    "threequarter",
+    "back"
+  ],
+  "gestureBlendSamples": 5,
+  "renderedSvgStateSamples": 115,
+  "povSamples": 2,
+  "sourceAudioSha256": "c453b4db1ca1ae4083fd2a067719cc90089bbfeb4c39177eb9101da9dd60d5bd",
+  "scope": "Ownership, exact 2D wrist origin, logo visibility, numeric validity and deterministic SVG. Not a pixel collision audit or full Remotion render."
+}

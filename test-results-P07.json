@@ -16,20 +16,20 @@
   "ambienceSections": 17,
   "stems": {
     "voice": {
-      "rmsDbfs": -18.834150126686666,
-      "peakDbfs": -1.4085300940347631
+      "rmsDbfs": -18.835745970885366,
+      "peakDbfs": -1.4129759451770383
     },
     "music": {
-      "rmsDbfs": -35.45390521974398,
+      "rmsDbfs": -35.45438363714909,
       "peakDbfs": -18.582035662221642
     },
     "sfx": {
-      "rmsDbfs": -42.78908830557948,
-      "peakDbfs": -18.21245879491731
+      "rmsDbfs": -38.835672147189506,
+      "peakDbfs": -14.256249647797908
     },
     "ambience": {
-      "rmsDbfs": -53.12428440696763,
-      "peakDbfs": -34.4353732252317
+      "rmsDbfs": -50.7627620224811,
+      "peakDbfs": -32.073407769353864
     }
   },
   "scope": "technical validation; no subjective listening score or forced speech alignment; full Remotion render NOT RUN"

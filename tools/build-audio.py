@@ -161,7 +161,7 @@ comp=np.minimum(0,(-19-db)*.54); comp=ndi.gaussian_filter1d(comp,1.5); vg=np.int
 voice=np.column_stack([v,v]); activity=np.clip((db+43)/19,0,1);activity=ndi.maximum_filter1d(activity,size=9);activity=ndi.gaussian_filter1d(activity,3)
 duck=np.interp(np.arange(N),centers,activity);music*=10**(-5.0*duck[:,None]/20);fx*=10**(-1.8*duck[:,None]/20);amb*=10**(-3*duck[:,None]/20)
 # Global score bus lift, then linked peak envelope across every stem.
-music*=1.65;fx*=1.3;amb*=1.6
+music*=1.65;fx*=2.05;amb*=2.1
 stems=[voice,music,fx,amb]
 
 def measure(path):

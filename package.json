@@ -13,7 +13,7 @@
   "name": "aeydam-whatif-ep05",
   "private": true,
   "scripts": {
-    "test": "node tools/test.mjs && node tools/test-characters.mjs && node tools/test-environment.mjs && node tools/test-spatial.mjs && node tools/test-animation.mjs && node tools/test-cinematic.mjs && node tools/test-graphics.mjs && python tools/test-audio.py",
+    "test": "node tools/test.mjs && node tools/test-characters.mjs && node tools/test-environment.mjs && node tools/test-spatial.mjs && node tools/test-animation.mjs && node tools/test-cinematic.mjs && node tools/test-graphics.mjs && python tools/test-audio.py && npm run test:rig && node tools/test-natural-v2.mjs && node tools/test-v3.mjs && node tools/test-v5.mjs && node tools/test-v12.mjs",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.tsx",
     "render:draft": "remotion render src/index.tsx AEY-WI-EP05-P01 out/EP05-TIMING-DRAFT.mp4 --codec=h264 --crf=18 --concurrency=2",
@@ -34,7 +34,8 @@
     "preview:audio": "python tools/preview-audio.py",
     "render:final": "remotion render src/index.tsx AEY-WI-EP05-FINAL out/AEYDAM-WHATIF-EP05.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18 --concurrency=2",
     "render:review": "remotion render src/index.tsx AEY-WI-EP05-FINAL out/EP05-review.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=22 --concurrency=2",
-    "qc:final": "python tools/qc-final.py"
+    "qc:final": "python tools/qc-final.py",
+    "test:rig": "node tools/test-rig-repair.mjs"
   },
   "version": "0.1.0"
 }

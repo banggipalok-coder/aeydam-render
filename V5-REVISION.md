@@ -1,0 +1,15 @@
+# AEYDAM EP05 Cinematic V5 — holistic revision pass
+
+Base: user's V4 ZIP. Composition `AEY-WI-EP05-FINAL`, 1080×1920 / 30 FPS / 2,598 frames / 86.60 seconds. Original voice, master mix and stems, caption cue text, HUD, and original 16 SVG assets unchanged. Court remains 20×40 m. No publishing.
+
+## Implemented
+- Shared wrist/prop transforms in `src/characters/hands.mjs`: compact relaxed/open silhouettes and contact-specific anchors for test pack, cup handle, phone edge, mango. Still 2D stylized hands, not articulated finger bones or physical grip collision.
+- `src/characters/cradle.mjs`: a single local bundle coordinate system; two rotated support anchors. Choreography resolves these after pelvis and gait changes. S23 presents the baby with clinician and transfers ownership once to Adam; S24–26 continue carrying, without a disappearing baby at the terrace cut. The bundle art, palm support and near/far draw order are shared. Partner is oblique and looks toward family, not camera. S27/28 are separate outro cuts, not a continuous tracking shot.
+- Sink depth ordering and rim contact goals, far hand behind near arm in oblique views, night mattress/pillow and bedding details, trousers caption placement, physical color highlight compression, 3D set props, selected camera arcs, cup steam and action accents. Removed distracting burst from infant's head. All environments still use projected low-poly geometry and painter depth sorting, not full 3D skeletal mesh.
+- Updated stale V4 tests (old fixed baby offsets and literal blanket fill) to check new contact geometry and order. New V5 test verifies one infant, two support hands, owner change and transfer continuity. Historical tests remain for P02 source poses. `npm test` passed on updated source; `test-v5.mjs` passed separately and added to npm test command.
+
+## Evidence / scope
+28 midpoint stills, 10 additional stills, 207 sampled motion frames rendered through the shared production SVG generator with CairoSVG. 3 clips at 270×480/15 FPS muxed with the unchanged master mix; combined excerpt decodes without errors. This is NOT a full Remotion render or an all-frame pixel collision audit. Contact error is in stage coordinates, not visual mesh quality. No subjective quality score is claimed. Source remains editable and deterministic. Some poses, hands, support-arm overlap, head/torso turns, character motion, and flat material/detail may still look stylized or stiff. Further improvement may require replacing the SVG architecture with a real rigged mesh. No new deps.
+
+## Render in Muse
+Read V5-REVISION.md and MUSE-HANDOFF.md (this V5 note supersedes old version-specific instructions). Use only this ZIP. Do not import V2/V3/V4 rig code. `npm ci --no-audit --no-fund`, install Python dependencies in requirements-audio.txt, `npm test`, `npm run typecheck`, `npx remotion browser ensure`, `npm run render:review`, visually review full video, fix residual issues, `npm run render:final`, `npm run qc:final`. Composition ID stays unchanged. Typecheck and full Remotion render not executed in this pass. Publication HOLD.

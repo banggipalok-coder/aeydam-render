@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "frames": 2598,
+  "heldBabyFrames": 590,
+  "supportContacts": 1180,
+  "maxSupportErrorStagePx": 5.684341886080802e-14,
+  "handoverOwnerChanges": [
+    {
+      "f": 1794,
+      "actor": 2
+    },
+    {
+      "f": 1924,
+      "actor": 0
+    }
+  ],
+  "maxHandoverCenterDisplacementPerFrame": 3.6073498088141687,
+  "svgInfantSamples": 61,
+  "voiceSHA256": "c453b4db1ca1ae4083fd2a067719cc90089bbfeb4c39177eb9101da9dd60d5bd",
+  "scope": "Checks authored 2D contact anchors, single baby, owner transfer, not hand mesh/collision or naturalness."
+}

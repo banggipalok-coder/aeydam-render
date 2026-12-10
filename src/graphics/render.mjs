@@ -1,3 +1,5 @@
+import {actionFX} from './action-fx.mjs';
+import {handMarkup} from '../characters/hands.mjs';
 import {cinematicSVG,cinematicFrame,animationState} from '../cinematic/render.mjs';
 import {headBounds} from '../cinematic/direction.mjs';
 import {cues} from './cues.mjs';
@@ -15,6 +17,7 @@ export const captionAt=f=>cues.find(c=>f>=c.startFrame&&f<c.endFrame);
 // Safe design target: x=76..904, y=180..1570. Actual platform controls vary.
 export function captionLayout(c){let size=58,lines=wrap(c.text,size,780);while(lines.length>2&&size>43){size--;lines=wrap(c.text,size,780);}return {size,lines};}
 export function captionSVG(s,frame){const c=captionAt(frame);if(!c)return '';let {size,lines}=captionLayout(c),lead=size+12,base=1510-(lines.length-1)*lead;let left=80,right=900,center=(left+right)/2;const {b,f}=cinematicFrame(s);let conflict=b.entries.some(e=>headBounds(e,b).some(q=>{let x=(q[0]-f.x)*f.zoom+540,y=(q[1]-f.y)*f.zoom+960;return x>left&&x<right&&y>base-size-25&&y<1545;}));if(conflict)base=1260-(lines.length-1)*lead;
+if(s.shot.id==='S10')base=1530-(lines.length-1)*lead;
 if(s.shot.id==='S13'&&s.phase>=.10&&s.phase<.86)base=655-(lines.length-1)*lead;let max=Math.max(...lines.map(l=>width(l,size)));let top=base-size-15,h=(lines.length-1)*lead+size+37;
 let out=rect(center-max/2-22,top,max+44,h,23,navy,'opacity=".83"');let emphasis=c.emphasis?c.emphasis.split(' '):[];let offset=0;
 for(let i=0;i<lines.length;i++){let l=lines[i],x=center-width(l,size)/2;for(let word of l.split(' ')){let color=emphasis.includes(word)?gold:ivory;out+=txt(word,x,base+i*lead,size,color);x+=width(word+' ',size);offset++;}}
@@ -23,20 +26,7 @@ const headline=(str,x,y,size,color=ivory)=>txt(str,x,y,size,color,'center',navy)
 function pack(p){let progress=ease(p*2.8),a=reveal(p,0,1);let content=`<g transform="rotate(-9)">${rect(-260,-66,520,132,45,'#fcf7eb','stroke="#bdc6cb" stroke-width="5"')}${rect(98,-66,162,132,36,'#76b6c6')}${rect(-100,-39,150,78,15,'#e6d9d7')}<path d="M-54 -23V23" stroke="#bd4771" stroke-width="12" stroke-linecap="round"/><path d="M5 -23V23" stroke="#bd4771" stroke-width="12" stroke-linecap="round" opacity="${progress}"/></g>`;return group(487,270,.8*pop(p),content+headline('POSITIF?!',0,165,70,gold),a);}
 function calendar(p){let month=Math.min(7,1+Math.floor(ease(p)*7)),q=pop((p*7)%1);let body=rect(-130,-130,260,225,24,'#f8efde')+rect(-130,-130,260,59,20,'#ca675b')+txt('BULAN',0,-88,35,ivory,'center')+group(0,40,q,txt(String(month),0,0,112,navy,'center'))+txt('KEHAMILAN',0,75,25,navy,'center');return group(205,215,.62,body,reveal(p,0,1));}
 function chat(p){let content=rect(-325,-200,650,385,36,'#e9e4d8','stroke="#173a35" stroke-width="6"')+rect(-325,-200,650,68,30,'#326d5d')+txt('GRUP BAPAK-BAPAK',-290,-157,35,ivory)+txt('Ilustrasi chat',290,-157,20,ivory,'right');const msgs=[['Pak Rudi','Jadwal futsal kapan?',0.03],['Pak Bimo','Besok kelas senam, Pak.',.30],['Pak Dedi','Ada yang bahas kontraksi?',.57]];msgs.forEach(([name,message,start],i)=>{let a=ease((p-start)/.14);let x=i%2?-235:-295,y=-111+i*90;content+=group(x+(1-a)*40,y,1,rect(0,0,530,77,16,i%2?'#d1efb8':'#fffdf4')+txt(name,18,26,23,'#3c806b')+txt(message,18,61,32,navy),a);});return group(430,350,.82,content,reveal(p,0,1));}
-function povHand(x,y,flip,pat){
- // Palm pressed on the belly dome: rounded palm, four tapered two-segment
- // fingers fanning along the curve, thumb on the inner side, nails.
- const skin='#eebd97',shade='#b9825c';
- const fing=(fx,fy,ang,len,w,curl)=>{
-  const a=ang*Math.PI/180,jx=fx+Math.sin(a)*len*.58,jy=fy-Math.cos(a)*len*.58;
-  const a2=a+curl*Math.PI/180,tx=jx+Math.sin(a2)*len*.42,ty=jy-Math.cos(a2)*len*.42;
-  const d=`M${fx} ${fy} Q${(fx+jx)/2} ${(fy+jy)/2} ${jx.toFixed(1)} ${jy.toFixed(1)} Q${(jx+tx)/2} ${(jy+ty)/2} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
-  return `<path d="${d}" fill="none" stroke="${shade}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/><ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="${w*.30}" ry="${w*.40}" transform="rotate(${ang+curl} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#f6d9bd" stroke="${shade}" stroke-width="2"/>`;};
- const fingers=fing(-40,-46,-24,104,25,-16)+fing(-14,-56,-8,122,26,-10)+fing(14,-56,8,116,26,10)+fing(40,-46,24,96,23,16);
- const thumb=fing(flip*48,26,flip*58,92,27,-flip*20); // thumb medial, not mirrored
- const palm=`<path d="M-52 58 Q-62 -6 -40 -44 Q-18 -66 8 -62 Q44 -56 54 -18 Q60 30 40 62 Q14 84 -16 78 Q-44 74 -52 58Z" fill="${skin}" stroke="${shade}" stroke-width="4" stroke-linejoin="round"/><path d="M-34 -18Q2 -2 36 -20M-30 24Q4 38 32 20" fill="none" stroke="#c98f63" stroke-width="3.5" opacity=".6"/>`;
- return `<g transform="translate(${x} ${y+pat}) rotate(${flip*38}) scale(${flip} 1)">${fingers}${thumb}${palm}</g>`;
-}
+function povHand(x,y,side,pat){return `<g data-hand-owner="${side===1?0:1}">${handMarkup([x,y+pat],side===1?-150:150,{skin:'#ffc7a0',shade:'#d58d70'},'open',side,3.1)}</g>`;}
 function povFoot(x,y,rot,flip,lift,wiggle){
  // Foot + sandal peeking out from under the belly: sole, strap, toes that wiggle.
  // Drawn large (base scale 1.5) so sandal, strap and individual toes read
@@ -90,14 +80,14 @@ function shoePOV(p){
  // half of each foot, so each sandal is only partly visible at its lower sides.
  body+=`<path d="M70 1960L118 1560" stroke="#52788d" stroke-width="104" stroke-linecap="round"/><path d="M1010 1960L962 1560" stroke="#52788d" stroke-width="104" stroke-linecap="round"/>`;
  // Forearm skin runs to the wrist at the dome edge so hand contact is unbroken.
- body+=`<path d="M118 1590L234 1298" stroke="#e8b98f" stroke-width="70" stroke-linecap="round"/><path d="M962 1590L846 1298" stroke="#e8b98f" stroke-width="70" stroke-linecap="round"/>`;
  body+=povFoot(lx+sx*.35,ly+bob,track(q,[[0,-7],[.34,-21],[.6,-12],[1,-10]]),1,liftL,q*34);
  body+=povFoot(rx+sx*.35,ry-bob,track(q,[[0,7],[.6,21],[.82,12],[1,10]]),-1,liftR,q*34+2.4);
  // Breathing, swaying belly: round and symmetric about x=540 (widest ~720px
  // at y~1200, top y=888) instead of the old tall oval; shirt tapers below.
  body+=`<g transform="translate(${540+sway} ${1180+bob}) scale(${breath} ${2-breath}) translate(-540 -1180)"><path d="M238 1920L205 1560C140 1380 128 1240 168 1108C220 935 370 872 540 872C710 872 860 935 912 1108C952 1240 940 1380 875 1560L842 1920Z" fill="url(#p06-belly)" stroke="#3b5768" stroke-width="7"/><path d="M214 1226Q540 952 866 1226" fill="none" stroke="#d7e4e9" stroke-width="8" opacity=".4"/><path d="M240 1376Q540 1236 840 1376" fill="none" stroke="#41667c" stroke-width="6" opacity=".35"/><path d="M292 1624Q540 1718 788 1624" fill="none" stroke="#41667c" stroke-width="7" opacity=".45"/><path d="M338 1462Q392 1522 380 1596M742 1462Q688 1522 700 1596" fill="none" stroke="#41667c" stroke-width="5" opacity=".35"/><ellipse cx="398" cy="1046" rx="162" ry="88" fill="#ffffff" opacity=".14" transform="rotate(-18 398 1046)"/></g>`;
- // Palms pressed onto both dome sides (centres inside the silhouette).
- body+=povHand(300+sway,1252+bob,1,0)+povHand(780+sway,1252-bob,-1,pat);
+ // Near forearms above the belly, connected to the same wrist anchors.
+ body+=`<path d="M118 1590 Q184 1498 ${258+sway} ${1370+bob}" stroke="#d58d70" stroke-width="74" stroke-linecap="round" fill="none"/><path d="M118 1590 Q184 1498 ${258+sway} ${1370+bob}" stroke="#ffc7a0" stroke-width="66" stroke-linecap="round" fill="none"/><path d="M962 1590 Q896 1498 ${822+sway} ${1370-bob+pat}" stroke="#d58d70" stroke-width="74" stroke-linecap="round" fill="none"/><path d="M962 1590 Q896 1498 ${822+sway} ${1370-bob+pat}" stroke="#ffc7a0" stroke-width="66" stroke-linecap="round" fill="none"/>`;
+ body+=povHand(258+sway,1370+bob,1,0)+povHand(822+sway,1370-bob,-1,pat);
  body+=headline('POV: cari sandal',540,300,58,gold);
  return `<g id="p06-pov-sandal">${body}</g>`;
 }
@@ -129,15 +119,15 @@ function foreground(id){
   // lower corners give corridor depth; narrow/translucent so heads, feet and
   // the subtitle panel stay clear.
   case 'S21':return `<g id="fg-corridor"><g opacity=".34" fill="#1d4a52"><path d="M0 0H40L30 1920H0Z"/><path d="M1080 0H1040L1050 1920H1080Z"/></g><g opacity=".30" fill="#17323e"><rect x="40" y="560" width="10" height="760"/><rect x="1030" y="560" width="10" height="760"/><rect x="0" y="986" width="86" height="16" rx="8"/><rect x="994" y="986" width="86" height="16" rx="8"/></g><g opacity=".36" fill="#1d4a52"><rect x="0" y="1696" width="238" height="34" rx="10"/><rect x="18" y="1730" width="20" height="120"/><rect x="196" y="1730" width="20" height="120"/><rect x="842" y="1696" width="238" height="34" rx="10"/><rect x="862" y="1730" width="20" height="120"/><rect x="1042" y="1730" width="20" height="120"/></g></g>`;
-  case 'S22':case 'S23':return `<g id="fg-ward"><path d="M0 0H52C38 480 58 1100 40 1920H0Z" fill="#1d4a52" opacity=".34"/><g opacity=".36" stroke="#17323e" fill="#17323e"><rect x="1058" y="330" width="7" height="1180" stroke="none"/><path d="M1028 330H1092" stroke-width="7"/><rect x="1016" y="344" width="46" height="118" rx="14" fill="#bfe0e4" stroke="none" opacity=".8"/></g></g>`;
+  case 'S22':case 'S23':return `<g id="fg-ward"><path d="M0 0H27C20 480 30 1100 22 1920H0Z" fill="#1d4a52" opacity=".34"/><g opacity=".36" stroke="#17323e" fill="#17323e"><rect x="1058" y="330" width="7" height="1180" stroke="none"/><path d="M1028 330H1092" stroke-width="7"/><rect x="1016" y="344" width="46" height="118" rx="14" fill="#bfe0e4" stroke="none" opacity=".8"/></g></g>`;
   default:return '';
  }
 }
 function accents(p){let a=reveal(p,0,.85),r=40+60*ease(p);return `<g opacity="${a}" stroke="${gold}" stroke-width="9" stroke-linecap="round">${[0,1,2,3,4].map(i=>{let th=(i-2)*.34;return `<path d="M${(815+r*Math.cos(th)).toFixed(2)} ${(390+r*Math.sin(th)).toFixed(2)}l${(30*Math.cos(th)).toFixed(2)} ${(30*Math.sin(th)).toFixed(2)}"/>`;}).join('')}</g>`;}
 function cta(p){let a=reveal(p,0,1.15);return group(490,345,pop(p),headline('KIRA-KIRA KUAT',0,0,57,ivory)+headline('SAMPAI BULAN KE?',0,82,70,gold)+txt('Tulis jawabanmu di komentar',0,140,34,ivory,'center',navy),a);}
-export function graphicsSVG(s,frame){let p=s.phase,id=s.shot.id,out='';switch(id){case'S01':out=pack(p);break;case'S02':out=accents(p);break;case'S09':out=calendar(p);break;case'S13':out=shoePOV(p);break;case'S17':out=chat(p);break;case'S19':out=arena(p);break;case'S28':out=cta(p);break;}
+export function graphicsSVG(s,frame){let p=s.phase,id=s.shot.id,out='';switch(id){case'S01':out=pack(p);break;case'S02':break;case'S09':out=calendar(p);break;case'S13':out=shoePOV(p);break;case'S17':out=chat(p);break;case'S19':out=arena(p);break;case'S28':out=cta(p);break;}
 // Only selected energetic scene changes use a brief edge accent; emotional shots use straight cuts.
 if(['S08','S09','S14','S18'].includes(id)){let q=(frame-s.shot.startFrame)/9;if(q<1)out+=`<path d="M0 0H${Math.round(150*(1-ease(q)))}L0 1920Z" fill="${gold}" opacity="${.65*(1-q)}"/>`;}
 return `<g id="p06-graphics">${out}${foreground(id)}</g>`;}
 const hud=()=>`<g id="aeydam-hud"><rect width="1080" height="190" fill="url(#hudfade)"/><defs><linearGradient id="hudfade" x2="0" y2="1"><stop stop-color="#081726" stop-opacity=".55"/><stop offset="1" stop-color="#081726" stop-opacity="0"/></linearGradient></defs>${txt('AEYDAM',540,72,36,'#efd09a','center',navy)}${txt('WHAT IF  EP 05',540,118,26,ivory,'center',navy)}</g>`;
-export function graphicsFrame(t,frame){const s=animationState(t,frame),base=cinematicSVG(s);return base.replace(/<\/svg>$/,graphicsSVG(s,frame)+hud()+captionSVG(s,frame)+'</svg>');}
+export function graphicsFrame(t,frame){const s=animationState(t,frame),pov=s.shot.id==='S13'&&cut(s.phase,.10,.86),base=pov?'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>':cinematicSVG(s);return base.replace(/<\/svg>$/,graphicsSVG(s,frame)+(pov?'':actionFX(s,cinematicFrame(s)))+hud()+captionSVG(s,frame)+'</svg>');}
